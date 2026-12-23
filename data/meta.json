@@ -1,0 +1,397 @@
+{
+ "generatedAt": "2026-12-15 22:13:42",
+ "stats": {
+  "papers": 94,
+  "problems": 2036,
+  "figures": 488,
+  "years": [
+   2018,
+   2026
+  ],
+  "tagCount": 35
+ },
+ "years": [
+  {
+   "year": 2018,
+   "papers": 14,
+   "problems": 308
+  },
+  {
+   "year": 2019,
+   "papers": 14,
+   "problems": 306
+  },
+  {
+   "year": 2020,
+   "papers": 14,
+   "problems": 312
+  },
+  {
+   "year": 2021,
+   "papers": 11,
+   "problems": 241
+  },
+  {
+   "year": 2022,
+   "papers": 11,
+   "problems": 241
+  },
+  {
+   "year": 2023,
+   "papers": 10,
+   "problems": 219
+  },
+  {
+   "year": 2024,
+   "papers": 8,
+   "problems": 167
+  },
+  {
+   "year": 2025,
+   "papers": 6,
+   "problems": 121
+  },
+  {
+   "year": 2026,
+   "papers": 6,
+   "problems": 121
+  }
+ ],
+ "regions": [
+  {
+   "name": "全国",
+   "count": 46
+  },
+  {
+   "name": "北京",
+   "count": 11
+  },
+  {
+   "name": "天津",
+   "count": 11
+  },
+  {
+   "name": "上海",
+   "count": 18
+  },
+  {
+   "name": "江苏",
+   "count": 3
+  },
+  {
+   "name": "浙江",
+   "count": 5
+  }
+ ],
+ "streams": [
+  {
+   "name": "不分文理",
+   "count": 54
+  },
+  {
+   "name": "理科",
+   "count": 20
+  },
+  {
+   "name": "文科",
+   "count": 20
+  }
+ ],
+ "modules": [
+  {
+   "id": "prep",
+   "name": "预备知识",
+   "count": 3,
+   "problems": 340,
+   "tags": [
+    {
+     "id": "set",
+     "name": "集合",
+     "count": 135
+    },
+    {
+     "id": "logic",
+     "name": "常用逻辑用语",
+     "count": 63
+    },
+    {
+     "id": "ineq",
+     "name": "不等式与线性规划",
+     "count": 142
+    }
+   ]
+  },
+  {
+   "id": "func",
+   "name": "函数与导数",
+   "count": 6,
+   "problems": 685,
+   "tags": [
+    {
+     "id": "func_prop",
+     "name": "函数的概念与性质",
+     "count": 235
+    },
+    {
+     "id": "func_image",
+     "name": "函数图象与变换",
+     "count": 65
+    },
+    {
+     "id": "elem_func",
+     "name": "指数函数与对数函数",
+     "count": 192
+    },
+    {
+     "id": "derivative",
+     "name": "导数与单调性、极值、切线",
+     "count": 137
+    },
+    {
+     "id": "func_zero",
+     "name": "函数零点与方程根",
+     "count": 47
+    },
+    {
+     "id": "func_abstract",
+     "name": "函数性质综合与抽象函数",
+     "count": 9
+    }
+   ]
+  },
+  {
+   "id": "trig",
+   "name": "三角函数与解三角形",
+   "count": 4,
+   "problems": 279,
+   "tags": [
+    {
+     "id": "trig_concept",
+     "name": "三角函数概念与诱导公式",
+     "count": 10
+    },
+    {
+     "id": "trig_ident",
+     "name": "三角恒等变换",
+     "count": 61
+    },
+    {
+     "id": "trig_image",
+     "name": "三角函数图象与性质",
+     "count": 79
+    },
+    {
+     "id": "triangle",
+     "name": "解三角形",
+     "count": 129
+    }
+   ]
+  },
+  {
+   "id": "vec",
+   "name": "平面向量与复数",
+   "count": 2,
+   "problems": 290,
+   "tags": [
+    {
+     "id": "vector",
+     "name": "平面向量",
+     "count": 192
+    },
+    {
+     "id": "complex",
+     "name": "复数",
+     "count": 98
+    }
+   ]
+  },
+  {
+   "id": "seq",
+   "name": "数列",
+   "count": 3,
+   "problems": 340,
+   "tags": [
+    {
+     "id": "arith",
+     "name": "等差数列",
+     "count": 89
+    },
+    {
+     "id": "geom",
+     "name": "等比数列",
+     "count": 78
+    },
+    {
+     "id": "seq_sum",
+     "name": "数列通项与求和",
+     "count": 173
+    }
+   ]
+  },
+  {
+   "id": "solid",
+   "name": "立体几何",
+   "count": 3,
+   "problems": 402,
+   "tags": [
+    {
+     "id": "solid_body",
+     "name": "空间几何体与三视图",
+     "count": 236
+    },
+    {
+     "id": "solid_rel",
+     "name": "空间点线面位置关系",
+     "count": 122
+    },
+    {
+     "id": "solid_vec",
+     "name": "空间向量与立体几何",
+     "count": 44
+    }
+   ]
+  },
+  {
+   "id": "analytic",
+   "name": "解析几何",
+   "count": 5,
+   "problems": 491,
+   "tags": [
+    {
+     "id": "line_circle",
+     "name": "直线与圆",
+     "count": 226
+    },
+    {
+     "id": "ellipse",
+     "name": "椭圆",
+     "count": 98
+    },
+    {
+     "id": "hyperbola",
+     "name": "双曲线",
+     "count": 87
+    },
+    {
+     "id": "parabola",
+     "name": "抛物线",
+     "count": 72
+    },
+    {
+     "id": "conic_general",
+     "name": "圆锥曲线综合",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "prob",
+   "name": "概率与统计",
+   "count": 3,
+   "problems": 442,
+   "tags": [
+    {
+     "id": "stat",
+     "name": "统计与统计图表",
+     "count": 105
+    },
+    {
+     "id": "prob",
+     "name": "概率与分布",
+     "count": 239
+    },
+    {
+     "id": "count",
+     "name": "计数原理与二项式定理",
+     "count": 98
+    }
+   ]
+  },
+  {
+   "id": "extra",
+   "name": "选考与特色内容",
+   "count": 6,
+   "problems": 139,
+   "tags": [
+    {
+     "id": "polar",
+     "name": "极坐标与参数方程",
+     "count": 39
+    },
+    {
+     "id": "ineq_sel",
+     "name": "不等式选讲",
+     "count": 53
+    },
+    {
+     "id": "matrix",
+     "name": "矩阵与变换",
+     "count": 7
+    },
+    {
+     "id": "algo",
+     "name": "程序框图与算法",
+     "count": 23
+    },
+    {
+     "id": "innov",
+     "name": "新定义与创新题",
+     "count": 13
+    },
+    {
+     "id": "general",
+     "name": "综合与应用",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "starLegend": [
+  {
+   "stars": 1,
+   "label": "很容易",
+   "desc": "基础题，直接套用定义或公式"
+  },
+  {
+   "stars": 2,
+   "label": "较容易",
+   "desc": "常规题，一两步推理或计算"
+  },
+  {
+   "stars": 3,
+   "label": "中等",
+   "desc": "需要综合运用知识或一定运算量"
+  },
+  {
+   "stars": 4,
+   "label": "较难",
+   "desc": "多步推理，区分度较高"
+  },
+  {
+   "stars": 5,
+   "label": "极其困难",
+   "desc": "压轴级别，思路或计算要求高"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gaokao-Math-Problems-Compilation（DxAThing）",
+   "url": "https://github.com/DxAThing/Gaokao-Math-Problems-Compilation",
+   "license": "CC BY-SA 4.0",
+   "use": "2018–2026 年试卷 LaTeX 正文、答案、解析与题图（经解析、重排与修改）"
+  },
+  {
+   "name": "gaokaomath（deekur）",
+   "url": "https://github.com/deekur/gaokaomath",
+   "license": "CC BY 4.0",
+   "use": "试卷命名与数据组织参考（上游来源）"
+  }
+ ],
+ "notes": [
+  "难度星级按题号位置与题型自动估算，不是官方或教师评定，仅作找题时的粗略参考。",
+  "知识点关键词由规则自动标注（每题 1–3 个），可能存在偏差，欢迎作为检索入口而非权威分类。",
+  "答案与解析来自上游开源题库；部分年份原数据未收录答案或解析，页面会显示“暂缺”。",
+  "2026 年试卷来自上游开源整理，部分属于网传回忆版，仅供练习参考。",
+  "共 3 道程序框图题在数据包中缺少成图，页面保留题文并标注“题图缺失”。"
+ ]
+}
