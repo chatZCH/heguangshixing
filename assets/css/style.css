@@ -2552,6 +2552,12 @@ body.pdf-transfer .pdf-result-panel { box-shadow: 0 8px 32px rgba(4, 10, 22, .12
   position: absolute; top: 12px; right: 18px;
   font: 700 42px/1 var(--font-sans); color: var(--gold-2);
 }
+.wechat-menu-hint {
+  position: absolute; top: 62px; right: 14px; margin: 0;
+  max-width: calc(100vw - 36px);
+  font-size: 13px; line-height: 1.5; color: #ffd98a; text-align: right;
+  letter-spacing: .02em;
+}
 .wechat-browser-card {
   width: min(100%, 460px); padding: 24px; text-align: center;
   border: 1px solid var(--line); border-radius: 18px; background: var(--card);
