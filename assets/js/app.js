@@ -16,12 +16,12 @@
   const toggle = byId('accountToggle');
   const pass = byId('accountPassword');
   const sessionKey = 'hgs.account.v1';
-  let session, renewal, member, signingUp = false, ending = false;
+  let session, renewal, member, ending = false;
   const panel = byId('usagePanel');
   const messages = {
-    invalid:'用户名或密码不正确。', signup:'注册未完成，请换个用户名或尝试登录。',
+    invalid:'用户名或密码不正确。',
     limit:'操作太频繁，请稍后再试。', format:'请检查用户名和密码格式，密码最多 72 字节。',
-    denied:'没有查看统计的权限。', expired:'登录已过期，请重新登录。',
+    denied:'此入口仅供站长使用。', expired:'登录已过期，请重新登录。',
     unavailable:'暂时无法连接账号服务，请稍后重试。'
   };
   async function request(data, token) {
@@ -57,43 +57,68 @@
     ending = true;
     const token = session?.access;
     forget();
+    try { sessionStorage.removeItem(guestKey); } catch {}
     if (panel.open) panel.close();
     document.body.classList.add('hgs-locked');
     byId('accountGate').hidden = false;
     form.reset();
     submit.disabled = toggle.disabled = true;
-    status.textContent = '正在返回登录页…';
+    status.textContent = '正在返回入口…';
     if (logout && token) await request({action:'logout'},token).catch(()=>{});
     location.reload();
   }
   const expired = e => ['expired','invalid'].includes(e.message);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  const guestKey = 'hgs.visitor.v1';
+  const validName = name => typeof name === 'string' && /^[\p{L}\p{N}_-]{1,20}$/u.test(name);
+  function visitor(name) {
+    let id;
+    try { id = localStorage.getItem(guestKey); } catch {}
+    if (!/^[a-f0-9-]{36}$/.test(id)) {
+      id = crypto.randomUUID();
+      try { localStorage.setItem(guestKey, id); } catch {}
+    }
+    return {name, id, guest:true, admin:false};
+  }
+
   function startLogin() {
-    if (document.body.classList.contains('pdf-transfer'))
-      byId('accountLead').textContent = '登录后将直接打开试卷下载页面。';
+    const transfer = document.body.classList.contains('pdf-transfer');
+    const nameInput = byId('accountName');
+    let adminMode = false;
+    function showForm() {
+      byId('accountTitle').textContent = adminMode ? '站长登录' : '进入题库';
+      byId('accountLead').textContent = transfer ? '进入后将直接打开试卷下载页面。' :
+        adminMode ? '登录后可查看使用统计。' : '输入用户名即可使用中考和高考数学真题库。';
+      byId('passwordFields').hidden = !adminMode;
+      pass.disabled = !adminMode;
+      pass.value = '';
+      nameInput.autocomplete = adminMode ? 'username' : 'off';
+      submit.textContent = adminMode ? '登录' : '进入题库';
+      toggle.textContent = adminMode ? '返回访客入口' : '站长登录';
+      status.textContent = '';
+    }
+    showForm();
     return new Promise(resolve => {
       toggle.onclick = () => {
-        signingUp = !signingUp;
-        pass.value = '';
-        pass.autocomplete = signingUp?'new-password':'current-password';
-        byId('accountTitle').textContent = signingUp?'注册账号':'登录题库';
-        byId('signupNote').hidden = !signingUp;
-        submit.textContent = signingUp?'注册并登录':'登录';
-        toggle.textContent = signingUp?'已有账号？登录':'没有账号？注册';
-        status.textContent = '';
+        adminMode = !adminMode;
+        showForm();
+        nameInput.focus();
       };
       async function login(resume) {
         submit.disabled = toggle.disabled = true;
-        status.textContent = resume?'正在验证登录…':'正在连接…';
+        status.textContent = '正在验证站长身份…';
         try {
           if (!resume) {
-            const name = byId('accountName').value.trim().toLowerCase();
+            const name = nameInput.value.trim().toLowerCase();
             const password = pass.value;
             pass.value = '';
-            remember(await request({action:signingUp?'signup':'login',name,password}));
+            remember(await request({action:'login',name,password}));
           }
           const result = await authorized({action:'check'});
-          if (!result.id || !/^[a-z][a-z0-9_]{3,23}$/.test(result.name)) throw new Error('invalid');
-          status.textContent = '正在加载题库…';
+          if (!result.admin || !result.id || !validName(result.name)) {
+            await request({action:'logout'},session.access).catch(()=>{});
+            throw new Error('denied');
+          }
           resolve(result);
         } catch (e) {
           forget();
@@ -101,18 +126,37 @@
           submit.disabled = toggle.disabled = false;
         }
       }
-      form.onsubmit = e => { e.preventDefault(); if (!submit.disabled) login(false); };
+      form.onsubmit = e => {
+        e.preventDefault();
+        if (submit.disabled) return;
+        if (adminMode) return login(false);
+        const name = nameInput.value.trim();
+        if (!validName(name)) {
+          status.textContent = '请输入 1–20 个文字、数字、下划线或短横线。';
+          return;
+        }
+        submit.disabled = toggle.disabled = true;
+        try { sessionStorage.setItem(guestKey,name); } catch {}
+        resolve(visitor(name));
+      };
       try {
         session = JSON.parse(sessionStorage.getItem(sessionKey));
-        if (session?.access) login(true);
+        if (session?.access) {
+          adminMode = true;
+          showForm();
+          return login(true);
+        }
+        const name = sessionStorage.getItem(guestKey);
+        if (validName(name)) resolve(visitor(name));
       } catch { forget(); }
     });
   }
 
   function accountLinks() {
-    return '<div class="hgs-account"><span>账号 · '+member.name+'</span>'+
+    const label = member.guest ? '访客' : '站长';
+    return '<div class="hgs-account"><span>'+label+' · '+esc(member.name)+'</span>'+
       (member.admin?'<button type="button" data-hgs="report">使用统计</button>':'')+
-      '<button type="button" data-hgs="logout">退出登录</button></div>';
+      '<button type="button" data-hgs="logout">'+(member.guest?'更换用户名':'退出登录')+'</button></div>';
   }
   function watchAccount() {
     let lastInput = Date.now(), pending = false, lastSent = 0, attempted = 0, lastVerified = Date.now();
@@ -123,12 +167,18 @@
       pending = true;
       attempted = Date.now();
       try {
+        if (member.guest) {
+          if (!active) return;
+          await request({action:'visit',browser_id:member.id,name:member.name});
+          lastSent = Date.now();
+          return;
+        }
         const result = await authorized({action:active?'pulse':'check'});
         if (result.id!==member.id || result.admin!==member.admin) return location.reload();
         lastVerified = Date.now();
         if (active) lastSent = lastVerified;
       } catch (e) {
-        if (expired(e) || Date.now()-lastVerified>300000) endSession(false);
+        if (!member.guest && (expired(e) || Date.now()-lastVerified>300000)) endSession(false);
       } finally { pending=false; }
     }
     function activity() { lastInput=Date.now(); tick(); }
@@ -169,7 +219,7 @@
       list.replaceChildren();
       for (const item of result.rows) {
         const row = list.insertRow();
-        row.insertCell().textContent = item.account;
+        row.insertCell().textContent = item.account + (item.visitor?' · '+item.visitor:' · 账号');
         const state = row.insertCell();
         state.textContent = item.online?'● 在线':'离线';
         if (item.online) state.className = 'hgs-online';
@@ -179,7 +229,7 @@
       byId('usagePage').textContent = (page+1)+' / '+Math.max(1,Math.ceil(count/50));
       byId('usagePrev').disabled = page===0;
       byId('usageNext').disabled = (page+1)*50>=count;
-      note.textContent = (count?'':'暂无符合条件的账号 · ')+'更新于 '+dateText.format(new Date(result.at));
+      note.textContent = (count?'':'暂无符合条件的访客 · ')+'更新于 '+dateText.format(new Date(result.at));
     } catch (e) {
       if (current!==sequence) return;
       summary.replaceChildren(); list.replaceChildren();
@@ -196,7 +246,8 @@
   setInterval(()=>refreshReport(reportPage),30000);
 
   member = await startLogin();
-  window.__hgsScope = '.'+member.id;
+  status.textContent = '正在加载题库…';
+  window.__hgsScope = member.guest ? '.guest.'+member.name : '.'+member.id;
   try { await window.__loadBank(); } catch {
     status.textContent = '题库加载失败，请刷新页面重试。';
     return;
@@ -556,7 +607,6 @@
   const emptyZk = EXAM_IS_ZK && P.length === 0 && Q.length === 0;
 
   const fmt = n => Number(n).toLocaleString('en-US');
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const normSpace = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
 
   /* ------------------------------------------------------- 统计派生数据 */
@@ -1853,7 +1903,7 @@
     need.forEach(src => {
       const s = document.createElement('script');
       /* 版本号与 index.html 中脚本引用保持一致，用于击穿浏览器旧缓存 */
-      s.src = src + '?v=20261224-1558';
+      s.src = src + '?v=20261224-2005';
       s.onload = s.onerror = done;
       document.head.appendChild(s);
     });
