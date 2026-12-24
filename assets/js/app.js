@@ -1652,7 +1652,7 @@
     need.forEach(src => {
       const s = document.createElement('script');
       /* 版本号与 index.html 中脚本引用保持一致，用于击穿浏览器旧缓存 */
-      s.src = src + '?v=20261224-1322';
+      s.src = src + '?v=20261224-1341';
       s.onload = s.onerror = done;
       document.head.appendChild(s);
     });
@@ -2681,7 +2681,10 @@
       chip.className = 'exam-chip' + (EXAM_IS_ZK ? ' is-zk' : '');
       chip.href = '#/exam';
       chip.title = '切换中考 / 高考题库';
-      chip.textContent = EXAM_IS_ZK ? '中考' : '高考';
+      const label = EXAM_IS_ZK ? '中考' : '高考';
+      chip.setAttribute('aria-label', '当前为' + label + '，切换题库');
+      chip.innerHTML = label + '<svg class="exam-switch-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+        '<path d="M2 6h12l-3.5-3.5M14 10H2l3.5 3.5"/></svg>';
       actions.prepend(chip);
     }
   }
