@@ -1627,7 +1627,7 @@
     need.forEach(src => {
       const s = document.createElement('script');
       /* 版本号与 index.html 中脚本引用保持一致，用于击穿浏览器旧缓存 */
-      s.src = src + '?v=20261224-1249';
+      s.src = src + '?v=20261224-1303';
       s.onload = s.onerror = done;
       document.head.appendChild(s);
     });

@@ -2357,7 +2357,7 @@ textarea.plot-input { height: 82px; padding: 8px 11px; resize: vertical; line-he
   .menu-btn { width: auto; height: auto; min-height: 38px; padding: 2px 4px; background: transparent; }
   .menu-btn > svg { display: none; }
   .browser-hint { display: flex; flex-direction: column; align-items: center; color: #fff0bc; font-size: 10px; line-height: 1.25; white-space: nowrap; }
-  .browser-hint > :first-child { font-size: 16px; font-weight: 800; line-height: 1; }
+  .browser-hint > :first-child { font-size: 16px; font-weight: 800; line-height: 1; transform: translateX(1cm); }
   .header-actions { gap: 5px; }
 }
 @media (max-width: 420px) {
@@ -2369,11 +2369,13 @@ textarea.plot-input { height: 82px; padding: 8px 11px; resize: vertical; line-he
   .brand-mark { width: 27px; height: 27px; }
   .exam-chip { padding: 0 7px; height: 27px; }
 }
+@media (max-width: 359px) {
+  .browser-hint { font-size: 9px; }
+}
 @media (max-width: 340px) {
   .brand-text small { display: none; }
   .brand-mark { width: 22px; height: 22px; }
   .header-fav { padding: 0 3px; }
-  .browser-hint { font-size: 9px; }
 }
 @media (max-width: 340px) { .brand-mark { display: none; } .header-inner { gap: 2px; } .header-actions { gap: 3px; } }
 
