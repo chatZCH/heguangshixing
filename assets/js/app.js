@@ -1702,7 +1702,7 @@
     if (exportBusy) return;
     const trigger = job.trigger || null;
     exportBusy = true;
-    pdfBusyEl('正在准备导出…', '请保持页面打开，不要切走或锁屏');
+    pdfBusyEl('正在准备导出…', '第一次下载试卷会有些慢，请耐心等待。请保持页面打开，不要切走或锁屏');
     const btns = Array.from(document.querySelectorAll('[data-action="compose-print-pdf"], [data-action="paper-pdf"]'));
     btns.forEach(b => { b.disabled = true; });
     if (trigger) trigger.disabled = true;
@@ -1715,6 +1715,7 @@
           if (!p) return;
           if (p.phase === 'render') pdfBusyUpdate('正在渲染第 ' + (p.done || 1) + ' / ' + p.total + ' 页…', '试卷越长耗时越久，请保持页面打开');
           else if (p.phase === 'assemble') pdfBusyUpdate('正在合并 PDF 文件…', '马上就好');
+          else if (p.phase === 'lib') pdfBusyUpdate(p.text || '正在加载 PDF 引擎…', '第一次下载试卷会有些慢，请耐心等待。请保持页面打开，不要切走或锁屏');
           else pdfBusyUpdate(p.text || '正在生成 PDF…', '请保持页面打开，不要切走或锁屏');
         }
       });
@@ -1937,7 +1938,7 @@
     if (window[key]) return window[key];
     const src = EXAM_IS_ZK ? 'data/bank_zk.js' : 'data/bank.js';
     const s = document.createElement('script');
-    s.src = src + '?v=20261224-2310';
+    s.src = src + '?v=20261224-2326';
     if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
       await new Promise((resolve, reject) => {
         s.onload = resolve;
