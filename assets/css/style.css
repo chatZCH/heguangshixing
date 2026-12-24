@@ -2558,3 +2558,24 @@ body.pdf-transfer .pdf-result-panel { box-shadow: 0 8px 32px rgba(4, 10, 22, .12
   .k-expanded { padding-left: 6px; }
   .pdf-result-actions .back-button { width: 100%; }
 }
+
+/* 微信内置浏览器打开指引 */
+.wechat-browser body { padding-top: 0; background: #101a2e; }
+.wechat-browser-gate:not([hidden]) {
+  display: grid; place-items: center; min-height: 100vh;
+  padding: 72px 18px 24px;
+}
+.wechat-menu-arrow {
+  position: absolute; top: 12px; right: 18px;
+  font: 700 42px/1 var(--font-sans); color: var(--gold-2);
+}
+.wechat-browser-card {
+  width: min(100%, 460px); padding: 24px; text-align: center;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--card);
+}
+.wechat-browser-card h1 { font-size: 24px; margin: 0 0 8px; }
+.wechat-browser-card > p { margin: 0 0 14px; }
+.wechat-browser-card .btn { min-height: 48px; width: 100%; font-size: 16px; }
+.wechat-browser-card textarea { width: 100%; margin-top: 12px; padding: 8px; resize: vertical; }
+.wechat-browser-card .wechat-copy-status { margin: 8px 0 0; font-size: 14px; }
+.wechat-copy-status:empty { margin: 0; }

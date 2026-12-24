@@ -8,7 +8,7 @@
   <meta http-equiv="Expires" content="0">
   <meta name="description" content="鹤光拾星：2016—2026 年中国高考数学真题库。按知识点、试卷、关键词或公式检索，含难度星级、参考解析与精准题图。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="鹤光拾星·中考高考数学真题库">
+  <meta property="og:title" content="鹤光拾星.中考高考数学真题库">
   <meta property="og:description" content="按知识点、试卷、关键词或公式查找中考和高考数学真题。">
   <meta property="og:url" content="https://chatzch.github.io/heguangshixing/">
   <meta property="og:image" content="https://chatzch.github.io/heguangshixing/assets/share-cover.jpg">
@@ -18,12 +18,13 @@
   <meta property="og:image:alt" content="星空中的地球与月球">
   <link rel="image_src" href="assets/share-cover.jpg">
   <meta name="theme-color" content="#101a2e">
-  <title>鹤光拾星 · 高考数学真题库</title>
+  <title>鹤光拾星.中考高考数学真题库</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261224-1345">
-  <link rel="stylesheet" href="assets/css/supercalc.css?v=20261224-1345">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261224-1414">
+  <link rel="stylesheet" href="assets/css/supercalc.css?v=20261224-1414">
   <style>
+    .wechat-browser body > :not(#wechatBrowserGate) { display: none !important; }
     @media (max-width: 760px) {
       body:not(.gate-locked) #view {
         padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
@@ -31,12 +32,48 @@
     }
   </style>
 
+  <script>
+    if (/MicroMessenger/i.test(navigator.userAgent)) document.documentElement.classList.add('wechat-browser');
+  </script>
 </head>
 <body>
+  <main id="wechatBrowserGate" class="wechat-browser-gate" aria-labelledby="wechatBrowserTitle" hidden>
+    <span class="wechat-menu-arrow" aria-hidden="true">↑</span>
+    <section class="wechat-browser-card">
+      <h1 id="wechatBrowserTitle">请在浏览器打开</h1>
+      <p>点右上角 <b>···</b>，选择<b>「在浏览器打开」</b>。</p>
+      <button type="button" id="wechatCopyLink" class="btn btn-primary">复制链接</button>
+      <textarea id="wechatLink" rows="3" aria-label="当前网页链接" readonly hidden></textarea>
+      <p id="wechatCopyStatus" class="wechat-copy-status" role="status"></p>
+    </section>
+  </main>
+  <script>
+    (function () {
+      if (!document.documentElement.classList.contains('wechat-browser')) return;
+      document.getElementById('wechatBrowserGate').hidden = false;
+      var link = document.getElementById('wechatLink');
+      var status = document.getElementById('wechatCopyStatus');
+      document.getElementById('wechatCopyLink').addEventListener('click', async function () {
+        var address = location.href;
+        try {
+          await navigator.clipboard.writeText(address);
+          link.hidden = true;
+          status.textContent = '链接已复制，请粘贴到浏览器地址栏。';
+        } catch (e) {
+          link.hidden = false;
+          link.value = address;
+          link.focus();
+          link.select();
+          status.textContent = '请长按链接并复制，再粘贴到浏览器地址栏。';
+        }
+      });
+    })();
+  </script>
   <script>
     /* 双题库装载：localStorage 记忆用户在中考/高考间做出的选择；
        未选择时先装高考题库供入口页展示统计，中考题库 bank_zk.js 由入口页按需注入 */
     (function () {
+      if (document.documentElement.classList.contains('wechat-browser')) return;
       var exam = '';
       try { exam = localStorage.getItem('shixiang.exam.v1') || ''; } catch (e) {}
       // A copied paper/compose link carries its own bank choice before any bank script loads.
@@ -153,16 +190,17 @@
   <script src="assets/vendor/katex/katex.min.js"></script>
   <script>
     (function () {
+      if (document.documentElement.classList.contains('wechat-browser')) return;
       var exam = window.__EXAM;
-      document.write('<script src="data/' + (exam === 'zhongkao' ? 'bank_zk.js' : 'bank.js') + '?v=20261224-1345"><\/script>');
+      document.write('<script src="data/' + (exam === 'zhongkao' ? 'bank_zk.js' : 'bank.js') + '?v=20261224-1414"><\/script>');
     })();
   </script>
-  <script src="assets/js/plotter.js?v=20261224-1345"></script>
-  <script src="assets/js/equation.js?v=20261224-1345"></script>
-  <script src="assets/js/supercalc.js?v=20261224-1345"></script>
-  <script src="assets/js/pdfexport.js?v=20261224-1345"></script>
-  <script src="data/scores.js?v=20261224-1345"></script>
-  <script src="data/dev_tags.js?v=20261224-1345"></script>
-  <script src="assets/js/app.js?v=20261224-1345"></script>
+  <script src="assets/js/plotter.js?v=20261224-1414"></script>
+  <script src="assets/js/equation.js?v=20261224-1414"></script>
+  <script src="assets/js/supercalc.js?v=20261224-1414"></script>
+  <script src="assets/js/pdfexport.js?v=20261224-1414"></script>
+  <script src="data/scores.js?v=20261224-1414"></script>
+  <script src="data/dev_tags.js?v=20261224-1414"></script>
+  <script src="assets/js/app.js?v=20261224-1414"></script>
 </body>
 </html>

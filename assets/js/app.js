@@ -5,6 +5,10 @@
 (function () {
   'use strict';
 
+  if (document.documentElement.classList.contains('wechat-browser')) return;
+
+  const SITE_TITLE = '鹤光拾星.中考高考数学真题库';
+
   /* ------------------------------------------------------------------ 题库选择 */
   /* shixiang.exam.v1：'zhongkao'（中考）| 空（高考，含历史用户）。入口选择页见 renderExamGate */
   const EXAM = window.__EXAM === 'zhongkao' ? 'zhongkao' : 'gaokao';
@@ -345,7 +349,6 @@
   const HOT_TERMS_ZK = ['二次函数图象与性质', '切线的性质与判定', '相似三角形的判定与性质', '全等三角形的判定', '垂径定理', '解直角三角形应用', '一元二次方程根的判别式', '概率与树状图法'];
   const HOT_TERMS = EXAM_IS_ZK ? HOT_TERMS_ZK : HOT_TERMS_GK;
   /* 站点文案随题库切换；高考保持原文案不变 */
-  const SITE_TITLE = EXAM_IS_ZK ? '鹤光拾星 · 四川中考数学真题库' : '鹤光拾星 · 高考数学真题库';
   const EXAM_EYEBROW = EXAM_IS_ZK ? '四川中考数学真题档案' : '高考数学真题档案';
   const EXAM_NAME = EXAM_IS_ZK ? '四川省中考数学试卷' : '高考数学试卷';
   const years = EXAM_IS_ZK
@@ -1652,7 +1655,7 @@
     need.forEach(src => {
       const s = document.createElement('script');
       /* 版本号与 index.html 中脚本引用保持一致，用于击穿浏览器旧缓存 */
-      s.src = src + '?v=20261224-1345';
+      s.src = src + '?v=20261224-1414';
       s.onload = s.onerror = done;
       document.head.appendChild(s);
     });
@@ -1665,7 +1668,7 @@
   function renderExamGateLocked() {
     document.body.classList.add('gate-locked');
     view.innerHTML = '<div class="view-enter">' + examGateHTML() + '</div>';
-    document.title = '鹤光拾星 · 选择题库';
+    document.title = SITE_TITLE;
     injectGateBank();
     bindExamGate();
   }
