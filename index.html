@@ -21,8 +21,8 @@
   <title>鹤光拾星.中考高考数学真题库</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261224-1414">
-  <link rel="stylesheet" href="assets/css/supercalc.css?v=20261224-1414">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261224-1558">
+  <link rel="stylesheet" href="assets/css/supercalc.css?v=20261224-1558">
   <style>
     .wechat-browser body > :not(#wechatBrowserGate) { display: none !important; }
     @media (max-width: 760px) {
@@ -74,6 +74,7 @@
        未选择时先装高考题库供入口页展示统计，中考题库 bank_zk.js 由入口页按需注入 */
     (function () {
       if (document.documentElement.classList.contains('wechat-browser')) return;
+      document.body.classList.add('hgs-locked');
       var exam = '';
       try { exam = localStorage.getItem('shixiang.exam.v1') || ''; } catch (e) {}
       // A copied paper/compose link carries its own bank choice before any bank script loads.
@@ -96,6 +97,39 @@
       window.__EXAM = exam;
     })();
   </script>
+  <main id="accountGate" class="hgs-login">
+    <form id="accountForm" class="hgs-card">
+      <div class="hgs-name"><img src="assets/favicon.svg" width="38" height="38" alt=""> 鹤光拾星</div>
+      <h1 id="accountTitle">登录题库</h1>
+      <p id="accountLead">登录后可使用中考和高考数学真题库。</p>
+      <label for="accountName">用户名</label>
+      <input id="accountName" autocomplete="username" autocapitalize="none" spellcheck="false"
+        pattern="[A-Za-z][A-Za-z0-9_]{3,23}" maxlength="24" placeholder="4–24 位，英文字母开头" required>
+      <label for="accountPassword">密码</label>
+      <input id="accountPassword" type="password" autocomplete="current-password" minlength="10"
+        maxlength="72" placeholder="至少 10 位" required>
+      <p class="hgs-note" id="signupNote" hidden>用户名可用英文字母、数字、下划线，不区分大小写。请用化名，勿填真实姓名。请妥善保存密码，暂不支持自助找回。</p>
+      <p class="hgs-note">本站使用 Supabase 管理账号。站长可查看用户名、首次和最近使用时间及在线状态。收藏与组卷保存在当前浏览器，登录后不会自动合并旧记录。</p>
+      <button id="accountSubmit" type="submit" class="btn btn-primary">登录</button>
+      <button id="accountToggle" type="button">没有账号？注册</button>
+      <div role="status" aria-live="polite" id="accountStatus"></div>
+    </form>
+  </main>
+  <dialog id="usagePanel" class="hgs-card" aria-labelledby="usageTitle">
+    <div class="hgs-row"><h2 id="usageTitle">使用统计</h2>
+      <button type="button" id="usageClose" class="btn btn-primary">← 返回</button></div>
+    <p>按账号去重 · 北京时间 · 最近 2 分钟内活跃计为在线</p>
+    <div id="usageTotals"></div>
+    <div class="hgs-row"><label><input type="checkbox" id="usageOnline"> 只看在线</label>
+      <button class="btn" type="button" id="usageRefresh">刷新</button></div>
+    <div id="usageStatus" role="status"></div>
+    <div class="hgs-scroll"><table>
+      <thead><tr><th>用户名</th><th>状态</th><th>首次使用</th><th>最近活跃</th></tr></thead>
+      <tbody id="usageList"></tbody>
+    </table></div>
+    <div class="hgs-row"><button type="button" class="btn" id="usagePrev">上一页</button>
+      <span id="usagePage"></span><button type="button" class="btn" id="usageNext">下一页</button></div>
+  </dialog>
   <a class="skip-link" href="#view">跳到主要内容</a>
 
   <header class="site-header" id="siteHeader">
@@ -186,21 +220,27 @@
     })();
   </script>
 
-  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
   <script src="assets/vendor/katex/katex.min.js"></script>
   <script>
     (function () {
       if (document.documentElement.classList.contains('wechat-browser')) return;
-      var exam = window.__EXAM;
-      document.write('<script src="data/' + (exam === 'zhongkao' ? 'bank_zk.js' : 'bank.js') + '?v=20261224-1414"><\/script>');
+      window.__loadBank = function () {
+        return new Promise(function (resolve, reject) {
+          var script = document.createElement('script');
+          script.src = 'data/' + (window.__EXAM === 'zhongkao' ? 'bank_zk.js' : 'bank.js') + '?v=20261224-1558';
+          script.onload = resolve;
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+      };
     })();
   </script>
-  <script src="assets/js/plotter.js?v=20261224-1414"></script>
-  <script src="assets/js/equation.js?v=20261224-1414"></script>
-  <script src="assets/js/supercalc.js?v=20261224-1414"></script>
-  <script src="assets/js/pdfexport.js?v=20261224-1414"></script>
-  <script src="data/scores.js?v=20261224-1414"></script>
-  <script src="data/dev_tags.js?v=20261224-1414"></script>
-  <script src="assets/js/app.js?v=20261224-1414"></script>
+  <script src="assets/js/plotter.js?v=20261224-1558"></script>
+  <script src="assets/js/equation.js?v=20261224-1558"></script>
+  <script src="assets/js/supercalc.js?v=20261224-1558"></script>
+  <script src="assets/js/pdfexport.js?v=20261224-1558"></script>
+  <script src="data/scores.js?v=20261224-1558"></script>
+  <script src="data/dev_tags.js?v=20261224-1558"></script>
+  <script src="assets/js/app.js?v=20261224-1558"></script>
 </body>
 </html>

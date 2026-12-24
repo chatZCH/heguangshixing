@@ -2579,3 +2579,52 @@ body.pdf-transfer .pdf-result-panel { box-shadow: 0 8px 32px rgba(4, 10, 22, .12
 .wechat-browser-card textarea { width: 100%; margin-top: 12px; padding: 8px; resize: vertical; }
 .wechat-browser-card .wechat-copy-status { margin: 8px 0 0; font-size: 14px; }
 .wechat-copy-status:empty { margin: 0; }
+
+/* 登录和站长统计 */
+body.hgs-locked { padding:0!important; background:#0f192c; }
+body.hgs-locked > :not(#accountGate) { display:none!important; }
+.hgs-login { min-height:100vh; min-height:100dvh; display:grid; place-items:center; padding:24px 16px;
+  background:radial-gradient(ellipse at top,#253d63 0,transparent 70%),#0f192c; }
+.hgs-login[hidden], .hgs-card [hidden] { display:none!important; }
+.hgs-card { width:min(100%,420px); background:#fffef9; color:#171f32; border:0; border-radius:20px;
+  padding:clamp(20px,5vw,36px); box-shadow:0 18px 70px #02081942; font-size:15px; line-height:1.6; }
+.hgs-name,.hgs-row,.hgs-account { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.hgs-name { font:bold 23px var(--serif,serif); }
+.hgs-card h1 { font-size:27px; margin:20px 0 0; }
+.hgs-card h2 { font-size:23px; margin:0; }
+.hgs-card p { color:#536073; margin:5px 0 16px; }
+.hgs-card .hgs-note { font-size:13px; margin-top:12px; }
+.hgs-login label { display:block; font-weight:700; margin:12px 0 5px; }
+.hgs-login input { display:block; box-sizing:border-box; width:100%; padding:12px; font-size:16px;
+  background:white; border:1px solid #a7b1bf; border-radius:9px; color:#162038; }
+.hgs-login button { width:100%; min-height:45px; font-size:16px; }
+#accountToggle { background:none; color:#2a5278; border:0; cursor:pointer; }
+#accountStatus { text-align:center; color:#9f351d; }
+.hgs-account { margin:12px 0; font-size:14px; color:#ffe9bc; overflow-wrap:anywhere; }
+.gate-inner .hgs-account { justify-content:center; }
+.hgs-account button { background:#fff8e5; color:#222e40; border:0; border-radius:20px;
+  font-weight:bold; padding:8px 13px; cursor:pointer; }
+#usagePanel { margin:auto; width:min(94vw,790px); max-width:94vw; max-height:90dvh; overflow:auto; }
+#usagePanel::backdrop { background:#081329bb; }
+.hgs-row { justify-content:space-between; margin:10px 0; }
+#usageTotals { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+#usageTotals div { padding:10px; border-radius:12px; font-size:13px; color:#475770; background:#eef2f6; }
+#usageTotals strong { display:block; font-size:24px; color:#10203d; }
+#usageTotals div:last-child strong,.hgs-online { color:#006c54; font-weight:bold; }
+.hgs-scroll { overflow:auto; max-height:42vh; }
+.hgs-scroll table { width:100%; font-size:14px; text-align:left; white-space:nowrap; border-collapse:collapse; }
+.hgs-scroll th { position:sticky; top:0; background:#f5efdf; }
+.hgs-scroll td,.hgs-scroll th { border-bottom:1px solid #e4e8ee; padding:9px; }
+#usageStatus { color:#485974; font-size:13px; margin:8px 0; }
+
+@media (max-width:640px) {
+  #usagePanel { padding:18px; }
+  .hgs-scroll table,.hgs-scroll tbody { display:block; }
+  .hgs-scroll thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  .hgs-scroll tr { display:grid; grid-template-columns:1fr auto; gap:3px 8px; padding:12px 0; border-bottom:1px solid #dce2ea; }
+  .hgs-scroll td { padding:0; border:none; }
+  .hgs-scroll td:first-child { font-weight:bold; white-space:normal; overflow-wrap:anywhere; }
+  .hgs-scroll td:nth-child(n+3) { grid-column:1/-1; color:#46566e; font-size:13px; }
+  .hgs-scroll td:nth-child(3)::before { content:"首次使用　"; }
+  .hgs-scroll td:nth-child(4)::before { content:"最近活跃　"; }
+}

@@ -1903,7 +1903,7 @@
   function makeHistoryStore() {
     var list = [];
     try {
-      var raw = global.localStorage && global.localStorage.getItem(HIST_KEY);
+      var raw = global.localStorage && global.localStorage.getItem(HIST_KEY + global.__hgsScope);
       if (raw) {
         var arr = JSON.parse(raw);
         if (Object.prototype.toString.call(arr) === '[object Array]') {
@@ -1924,7 +1924,7 @@
 
   function saveHistory(list) {
     try {
-      if (global.localStorage) global.localStorage.setItem(HIST_KEY, JSON.stringify(list.slice(0, MAX_HISTORY)));
+      if (global.localStorage) global.localStorage.setItem(HIST_KEY + global.__hgsScope, JSON.stringify(list.slice(0, MAX_HISTORY)));
     } catch (e) { /* 忽略隐私模式下的存储失败 */ }
   }
 

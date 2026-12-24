@@ -2,10 +2,208 @@
    鹤光拾星 · 高考数学真题库 —— 前端应用
    纯静态、零构建；数据来自 data/bank.js（window.MATHBANK）
    ========================================================================== */
-(function () {
+(async function () {
   'use strict';
 
   if (document.documentElement.classList.contains('wechat-browser')) return;
+
+  // 登录凭据不写入站点文件。这里只配置云函数公开地址。
+  const endpoint = 'https://xfqfkpwhmliwgrnutvlt.supabase.co/functions/v1/hgs-account';
+  const byId = id => document.getElementById(id);
+  const form = byId('accountForm');
+  const status = byId('accountStatus');
+  const submit = byId('accountSubmit');
+  const toggle = byId('accountToggle');
+  const pass = byId('accountPassword');
+  const sessionKey = 'hgs.account.v1';
+  let session, renewal, member, signingUp = false, ending = false;
+  const panel = byId('usagePanel');
+  const messages = {
+    invalid:'用户名或密码不正确。', signup:'注册未完成，请换个用户名或尝试登录。',
+    limit:'操作太频繁，请稍后再试。', format:'请检查用户名和密码格式，密码最多 72 字节。',
+    denied:'没有查看统计的权限。', expired:'登录已过期，请重新登录。',
+    unavailable:'暂时无法连接账号服务，请稍后重试。'
+  };
+  async function request(data, token) {
+    const headers = {'Content-Type':'application/json'};
+    if (token) headers.Authorization = 'Bearer ' + token;
+    const response = await fetch(endpoint, {method:'POST', headers, body:JSON.stringify(data),
+      cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer', redirect:'error',
+      signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(25000):undefined});
+    const result = await response.json();
+    if (!response.ok || result.error) throw new Error(result.error || 'unavailable');
+    return result;
+  }
+  function remember(value) {
+    if (ending) return;
+    session = {access:value.access_token, refresh:value.refresh_token, until:Date.now()+value.expires_in*1000};
+    sessionStorage.setItem(sessionKey,JSON.stringify(session));
+  }
+  function forget() {
+    session = null;
+    try { sessionStorage.removeItem(sessionKey); } catch {}
+  }
+  async function authorized(data) {
+    if (!session || ending) throw new Error('expired');
+    if (Date.now() >= session.until-60000) {
+      if (!renewal) renewal = request({action:'refresh',refresh_token:session.refresh})
+        .then(remember).finally(() => { renewal=null; });
+      await renewal;
+    }
+    return request(data,session.access);
+  }
+  async function endSession(logout) {
+    if (ending) return;
+    ending = true;
+    const token = session?.access;
+    forget();
+    if (panel.open) panel.close();
+    document.body.classList.add('hgs-locked');
+    byId('accountGate').hidden = false;
+    form.reset();
+    submit.disabled = toggle.disabled = true;
+    status.textContent = '正在返回登录页…';
+    if (logout && token) await request({action:'logout'},token).catch(()=>{});
+    location.reload();
+  }
+  const expired = e => ['expired','invalid'].includes(e.message);
+  function startLogin() {
+    if (document.body.classList.contains('pdf-transfer'))
+      byId('accountLead').textContent = '登录后将直接打开试卷下载页面。';
+    return new Promise(resolve => {
+      toggle.onclick = () => {
+        signingUp = !signingUp;
+        pass.value = '';
+        pass.autocomplete = signingUp?'new-password':'current-password';
+        byId('accountTitle').textContent = signingUp?'注册账号':'登录题库';
+        byId('signupNote').hidden = !signingUp;
+        submit.textContent = signingUp?'注册并登录':'登录';
+        toggle.textContent = signingUp?'已有账号？登录':'没有账号？注册';
+        status.textContent = '';
+      };
+      async function login(resume) {
+        submit.disabled = toggle.disabled = true;
+        status.textContent = resume?'正在验证登录…':'正在连接…';
+        try {
+          if (!resume) {
+            const name = byId('accountName').value.trim().toLowerCase();
+            const password = pass.value;
+            pass.value = '';
+            remember(await request({action:signingUp?'signup':'login',name,password}));
+          }
+          const result = await authorized({action:'check'});
+          if (!result.id || !/^[a-z][a-z0-9_]{3,23}$/.test(result.name)) throw new Error('invalid');
+          status.textContent = '正在加载题库…';
+          resolve(result);
+        } catch (e) {
+          forget();
+          status.textContent = resume && expired(e)?messages.expired:(messages[e.message]||messages.unavailable);
+          submit.disabled = toggle.disabled = false;
+        }
+      }
+      form.onsubmit = e => { e.preventDefault(); if (!submit.disabled) login(false); };
+      try {
+        session = JSON.parse(sessionStorage.getItem(sessionKey));
+        if (session?.access) login(true);
+      } catch { forget(); }
+    });
+  }
+
+  function accountLinks() {
+    return '<div class="hgs-account"><span>账号 · '+member.name+'</span>'+
+      (member.admin?'<button type="button" data-hgs="report">使用统计</button>':'')+
+      '<button type="button" data-hgs="logout">退出登录</button></div>';
+  }
+  function watchAccount() {
+    let lastInput = Date.now(), pending = false, lastSent = 0, attempted = 0, lastVerified = Date.now();
+    async function tick() {
+      if (pending || ending || document.hidden || Date.now()-attempted<15000) return;
+      const active = Date.now()-lastInput<60000;
+      if (active ? Date.now()-lastSent<45000 : Date.now()-lastVerified<240000) return;
+      pending = true;
+      attempted = Date.now();
+      try {
+        const result = await authorized({action:active?'pulse':'check'});
+        if (result.id!==member.id || result.admin!==member.admin) return location.reload();
+        lastVerified = Date.now();
+        if (active) lastSent = lastVerified;
+      } catch (e) {
+        if (expired(e) || Date.now()-lastVerified>300000) endSession(false);
+      } finally { pending=false; }
+    }
+    function activity() { lastInput=Date.now(); tick(); }
+    for (const event of ['pointerdown','keydown','scroll','visibilitychange'])
+      document.addEventListener(event,activity,{passive:true,capture:true});
+    window.addEventListener('pageshow',e=>{ if (e.persisted) location.reload(); });
+    setInterval(tick,15000);
+    tick();
+    document.addEventListener('click',e=>{
+      const action = e.target.closest('[data-hgs]')?.dataset.hgs;
+      if (action==='logout') endSession(true);
+      if (action==='report' && member.admin) { panel.showModal(); refreshReport(0); }
+    });
+  }
+  const dateText = new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',dateStyle:'short',timeStyle:'medium',hour12:false});
+  let reportPage = 0, sequence = 0;
+  async function refreshReport(page) {
+    if (!panel.open || !member.admin || document.hidden) return;
+    const current = ++sequence;
+    const online = byId('usageOnline').checked;
+    const list = byId('usageList'), summary = byId('usageTotals'), note = byId('usageStatus');
+    note.textContent = '正在更新…';
+    try {
+      const result = await authorized({action:'report',page,online});
+      if (current!==sequence || !panel.open) return;
+      const count = online?result.online:result.total;
+      if (page>0 && page*50>=count) return refreshReport(0);
+      reportPage = page;
+      summary.replaceChildren();
+      for (const [label,value] of [['累计使用',result.total],['今日使用',result.today],['当前在线',result.online]]) {
+        const card = document.createElement('div');
+        card.textContent = label;
+        const number = document.createElement('strong');
+        number.textContent = value;
+        card.append(number);
+        summary.append(card);
+      }
+      list.replaceChildren();
+      for (const item of result.rows) {
+        const row = list.insertRow();
+        row.insertCell().textContent = item.account;
+        const state = row.insertCell();
+        state.textContent = item.online?'● 在线':'离线';
+        if (item.online) state.className = 'hgs-online';
+        for (const date of [item.first_seen,item.last_seen])
+          row.insertCell().textContent = dateText.format(new Date(date));
+      }
+      byId('usagePage').textContent = (page+1)+' / '+Math.max(1,Math.ceil(count/50));
+      byId('usagePrev').disabled = page===0;
+      byId('usageNext').disabled = (page+1)*50>=count;
+      note.textContent = (count?'':'暂无符合条件的账号 · ')+'更新于 '+dateText.format(new Date(result.at));
+    } catch (e) {
+      if (current!==sequence) return;
+      summary.replaceChildren(); list.replaceChildren();
+      note.textContent = messages[e.message]||messages.unavailable;
+      if (expired(e)) endSession(false);
+    }
+  }
+  byId('usageClose').onclick = () => panel.close();
+  panel.onclose = () => { sequence++; byId('usageList').replaceChildren(); byId('usageTotals').replaceChildren(); };
+  byId('usageOnline').onchange = () => refreshReport(0);
+  byId('usagePrev').onclick = () => refreshReport(Math.max(0,reportPage-1));
+  byId('usageNext').onclick = () => refreshReport(reportPage+1);
+  byId('usageRefresh').onclick = () => refreshReport(reportPage);
+  setInterval(()=>refreshReport(reportPage),30000);
+
+  member = await startLogin();
+  window.__hgsScope = '.'+member.id;
+  try { await window.__loadBank(); } catch {
+    status.textContent = '题库加载失败，请刷新页面重试。';
+    return;
+  }
+  byId('accountGate').hidden = true;
+  document.body.classList.remove('hgs-locked');
+  watchAccount();
 
   const SITE_TITLE = '鹤光拾星.中考高考数学真题库';
 
@@ -46,7 +244,7 @@
      内置：data/dev_tags.js → window.DEV_TAGS = { questions:{qid:[...]}, papers:{pid:[...]} }
      本机：localStorage['shixiang.devtags.v1'] 与内置同构；某个 id 在本机有记录时整条覆盖内置。
      页面内「＋标签」可给任意题目/试卷加任意文本标签，可导出 dev_tags.js 替换站点文件。 */
-  const DEV_TAG_KEY = 'shixiang.devtags.v1';
+  const DEV_TAG_KEY = 'shixiang.devtags.v1' + window.__hgsScope;
   const DEV_BASE = (window.DEV_TAGS && typeof window.DEV_TAGS === 'object') ? window.DEV_TAGS : {};
   let devOverlay = { questions: {}, papers: {} };
   try {
@@ -340,7 +538,7 @@
   const FAMILY_COLOR = { '全国卷': '#2f5d8a', '新高考卷': '#b0526b', '自主命题': '#3f7a63', '春季高考': '#b4832b', '四川中考': '#3f7a63' };
   const STAR_PATH = 'M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45 6.2 20.5l1.1-6.47L2.6 9.45l6.5-.95z';
   /* 中考题库的收藏/组卷/搜索历史独立存放；高考保持原键名不变 */
-  const SUFFIX = EXAM_IS_ZK ? '.zk' : '';
+  const SUFFIX = (EXAM_IS_ZK ? '.zk' : '') + window.__hgsScope;
   const FAV_KEY = 'shixiang.favs.v1' + SUFFIX;
   const PICK_KEY = 'shixiang.picked.v1' + SUFFIX;
   const COMPOSE_TITLE_KEY = 'shixiang.composeTitle.v1' + SUFFIX;
@@ -1626,7 +1824,7 @@
     }
     return '<div class="exam-gate"><div class="gate-inner">' +
       '<div class="gate-brand"><span aria-hidden="true">✦</span>鹤光拾星</div>' +
-      '<h1>选择题库，开始找题</h1>' +
+      accountLinks() + '<h1>选择题库，开始找题</h1>' +
       '<p class="gate-lead">中考与高考两个题库相互独立，页面结构、交互与功能完全一致；选择会记住，下次进入不再询问。</p>' +
       '<div class="gate-cards">' + card('zhongkao') + card('gaokao') + '</div>' +
       '<div class="gate-foot">进入后也可随时点击页头「高考 / 中考」角标返回本页切换。</div>' +
@@ -1655,7 +1853,7 @@
     need.forEach(src => {
       const s = document.createElement('script');
       /* 版本号与 index.html 中脚本引用保持一致，用于击穿浏览器旧缓存 */
-      s.src = src + '?v=20261224-1414';
+      s.src = src + '?v=20261224-1558';
       s.onload = s.onerror = done;
       document.head.appendChild(s);
     });
@@ -1741,7 +1939,7 @@
         renderPapers(params, '/');
     }
     const html = '<section class="hero"><div class="container hero-inner">' +
-      '<div class="hero-copy">' +
+      '<div class="hero-copy">' + accountLinks() +
       '<div class="eyebrow light">' + EXAM_EYEBROW + '</div>' +
       '<h1>在一千道题里，<br>找到属于你的<em>那颗星</em>。</h1>' +
       '<p class="hero-sub">把 <strong>' + fmt(META.paperCount) + ' 套真题</strong>、<strong>' + fmt(Q.length) + ' 道题目</strong>按知识点重新编排。按模块找题、按试卷刷题，或者直接搜关键词与公式——每道题都标了 <strong>1—5 颗星</strong>的难度参考。</p>' +
