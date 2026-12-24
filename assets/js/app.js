@@ -647,9 +647,8 @@
   const TYPE_LABEL = { single: '单选题', multiple: '多选题', fill: '填空题', solve: '解答题' };
   const TYPE_SHORT = { single: '单选', multiple: '多选', fill: '填空', solve: '解答' };
   const STAR_PATH = 'M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45 6.2 20.5l1.1-6.47L2.6 9.45l6.5-.95z';
-  /* 中考题库的收藏/组卷/搜索历史独立存放；高考保持原键名不变 */
+  /* 中考题库的组卷/搜索历史独立存放；高考保持原键名不变 */
   const SUFFIX = (EXAM_IS_ZK ? '.zk' : '') + window.__hgsScope;
-  const FAV_KEY = 'shixiang.favs.v1' + SUFFIX;
   const PICK_KEY = 'shixiang.picked.v1' + SUFFIX;
   const COMPOSE_TITLE_KEY = 'shixiang.composeTitle.v1' + SUFFIX;
   const RECENT_KEY = 'shixiang.recent.v1' + SUFFIX;
@@ -721,51 +720,18 @@
 
   const totalStarsAvg = Q.length ? Q.reduce((s, q) => s + q.stars, 0) / Q.length : null;
 
-  /* ---------------------------------------------------------- 收藏与最近 */
+  /* ---------------------------------------------------------- 最近与组卷 */
   function readArray(key) {
     try { const a = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
   }
-  let favs = new Set(readArray(FAV_KEY).filter(id => qById.has(id)));
   let recent = readArray(RECENT_KEY).filter(x => typeof x === 'string').slice(0, 8);
   let picked = readArray(PICK_KEY).filter(id => qById.has(id));
 
-  function saveFavs() {
-    try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch (e) { /* 忽略隐私模式 */ }
-    updateFavBadges();
-  }
-  function updateFavBadges() {
-    const el = document.getElementById('favCount');
-    if (el) { el.textContent = favs.size; el.classList.toggle('is-empty', favs.size === 0); }
-    const dot = document.getElementById('tabFavDot');
-    if (dot) dot.hidden = favs.size === 0;
-  }
   function addRecent(q) {
     q = (q || '').trim();
     if (!q) return;
     recent = [q, ...recent.filter(x => x !== q)].slice(0, 8);
     try { localStorage.setItem(RECENT_KEY, JSON.stringify(recent)); } catch (e) { /* ignore */ }
-  }
-  function toggleFav(id, btn) {
-    const q = qById.get(id);
-    if (!q) return;
-    const adding = !favs.has(id);
-    if (adding) favs.add(id); else favs.delete(id);
-    saveFavs();
-    document.querySelectorAll('[data-action="toggle-fav"][data-id="' + id + '"]').forEach(b => {
-      b.classList.toggle('is-active', adding);
-      b.textContent = adding ? '已在收藏夹' : '加入收藏夹';
-      b.setAttribute('aria-pressed', adding ? 'true' : 'false');
-      b.setAttribute('title', adding ? '点击取消收藏' : '加入收藏夹');
-      b.setAttribute('aria-label', adding ? '已在收藏夹' : '加入收藏夹');
-    });
-    showToast(adding ? '已收藏，可在「我的收藏」里回看' : '已取消收藏');
-    if (currentPath === '/favorites') {
-      const card = btn ? btn.closest('.q-card') : null;
-      if (!adding && card) card.remove();
-      const cnt = document.querySelector('[data-fav-count]');
-      if (cnt) cnt.textContent = favs.size;
-      if (favs.size === 0) handleRoute();
-    }
   }
 
   /* ------------------------------------------------------ KaTeX 富文本渲染 */
@@ -1142,9 +1108,6 @@
     return s;
   }
 
-  function heartSvg() {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5h11a1.5 1.5 0 0 1 1.5 1.5v14l-7-4.2L5 20V6a1.5 1.5 0 0 1 1.5-1.5z"/></svg>';
-  }
   function arrowSvg() {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   }
@@ -1157,12 +1120,6 @@
     });
     const qs = sp.toString();
     return '#' + path + (qs ? '?' + qs : '');
-  }
-
-  function favButton(q) {
-    const on = favs.has(q.id);
-    const label = on ? '已在收藏夹' : '加入收藏夹';
-    return '<button type="button" class="fav-btn' + (on ? ' is-active' : '') + '" data-action="toggle-fav" data-id="' + q.id + '" aria-label="' + label + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + (on ? '点击取消收藏' : '加入收藏夹') + '">' + label + '</button>';
   }
 
   function optionIsOnlyFig(content) {
@@ -1197,7 +1154,7 @@
     const kws = q.keywords.map(k => '<a class="kw" href="' + hashUrl('/knowledge', { topic: k.name }) + '" title="查看「' + esc(k.name) + '」相关题目">' + esc(k.name) + '</a>').join('') + devTagChipsHTML('questions', q.id) + devTagAddHTML('questions', q.id);
     return '<article class="q-card' + (compact ? ' is-compact' : '') + '" data-qid="' + q.id + '" style="' + style + '">' +
       '<div class="q-top"><div class="q-origin">' + origin + '<span class="chip chip-type type-' + q.type + '">' + TYPE_LABEL[q.type] + '</span>' + (q.optional ? '<span class="chip chip-soft">选做 ' + esc(q.optional) + '</span>' : '') + '</div>' +
-      '<div class="q-top-right">' + starsWithText(q.stars) + pickButton(q) + favButton(q) + '</div></div>' +
+      '<div class="q-top-right">' + starsWithText(q.stars) + pickButton(q) + '</div></div>' +
       '<div class="q-stem rich-text">' + renderStem(q) + '</div>' +
       renderOptions(q) +
       '<div class="q-foot"><div class="q-kws">' + kws + '</div><div class="q-actions">' + ansBtn + detailBtn + '</div></div>' +
@@ -1293,7 +1250,7 @@
     const html = '<div class="modal-backdrop" data-action="close-modal" role="presentation">' +
       '<div class="qmodal" role="dialog" aria-modal="true" aria-labelledby="qmodalTitle" style="' + style + '">' +
       '<div class="qmodal-head"><div class="q-origin"><a class="chip chip-paper" href="#/paper/' + encodeURIComponent(p.id) + '" data-close-on-click>' + p.year + ' · ' + esc(p.shortName) + '</a><span class="q-no">第 ' + q.no + ' 题' + scoreTag(q) + '</span><span class="chip chip-type type-' + q.type + '" id="qmodalTitle">' + TYPE_LABEL[q.type] + '</span>' + (q.optional ? '<span class="chip chip-soft">选做 ' + esc(q.optional) + '</span>' : '') + '<span class="stars-wrap">' + starsHTML(q.stars, true) + '<span class="stars-text">' + q.stars + '/5</span></span></div>' +
-      '<div class="modal-actions">' + pickButton(q) + favButton(q) + '<button type="button" class="modal-close-btn back-button" data-action="close-modal" aria-label="返回题目列表">返回</button></div></div>' +
+      '<div class="modal-actions">' + pickButton(q) + '<button type="button" class="modal-close-btn back-button" data-action="close-modal" aria-label="返回题目列表">返回</button></div></div>' +
       '<div class="qmodal-body"><div class="q-stem rich-text">' + renderStem(q) + '</div>' + renderOptions(q) + answerBlock + solutionBlock +
       '<div class="modal-foot"><div class="q-kws">' + kws + '</div><div class="modal-links">' + geoHint + '<a class="btn btn-ghost btn-sm" href="#/paper/' + encodeURIComponent(p.id) + '" data-close-on-click>查看本卷全部题目</a></div></div></div></div></div>';
     openOverlay(html);
@@ -1938,7 +1895,7 @@
     if (window[key]) return window[key];
     const src = EXAM_IS_ZK ? 'data/bank_zk.js' : 'data/bank.js';
     const s = document.createElement('script');
-    s.src = src + '?v=20261224-2336';
+    s.src = src + '?v=20261225-0012';
     if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
       await new Promise((resolve, reject) => {
         s.onload = resolve;
@@ -2695,30 +2652,6 @@
     execute(true);
   }
 
-  /* ====================================================================== 收藏 */
-  function renderFavorites() {
-    const qs = Q.filter(q => favs.has(q.id)).sort((a, b) => b.year - a.year || b.no - a.no);
-    const head = '<section class="page-head"><div class="container"><div class="breadcrumb"><a href="#/">首页</a><i>/</i><span>我的收藏</span></div><div class="eyebrow">Saved questions</div><h1>我的收藏</h1><p class="lead">收藏仅保存在本机浏览器，换设备或清除浏览器数据后会丢失。</p></div></section>';
-    let body = '<section class="section-tight"><div class="container">';
-    if (!qs.length) {
-      body += '<div class="empty-state"><div class="glyph">' + heartSvg() + '</div><h3>还没有收藏题目</h3><p>浏览题目时点一下右上角的书签图标，觉得值得回看的题就会出现在这里。先随机抽一道试试？</p><a class="btn btn-primary" href="#/papers">去试卷档案看看 ' + arrowSvg() + '</a></div>';
-    } else {
-      body += '<div class="fav-toolbar"><span class="count">已收藏 <b data-fav-count>' + qs.length + '</b> 道题</span><button type="button" class="btn btn-ghost btn-sm" id="clearFavs">清空收藏</button></div>' + questionList(qs);
-    }
-    body += '</div></section>';
-    return head + body;
-  }
-  function initFavorites() {
-    const btn = document.getElementById('clearFavs');
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-      if (!favs.size) return;
-      if (window.confirm('确定清空全部 ' + favs.size + ' 道收藏题吗？此操作不可撤销。')) {
-        favs.clear(); saveFavs(); handleRoute(); showToast('收藏已清空');
-      }
-    });
-  }
-
   /* ====================================================================== 关于 */
   function renderAbout() {
     if (EXAM_IS_ZK) {
@@ -2731,7 +2664,7 @@
     const content = '<section class="section-tight"><div class="container"><div class="about-grid"><div>' +
       '<div class="about-card" id="source"><h2>题目与题图从哪里来</h2><p>本站的题目正文、参考答案、解析与题图，整理自 DxAThing 维护的开源 LaTeX 项目 <a href="https://github.com/DxAThing/Gaokao-Math-Problems-Compilation" target="_blank" rel="noopener" style="color:var(--orange-dark);text-decoration:underline"><em>Gaokao-Math-Problems-Compilation</em> ↗</a>。该项目对 1952—2026 年的高考数学真题做了 LaTeX 重排、题图 TikZ 重绘与解析整理，并说明其大部分试题源头来自 deekur 的 <em>gaokaomath</em> 仓库。</p><p>2017 年另有 12 套省卷（北京文/理、天津文、山东理、全国 I/II/III 文理、江苏、浙江）来自解析版文档，经结构化后入库；这些卷的公式与图形保留原文档位图（PNG）在题面原位显示，未做 OCR 改写。</p><p>2016 年 20 套试卷也来自解析版文档，公式按原稿使用位图或数学排版。部分题目仅有参考答案。上海春考卷的附加题 1—7 在站内接续编号为 30—36，题干保留附加题原号。</p>' +
       '<div class="about-stat-grid"><div class="about-stat"><b>' + fmt(META.paperCount) + '</b><span>收录试卷（' + YEAR_RANGE + '）</span></div><div class="about-stat"><b>' + fmt(Q.length) + '</b><span>道题目</span></div><div class="about-stat"><b>' + META.provinceCount + '</b><span>个省级行政区（按适用试卷归并）</span></div><div class="about-stat"><b>' + fmt(new Set(Q.flatMap(q => q.keywords.map(k => k.name))).size) + '</b><span>个细粒度题型标签</span></div></div>' +
-      '<h3>本站做了哪些修改</h3><ul><li>把 LaTeX 源文件解析成 JSON 数据结构，并按年份、卷别、适用省份重新归档；</li><li>为每道题自动标注 1—8 个细粒度题型标签，并为每道题估算 1—5 星难度；</li><li>将题图转为网页可直接加载的 PNG（共 ' + new Set(Q.flatMap(q => (q.stem.match(/\[\[fig:[^\]]+\]\]/g) || []))).size + '+ 处引用），其中 3 张原仓库只提供 TikZ 源文件的图由本站用 XeLaTeX 预渲染补全；</li><li>增加了检索、按知识点/试卷浏览、收藏、精准绘图板等前端功能。</li></ul>' +
+      '<h3>本站做了哪些修改</h3><ul><li>把 LaTeX 源文件解析成 JSON 数据结构，并按年份、卷别、适用省份重新归档；</li><li>为每道题自动标注 1—8 个细粒度题型标签，并为每道题估算 1—5 星难度；</li><li>将题图转为网页可直接加载的 PNG（共 ' + new Set(Q.flatMap(q => (q.stem.match(/\[\[fig:[^\]]+\]\]/g) || []))).size + '+ 处引用），其中 3 张原仓库只提供 TikZ 源文件的图由本站用 XeLaTeX 预渲染补全；</li><li>增加了检索、按知识点/试卷浏览、选入组卷、精准绘图板等前端功能。</li></ul>' +
       '<div class="note-warn"><b>关于完整性：</b>原整理项目声明“全书试题均配有答案与解析”，但在当前 ' + YEAR_RANGE + ' 源文件中，有 ' + fmt(Q.filter(q => !q.solution).length) + ' 道题未附解析（多数是客观题或个别年份的整卷），有 ' + fmt(Q.filter(q => !q.answer && !q.solution).length) + ' 道解答题连答案也未单独列出。页面会如实显示“原资料未附解析”，不拿推测冒充分析。</div></div>' +
 
       '<div class="about-card" id="star"><h2>难度星级怎么来的</h2><p>高考没有公开的“官方题目难度系数”。本站的 ⭐ 是<strong>站内估算的参考值</strong>，不是实测得分率，也不代表命题方观点。</p><p>估算时综合了这些信号：题型（单选/多选/填空/解答）、题号位置、题干小问数量、解析文本长度、知识模块（如「导数大题」「直线与圆锥曲线综合」「外接球、内切球」会加权）、以及是否选做题。最后按全库相对排序分成 5 档：</p><ul><li>⭐ 很容易：约前 13% 的基础题，一般一步计算或直接套用一个概念；</li><li>⭐⭐ 较容易：约 27%，需要两步左右推理；</li><li>⭐⭐⭐ 中等：约 32%，需要组合两三个知识点；</li><li>⭐⭐⭐⭐ 较难：约 20%，多见于小题压轴或解答题后段；</li><li>⭐⭐⭐⭐⭐ 极其困难：约 8%，多为导数压轴、圆锥曲线综合或新定义题。</li></ul><p>因此同一道题在不同人眼里的体感难度可能差一星，这是正常的。你可以把它当作刷题顺序的粗略路标，而不是绝对标尺。</p></div>' +
@@ -2888,7 +2821,6 @@
       html = renderPaperDetail(pid); init = () => initPaperDetail(pid);
       const p = pById.get(pid); title = (p ? p.title : '未找到试卷') + ' · 鹤光拾星';
     }
-    else if (path === '/favorites') { html = renderFavorites(); init = initFavorites; title = '我的收藏 · 鹤光拾星'; }
     else if (path === '/compose') { html = renderCompose(); init = initCompose; title = '组卷 · 鹤光拾星'; }
     else if (path === '/plotter') { html = renderPlotter(); init = () => mountTool('plotter', 'plotterMount', 'ShixiangPlotter'); title = '精准绘图板 · 鹤光拾星'; }
     else if (path === '/calculator') { html = renderCalculator(); init = () => mountTool('calculator', 'supercalcMount', 'SuperCalc'); title = '超级计算器 · 鹤光拾星'; }
@@ -2910,7 +2842,6 @@
       const qid = frag.replace(/^q-/, '');
       setTimeout(() => window.__paperJump(qid), 350);
     }
-    updateFavBadges();
     updatePickBar();
   }
 
@@ -2954,7 +2885,6 @@
       }
       if (act === 'toggle-answer') { toggleAnswer(actionEl); return; }
       if (act === 'open-q') { e.preventDefault(); openQuestionModal(actionEl.dataset.id); return; }
-      if (act === 'toggle-fav') { e.preventDefault(); toggleFav(actionEl.dataset.id, actionEl); return; }
       if (act === 'toggle-pick') { e.preventDefault(); togglePick(actionEl.dataset.id); return; }
       if (act === 'pick-open') { e.preventDefault(); location.hash = '#/compose'; return; }
       if (act === 'pick-clear') {
@@ -3097,7 +3027,6 @@
     if (desc) desc.setAttribute('content', '鹤光拾星：' + YEAR_RANGE + ' 年中国高考数学真题库。按知识点、试卷、关键词或公式检索，含难度星级、参考解析与精准题图。');
   })();
 
-  updateFavBadges();
   updatePickBar();
   const draft = byId('heroSearchInput');
   const oldGrid = byId('papersGrid');

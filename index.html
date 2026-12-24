@@ -20,8 +20,8 @@
   <meta name="theme-color" content="#101a2e">
   <title>鹤光拾星.中考高考数学真题库</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261224-2336">
-  <link rel="preload" as="script" href="assets/js/app.js?v=20261224-2336">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261225-0012">
+  <link rel="preload" as="script" href="assets/js/app.js?v=20261225-0012">
   <style>
     .wechat-browser body > :not(#wechatBrowserGate) { display: none !important; }
     @media (max-width: 760px) {
@@ -165,10 +165,6 @@
           <span>搜索题目、公式、知识点</span>
           <kbd>/</kbd>
         </a>
-        <a class="header-fav" href="#/favorites" aria-label="我的收藏">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6.5 4.5h11a1.5 1.5 0 0 1 1.5 1.5v14l-7-4.2L5 20V6a1.5 1.5 0 0 1 1.5-1.5z"/></svg>
-          <span class="fav-count" id="favCount">0</span>
-        </a>
         <button class="menu-btn" id="menuBtn" type="button" data-action="toggle-menu" aria-label="打开导航菜单" aria-expanded="false">
           <span class="browser-hint"><span aria-hidden="true">↑ ↑ ↑</span><span>下载试卷一定要用浏览器打开</span></span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -181,7 +177,6 @@
       <a href="#/papers">按试卷找题</a>
       <a href="#/plotter">精准绘图板</a>
       <a href="#/calculator">超级计算器</a>
-      <a href="#/favorites">我的收藏</a>
       <a href="#/about">数据来源与说明</a>
     </div>
   </header>
@@ -194,7 +189,6 @@
     <a href="#/papers" data-nav="/papers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M15 3.5V7h3.5M9 11h6M9 14.5h6M9 18h4"/></svg><span>试卷</span></a>
     <button class="tab-help" id="helpBtn" type="button" aria-label="帮助"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3c.25-1.6 1.5-2.5 2.9-2.4 1.5.1 2.7 1.1 2.7 2.5 0 1.9-2.5 2.1-2.5 3.7"/><circle cx="12.7" cy="16.7" r=".95" fill="currentColor" stroke="none"/></svg><span>帮助</span></button>
     <a href="#/calculator" data-nav="/calculator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.2"/><rect x="8" y="6.5" width="8" height="3" rx=".8"/><path d="M8.5 12.6h.01M12 12.6h.01M15.5 12.6h.01M8.5 15.6h.01M12 15.6h.01M15.5 15.6h.01M8.5 18.3h3.2"/></svg><span>计算器</span></a>
-    <a href="#/favorites" data-nav="/favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6.5 4.5h11a1.5 1.5 0 0 1 1.5 1.5v14l-7-4.2L5 20V6a1.5 1.5 0 0 1 1.5-1.5z"/></svg><span>收藏</span><i id="tabFavDot" hidden></i></a>
   </nav>
 
   <div id="overlayRoot"></div>
@@ -472,14 +466,14 @@
   <template id="resources">
     <link data-module="math" rel="stylesheet" href="assets/vendor/katex/katex.min.css">
     <script data-module="math" src="assets/vendor/katex/katex.min.js"></script>
-    <link data-module="calculator" rel="stylesheet" href="assets/css/supercalc.css?v=20261224-2336">
-    <script data-module="plotter" src="assets/js/plotter.js?v=20261224-2336"></script>
-    <script data-module="calculator" src="assets/js/equation.js?v=20261224-2336"></script>
-    <script data-module="calculator" src="assets/js/supercalc.js?v=20261224-2336"></script>
-    <script data-module="pdf" src="assets/js/pdfexport.js?v=20261224-2336"></script>
-    <script data-module="scores" src="data/scores.js?v=20261224-2336"></script>
-    <script data-module="tags" src="data/dev_tags.js?v=20261224-2336"></script>
+    <link data-module="calculator" rel="stylesheet" href="assets/css/supercalc.css?v=20261225-0012">
+    <script data-module="plotter" src="assets/js/plotter.js?v=20261225-0012"></script>
+    <script data-module="calculator" src="assets/js/equation.js?v=20261225-0012"></script>
+    <script data-module="calculator" src="assets/js/supercalc.js?v=20261225-0012"></script>
+    <script data-module="pdf" src="assets/js/pdfexport.js?v=20261225-0012"></script>
+    <script data-module="scores" src="data/scores.js?v=20261225-0012"></script>
+    <script data-module="tags" src="data/dev_tags.js?v=20261225-0012"></script>
   </template>
-  <script src="assets/js/app.js?v=20261224-2336" onerror="document.getElementById('entryFailed').hidden=false"></script>
+  <script src="assets/js/app.js?v=20261225-0012" onerror="document.getElementById('entryFailed').hidden=false"></script>
 </body>
 </html>

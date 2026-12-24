@@ -139,17 +139,6 @@ h1, h2, h3, h4, p { margin-top: 0; }
   font-family: var(--font-num); font-size: 11px; padding: 1px 6px; border-radius: 5px;
   background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .72);
 }
-.header-fav {
-  position: relative; display: inline-flex; align-items: center; gap: 5px; height: 38px; padding: 0 11px;
-  border-radius: 11px; color: rgba(244, 238, 223, .78); border: 1px solid transparent; transition: all .2s;
-}
-.header-fav:hover { background: rgba(255, 255, 255, .08); color: #fff; }
-.header-fav svg { width: 18px; height: 18px; }
-.fav-count {
-  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--orange);
-  color: #fff; font-size: 11px; font-family: var(--font-num); display: inline-flex; align-items: center; justify-content: center;
-}
-.fav-count.is-empty { background: rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .8); }
 .menu-btn { display: none; width: 38px; height: 38px; border: 0; background: rgba(255, 255, 255, .08); border-radius: 10px; color: #fff; align-items: center; justify-content: center; }
 .menu-btn svg { width: 20px; height: 20px; }
 .mobile-drawer {
@@ -910,11 +899,8 @@ a.kw:hover { color: var(--orange-dark); border-color: rgba(236, 107, 56, .4); ba
 .search-tip .tip-sep { display: inline !important; font-size: 12.5px; color: var(--muted); }
 
 /* --------------------------------------------------------------------------
-   Favorites / About
+   About
    -------------------------------------------------------------------------- */
-.fav-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-.fav-toolbar .count { font-size: 13.5px; color: var(--ink-3); }
-.fav-toolbar .count b { font-family: var(--font-num); color: var(--ink); }
 .about-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .9fr); gap: 24px; align-items: start; }
 .about-card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 28px 30px; margin-bottom: 20px; }
 .about-card h2 { font-family: var(--font-serif); font-size: 25px; margin-bottom: 12px; }
@@ -1098,7 +1084,6 @@ textarea.plot-input { height: 82px; padding: 8px 11px; resize: vertical; line-he
   .brand-text strong { font-size: 20px; }
   .brand-text small { font-size: 9.5px; }
   .search-trigger { display: none; }
-  .header-fav { height: 36px; padding: 0 9px; }
   .container { padding: 0 18px; }
   .section { padding: 52px 0 12px; }
   .section-head { margin-bottom: 22px; }
@@ -1211,14 +1196,12 @@ textarea.plot-input { height: 82px; padding: 8px 11px; resize: vertical; line-he
 }
 
 /* ====================================================================== 组卷：选入试卷 → 生成 PDF */
-/* 彩色文字按钮：选中组卷（蓝→橙实底） / 加入收藏夹（粉） */
-.pick-btn, .fav-btn {
+/* 彩色文字按钮：选中组卷（蓝→橙实底） */
+.pick-btn {
   flex: 0 0 auto; display: inline-flex; align-items: center;
   border-radius: 999px; padding: 6px 14px; font-size: 12.5px; font-weight: 600;
   line-height: 1; cursor: pointer; white-space: nowrap;
   transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
-}
-.pick-btn {
   border: 1.5px solid rgba(59, 118, 226, .55); background: rgba(59, 118, 226, .08); color: #2f6fdd;
 }
 .pick-btn:hover { background: rgba(59, 118, 226, .16); border-color: #2f6fdd; }
@@ -1227,15 +1210,6 @@ textarea.plot-input { height: 82px; padding: 8px 11px; resize: vertical; line-he
   box-shadow: 0 2px 8px rgba(236, 107, 56, .35);
 }
 .pick-btn.is-active:hover { background: #d95f2e; }
-.fav-btn {
-  border: 1.5px solid rgba(224, 82, 118, .5); background: rgba(224, 82, 118, .08); color: #d6456e;
-}
-.fav-btn:hover { background: rgba(224, 82, 118, .16); border-color: #d6456e; }
-.fav-btn.is-active {
-  border-color: #e05276; background: #e05276; color: #fff;
-  box-shadow: 0 2px 8px rgba(224, 82, 118, .35);
-}
-.fav-btn.is-active:hover { background: #c94466; }
 
 #pickBar {
   position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
@@ -2371,7 +2345,6 @@ body.pdf-transfer .pdf-result-panel { box-shadow: 0 8px 32px rgba(4, 10, 22, .12
 }
 @media (max-width: 450px) {
   .header-inner { padding: 0 8px; gap: 4px; }
-  .header-fav { padding: 0 5px; }
   .brand-text strong { font-size: 16px; letter-spacing: .05em; }
   .brand-text small { font-size: 8px; letter-spacing: 0; }
   .brand { gap: 4px; }
@@ -2382,14 +2355,12 @@ body.pdf-transfer .pdf-result-panel { box-shadow: 0 8px 32px rgba(4, 10, 22, .12
 @media (max-width: 370px) {
   .browser-hint { font-size: 9px; }
   .header-inner { gap: 2px; }
-  .header-fav { padding: 0 3px; }
   .header-actions, .brand { gap: 2px; }
   .brand-mark { width: 22px; height: 22px; }
 }
 @media (max-width: 340px) {
   .brand-text small { display: none; }
   .brand-mark { width: 22px; height: 22px; }
-  .header-fav { padding: 0 3px; }
 }
 @media (max-width: 340px) { .brand-mark { display: none; } .header-inner { gap: 2px; } .header-actions { gap: 3px; } }
 
