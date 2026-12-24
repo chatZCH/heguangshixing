@@ -3028,7 +3028,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/guangan/questions/q01.png]]",
       "options": [],
       "answer": "C",
-      "solution": "",
+      "solution": "收入与支出是一对相反意义的量：收入 \\(50\\) 元记作 \\(+50\\) 元，则支出 \\(50\\) 元记作 \\(-50\\) 元．故选 C．",
       "paperTitle": "2025年四川省广安中考数学试卷",
       "paperShort": "广安中考",
       "tags": [
@@ -3060,7 +3060,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/guangan/questions/q02.png]]",
       "options": [],
       "answer": "A",
-      "solution": "",
+      "solution": "A：\\(a^{3}\\cdot a^{3}=a^{3+3}=a^{6}\\)，正确；B：\\((a^{2})^{4}=a^{8}\\)；C：\\(a^{3}+a^{3}=2a^{3}\\)；D：\\(a^{10}\\div a^{3}=a^{7}\\)．故选 A．",
       "paperTitle": "2025年四川省广安中考数学试卷",
       "paperShort": "广安中考",
       "tags": [
@@ -3092,7 +3092,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/guangan/questions/q03.png]]",
       "options": [],
       "answer": "B",
-      "solution": "",
+      "solution": "两个角的和为 \\(90^\\circ\\) 时互为余角，所以 \\(\\angle A\\) 的余角 \\(=90^\\circ-25^\\circ=65^\\circ\\)．故选 B．",
       "paperTitle": "2025年四川省广安中考数学试卷",
       "paperShort": "广安中考",
       "tags": [
@@ -3124,7 +3124,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/guangan/questions/q04.png]]",
       "options": [],
       "answer": "A",
-      "solution": "",
+      "solution": "因为 \\(1^{2}=1<2<4=2^{2}\\)，所以 \\(1<\\sqrt2<2\\)，即 \\(\\sqrt2\\) 在 \\(1\\) 和 \\(2\\) 之间．故选 A．",
       "paperTitle": "2025年四川省广安中考数学试卷",
       "paperShort": "广安中考",
       "tags": [
@@ -3156,7 +3156,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/guangan/questions/q05.png]]",
       "options": [],
       "answer": "D",
-      "solution": "",
+      "solution": "沿某条直线对折后两旁能完全重合的图形才是轴对称图形：A、B、C 三个仪器图示都找不到这样的对称轴，只有 D（锥形瓶）是轴对称图形．故选 D．",
       "paperTitle": "2025年四川省广安中考数学试卷",
       "paperShort": "广安中考",
       "tags": [
@@ -3188,7 +3188,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/guangan/questions/q06.png]]",
       "options": [],
       "answer": "D",
-      "solution": "",
+      "solution": "A：相等的角不一定是对顶角，如等腰三角形的两个底角，错误；B：正六边形的每个内角为 \\(\\frac{(6-2)\\times180^\\circ}{6}=120^\\circ\\neq100^\\circ\\)，错误；C：数据 \\(2,4,5,5,5,4,3\\) 中出现次数最多的是 \\(5\\)，众数是 \\(5\\)，错误；D：方差越大，数据波动越大；方差越小，数据波动越小，正确．故选 D．",
       "paperTitle": "2025年四川省广安中考数学试卷",
       "paperShort": "广安中考",
       "tags": [
@@ -3224,7 +3224,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/guangan/questions/q07.png]]",
       "options": [],
       "answer": "B",
-      "solution": "",
+      "solution": "\\(\\Delta=b^{2}-4ac=3^{2}-4\\times1\\times1=5>0\\)，所以方程 \\(x^{2}+3x+1=0\\) 有两个不相等的实数根．故选 B．",
       "paperTitle": "2025年四川省广安中考数学试卷",
       "paperShort": "广安中考",
       "tags": [
@@ -3256,7 +3256,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/guangan/questions/q08.png]]",
       "options": [],
       "answer": "B",
-      "solution": "",
+      "solution": "每人出 \\(8\\) 钱，多 \\(3\\) 钱，即物价 \\(y=8x-3\\)；每人出 \\(7\\) 钱，少 \\(4\\) 钱，即 \\(y=7x+4\\)．所以可列方程组 \\(\\begin{cases}y=8x-3\\\\y=7x+4\\end{cases}\\)．故选 B．",
       "paperTitle": "2025年四川省广安中考数学试卷",
       "paperShort": "广安中考",
       "tags": [
@@ -3288,7 +3288,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/guangan/questions/q09.png]]",
       "options": [],
       "answer": "A",
-      "solution": "",
+      "solution": "设圆锥底面圆半径为 \\(r\\)．侧面展开图是圆心角 \\(90^\\circ\\)、半径为母线长 \\(5\\) 的扇形，其弧长 \\(=\\frac{90\\pi\\times5}{180}=\\frac{5\\pi}{2}\\)，而这段弧长恰为底面圆的周长 \\(2\\pi r\\)，所以 \\(2\\pi r=\\frac{5\\pi}{2}\\)，\\(r=\\frac{5}{4}\\)．故选 A．",
       "paperTitle": "2025年四川省广安中考数学试卷",
       "paperShort": "广安中考",
       "tags": [
@@ -3320,7 +3320,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/guangan/questions/q10.png]]",
       "options": [],
       "answer": "C",
-      "solution": "",
+      "solution": "由图象开口向下得 \\(a<0\\)；对称轴在 \\(y\\) 轴右侧，\\(-\\frac{b}{2a}>0\\)，得 \\(b>0\\)；图象与 \\(y\\) 轴交于正半轴，得 \\(c>0\\)．所以 \\(abc<0\\)，①正确．图象与 \\(x\\) 轴交于 \\(A(-1,0)\\)、\\(B(n,0)\\)，即方程 \\(ax^{2}+bx+c=0\\) 的两根为 \\(x_1=-1\\)、\\(x_2=n\\)，③正确．由根与对称轴关系，对称轴 \\(x=\\frac{-1+n}{2}=\\frac{n-1}{2}=-\\frac{b}{2a}\\)，④正确．又抛物线开口向下，在两根之外 \\(y<0\\)，\\(x=-2\\) 在 \\(x=-1\\) 的左侧，故 \\(y(-2)=4a-2b+c<0\\)，即 \\(4a+c<2b\\)，②错误．正确的是①③④，共 \\(3\\) 个．故选 C．",
       "paperTitle": "2025年四川省广安中考数学试卷",
       "paperShort": "广安中考",
       "tags": [
@@ -3352,7 +3352,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/guangan/questions/q11.png]]",
       "options": [],
       "answer": "\\(0.8a\\)",
-      "solution": "",
+      "solution": "标价 \\(a\\) 元，按标价的 \\(8\\) 折（即 \\(80\\%\\)）出售，售价为 \\(a\\times80\\%=0.8a\\)（元）．",
       "paperTitle": "2025年四川省广安中考数学试卷",
       "paperShort": "广安中考",
       "tags": [
@@ -3384,7 +3384,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/guangan/questions/q12.png]]",
       "options": [],
       "answer": "\\(45^\\circ\\)",
-      "solution": "",
+      "solution": "两光线在水中平行，折射后在空气中仍平行，即 \\(a\\parallel b\\)；由两直线平行，同位角（内错角）相等，得 \\(\\angle2=\\angle1=45^\\circ\\)．",
       "paperTitle": "2025年四川省广安中考数学试卷",
       "paperShort": "广安中考",
       "tags": [
@@ -3416,7 +3416,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/guangan/questions/q13.png]]",
       "options": [],
       "answer": "四",
-      "solution": "",
+      "solution": "由 \\((a-2)^{2}\\ge0\\)、\\(|b+3|\\ge0\\) 且 \\((a-2)^{2}+|b+3|=0\\) 得 \\(a-2=0\\)、\\(b+3=0\\)，即 \\(a=2\\)、\\(b=-3\\)．点 \\(A(2,-3)\\) 横坐标为正、纵坐标为负，在第四象限．填“四”．",
       "paperTitle": "2025年四川省广安中考数学试卷",
       "paperShort": "广安中考",
       "tags": [
@@ -3452,7 +3452,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/guangan/questions/q14.png]]",
       "options": [],
       "answer": "\\(2\\sqrt{2}\\)",
-      "solution": "",
+      "solution": "当 \\(AD\\perp BC\\) 时 \\(AD\\) 最短（垂线段最短）．在等腰 \\(\\mathrm{Rt}\\triangle ABC\\) 中，\\(BC=\\sqrt{AB^{2}+AC^{2}}=\\sqrt{4^{2}+4^{2}}=4\\sqrt2\\)．由面积 \\(S_{\\triangle ABC}=\\frac12 AB\\cdot AC=\\frac12 BC\\cdot AD\\) 得 \\(AD=\\frac{AB\\cdot AC}{BC}=\\frac{4\\times4}{4\\sqrt2}=2\\sqrt2\\)．",
       "paperTitle": "2025年四川省广安中考数学试卷",
       "paperShort": "广安中考",
       "tags": [
@@ -3664,7 +3664,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/guangan/questions/q20.png]]",
       "options": [],
       "answer": "1（大于 −3 的实数均可以）",
-      "solution": "",
+      "solution": "由 \\(x<-1\\) 得 \\(-3x>3\\)，所以 \\(y=-3x-6>-3\\)．故 \\(y\\) 可取大于 \\(-3\\) 的任意实数，如 \\(y=1\\)（写出一个即可）．",
       "paperTitle": "2025年四川省广安中考数学试卷",
       "paperShort": "广安中考",
       "tags": [
@@ -3696,7 +3696,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/guangan/questions/q21.png]]",
       "options": [],
       "answer": "29",
-      "solution": "",
+      "solution": "由根与系数关系，\\(a+b=5\\)，\\(ab=-24\\)；又 \\(a\\) 是方程的根，\\(a^{2}-5a-24=0\\)，即 \\(a^{2}=5a+24\\)．所以 \\(a^{2}-4a+b=(5a+24)-4a+b=a+b+24=5+24=29\\)．",
       "paperTitle": "2025年四川省广安中考数学试卷",
       "paperShort": "广安中考",
       "tags": [
@@ -3728,7 +3728,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/guangan/questions/q22.png]]",
       "options": [],
       "answer": "\\(6\\sqrt{3}\\)",
-      "solution": "",
+      "solution": "四边形 \\(ABCD\\) 内接于 \\(\\odot O\\)，由圆内接四边形对角互补得 \\(\\angle BAD=180^\\circ-\\angle BCD=180^\\circ-120^\\circ=60^\\circ\\)．弦 \\(BD\\) 所对的圆周角为 \\(\\angle BAD\\)，故 \\(BD=2R\\sin\\angle BAD=2\\times6\\times\\sin60^\\circ=12\\times\\frac{\\sqrt3}{2}=6\\sqrt3\\)．",
       "paperTitle": "2025年四川省广安中考数学试卷",
       "paperShort": "广安中考",
       "tags": [
@@ -3764,7 +3764,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/guangan/questions/q23.png]]",
       "options": [],
       "answer": "12",
-      "solution": "",
+      "solution": "由作图知 \\(AD=AC\\)，且 \\(AF\\) 是线段 \\(CD\\) 的垂直平分线，所以 \\(DE=EC\\)，\\(AE\\perp BC\\)．\n\n在 \\(\\triangle ACD\\) 中 \\(AD=AC\\)，所以 \\(\\angle ADC=\\angle ACD=\\angle C=2\\angle B\\)；而 \\(\\angle ADC\\) 是 \\(\\triangle ABD\\) 的外角，\\(\\angle ADC=\\angle B+\\angle BAD\\)，所以 \\(\\angle BAD=2\\angle B-\\angle B=\\angle B\\)，从而 \\(AD=BD=13\\)，\\(AC=AD=13\\)．\n\n又 \\(DC=BC-BD=23-13=10\\)，所以 \\(EC=\\frac12 DC=5\\)．\n\n在 \\(\\mathrm{Rt}\\triangle AEC\\) 中，\\(AE=\\sqrt{AC^{2}-EC^{2}}=\\sqrt{13^{2}-5^{2}}=\\sqrt{144}=12\\)．",
       "paperTitle": "2025年四川省广安中考数学试卷",
       "paperShort": "广安中考",
       "tags": [
@@ -3800,7 +3800,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/guangan/questions/q24.png]]",
       "options": [],
       "answer": "\\(\\frac{1}{3}\\)；\\(\\frac{1}{21}\\)",
-      "solution": "",
+      "solution": "（1）因为 \\(D\\)、\\(E\\) 分别是 \\(BC\\)、\\(AC\\) 的中点，所以 \\(AD\\)、\\(BE\\) 为中线，交点 \\(F\\) 为重心，\\(DF=\\frac13 AD\\)，\\(EF=\\frac13 BE\\)．\n\n\\(S_{\\triangle ADC}=\\frac12 S_{\\triangle ABC}=\\frac12\\)，所以 \\(S_{\\triangle CDF}=\\frac{DF}{AD}\\cdot S_{\\triangle ADC}=\\frac13\\times\\frac12=\\frac16\\)（同高）；\n\n同理 \\(S_{\\triangle BCE}=\\frac12\\)，\\(S_{\\triangle CEF}=\\frac{EF}{BE}\\cdot S_{\\triangle BCE}=\\frac13\\times\\frac12=\\frac16\\)．\n\n故 \\(S_{\\text{四边形} CDFE}=S_{\\triangle CDF}+S_{\\triangle CEF}=\\frac16+\\frac16=\\frac13\\)．\n\n（2）设 \\(\\overrightarrow{CA}=\\vec a\\)，\\(\\overrightarrow{CB}=\\vec b\\)，则 \\(S_{\\triangle ABC}=\\frac12|\\vec a\\times\\vec b|=1\\)，即 \\(|\\vec a\\times\\vec b|=2\\)．\n\n由题意 \\(CM=\\frac16 BC\\)、\\(CN=\\frac16 AC\\)，故 \\(\\overrightarrow{CM}=\\frac16\\vec b\\)，\\(\\overrightarrow{CN}=\\frac16\\vec a\\)．\n\n设 \\(G\\) 为 \\(AM\\) 与 \\(BN\\) 的交点，令 \\(\\overrightarrow{CG}=\\vec a(1-t)+\\frac{t}{6}\\vec b=\\vec b(1-s)+\\frac{s}{6}\\vec a\\)，比较系数得 \\(1-t=\\frac{s}{6}\\)，\\(\\frac{t}{6}=1-s\\)，解得 \\(t=s=\\frac67\\)，所以 \\(\\overrightarrow{CG}=\\frac17(\\vec a+\\vec b)\\)．\n\n连 \\(CG\\)，四边形 \\(CMGN\\) 由 \\(\\triangle CMG\\) 与 \\(\\triangle CNG\\) 拼成：\n\n\\(S_{\\triangle CMG}=\\frac12\\left|\\frac{\\vec b}{6}\\times\\frac{\\vec a+\\vec b}{7}\\right|=\\frac{|\\vec a\\times\\vec b|}{84}=\\frac{2}{84}=\\frac1{42}\\)，\n\n同理 \\(S_{\\triangle CNG}=\\frac12\\left|\\frac{\\vec a+\\vec b}{7}\\times\\frac{\\vec a}{6}\\right|=\\frac1{42}\\)．\n\n所以 \\(S_{\\text{四边形} CMGN}=\\frac1{42}+\\frac1{42}=\\frac1{21}\\)．",
       "paperTitle": "2025年四川省广安中考数学试卷",
       "paperShort": "广安中考",
       "tags": [
