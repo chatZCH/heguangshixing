@@ -98,6 +98,7 @@
       status.textContent = '';
     }
     showForm();
+    submit.disabled = toggle.disabled = false;
     return new Promise(resolve => {
       toggle.onclick = () => {
         adminMode = !adminMode;
@@ -245,24 +246,33 @@
   byId('usageRefresh').onclick = () => refreshReport(reportPage);
   setInterval(()=>refreshReport(reportPage),30000);
 
-  member = await startLogin();
-  status.textContent = '正在加载题库…';
-  window.__hgsScope = member.guest ? '.guest.'+member.name : '.'+member.id;
-  try { await window.__loadBank(); } catch {
-    status.textContent = '题库加载失败，请刷新页面重试。';
-    return;
-  }
-  byId('accountGate').hidden = true;
-  document.body.classList.remove('hgs-locked');
-  watchAccount();
-
+  const catalogs = JSON.parse(byId('paperCatalog').textContent);
   const SITE_TITLE = '鹤光拾星.中考高考数学真题库';
+  const fmt = n => Number(n).toLocaleString('en-US');
+  const resources = new Map();
+  // 同一资源只请求一次，失败后允许单独重试。脚本按模板顺序执行。
+  function loadModule(name) {
+    const items = byId('resources').content.querySelectorAll('[data-module="' + name + '"]');
+    return Promise.all(Array.from(items, item => {
+      if (!resources.has(item)) {
+        const job = new Promise((resolve, reject) => {
+          const el = document.createElement(item.localName);
+          if (item.localName === 'script') el.async = false;
+          for (const attr of item.attributes) el.setAttribute(attr.name, attr.value);
+          el.onload = resolve;
+          el.onerror = () => {
+            resources.delete(item);
+            el.remove();
+            reject(new Error('组件加载失败，请检查网络后重试'));
+          };
+          document.head.appendChild(el);
+        });
+        resources.set(item, job);
+      }
+      return resources.get(item);
+    }));
+  }
 
-  /* ------------------------------------------------------------------ 题库选择 */
-  /* shixiang.exam.v1：'zhongkao'（中考）| 空（高考，含历史用户）。入口选择页见 renderExamGate */
-  const EXAM = window.__EXAM === 'zhongkao' ? 'zhongkao' : 'gaokao';
-  const EXAM_IS_ZK = EXAM === 'zhongkao';
-  const BANK = (EXAM_IS_ZK ? window.MATHBANK_ZK : window.MATHBANK) || window.MATHBANK;
   const view = document.getElementById('view');
   const overlayRoot = document.getElementById('overlayRoot');
   const toastRoot = document.getElementById('toastRoot');
@@ -270,24 +280,74 @@
   const drawer = document.getElementById('mobileDrawer');
   const menuBtn = document.getElementById('menuBtn');
 
-  if (!BANK) {
-    view.innerHTML = '<div class="container" style="padding:80px 0"><div class="empty-state"><h3>题库数据未加载</h3><p>请确认 data/bank.js 与 index.html 在同一目录下，或重新运行 tools/build_bank.py 生成数据。</p></div></div>';
-    return;
+  // 已记住题库时，利用输入用户名的时间准备公式和标签。题库仍在确认用户名后请求。
+  function bankModules(exam) {
+    const jobs = [loadModule('math'), loadModule('tags')];
+    if (exam === 'gaokao') jobs.push(loadModule('scores'));
+    return jobs;
   }
+  if (window.__EXAM && parseHash().path !== '/exam') {
+    Promise.allSettled(bankModules(window.__EXAM));
+  }
+  member = await startLogin();
+  window.__hgsScope = member.guest ? '.guest.'+member.name : '.'+member.id;
+  byId('accountGate').hidden = true;
+  document.body.classList.remove('hgs-locked');
+  document.body.classList.add('gate-locked');
+  watchAccount();
 
-  /* 未选择题库时：整页只显示中考/高考入口选择（隐藏站点框架），选完 reload 进入对应题库 */
-  if (!window.__EXAM) {
-    renderExamGateLocked();
-    // A same-tab paste can change only the fragment, without reloading index.html.
-    window.addEventListener('hashchange', () => {
-      if (parseHash().params.get('transfer') === '1') location.reload();
-    });
-    return;
+  // 首次选择直接继续初始化，避免刷新页面、重复验证和重复统计。
+  function transferDuringStart() {
+    if (parseHash().params.get('transfer') === '1') location.reload();
   }
+  window.addEventListener('hashchange', transferDuringStart);
+  if (!window.__EXAM || parseHash().path === '/exam') {
+    window.__EXAM = await new Promise(resolve => {
+      view.innerHTML = '<div class="view-enter">' + examGateHTML() + '</div>';
+      bindExamGate(resolve);
+    });
+  }
+  const EXAM = window.__EXAM;
+  const EXAM_IS_ZK = EXAM === 'zhongkao';
+  const HOT_TERMS_GK = ['导数大题', '离心率问题', '解三角形大题', '二项式系数与项的系数', '空间角：异面直线角、线面角、二面角', '错位相减求和', '极值点偏移问题', '基本不等式求最值'];
+  const HOT_TERMS_ZK = ['二次函数图象与性质', '切线的性质与判定', '相似三角形的判定与性质', '全等三角形的判定', '垂径定理', '解直角三角形应用', '一元二次方程根的判别式', '概率与树状图法'];
+  const HOT_TERMS = EXAM_IS_ZK ? HOT_TERMS_ZK : HOT_TERMS_GK;
+  /* 站点文案随题库切换；高考保持原文案不变 */
+  const EXAM_EYEBROW = EXAM_IS_ZK ? '四川中考数学真题档案' : '高考数学真题档案';
+  const catalog = catalogs[EXAM];
+  let P = catalog.papers, META = catalog.meta;
+  let catalogOnly = true;
+  const FAMILY_COLOR = { '全国卷': '#2f5d8a', '新高考卷': '#b0526b', '自主命题': '#3f7a63', '春季高考': '#b4832b', '四川中考': '#3f7a63' };
+  const EXAM_NAME = EXAM_IS_ZK ? '四川省中考数学试卷' : '高考数学试卷';
+  let years, YEAR_RANGE;
+  const papersByYear = new Map();
+  let yearCounts, provinceList;
+  function updatePaperFilters() {
+    papersByYear.clear();
+    for (const p of P) {
+      if (!papersByYear.has(p.year)) papersByYear.set(p.year, []);
+      papersByYear.get(p.year).push(p);
+    }
+    years = EXAM_IS_ZK
+      ? [...papersByYear.keys()].sort((a, b) => a - b)
+      : Array.from({ length: META.years[1] - META.years[0] + 1 }, (_, i) => META.years[0] + i);
+    YEAR_RANGE = years.length > 1 ? years[0] + '—' + years[years.length - 1] : years.join('');
+    yearCounts = new Map(years.map(y => [y, (papersByYear.get(y) || []).length]));
+    provinceList = Array.from(new Set(P.flatMap(p => p.provinces))).sort((a, b) => a.localeCompare(b, 'zh-Hans-CN'));
+  }
+  updatePaperFilters();
+  let emptyZk = EXAM_IS_ZK && P.length === 0;
+  const BANK = await startBank();
+  catalogOnly = false;
+  P = BANK.papers;
+  META = BANK.meta;
+  emptyZk = EXAM_IS_ZK && !P.length && !BANK.questions.length;
+  updatePaperFilters();
+  window.removeEventListener('hashchange', transferDuringStart);
+  if (ending) return;
+  document.body.classList.remove('gate-locked');
 
   const Q = BANK.questions;
-  const P = BANK.papers;
-  const META = BANK.meta;
   const qById = new Map(Q.map(q => [q.id, q]));
   const pById = new Map(P.map(p => [p.id, p]));
 
@@ -586,7 +646,6 @@
   const CHAPTER_ORDER = CHAPTERS.map(c => c.id);
   const TYPE_LABEL = { single: '单选题', multiple: '多选题', fill: '填空题', solve: '解答题' };
   const TYPE_SHORT = { single: '单选', multiple: '多选', fill: '填空', solve: '解答' };
-  const FAMILY_COLOR = { '全国卷': '#2f5d8a', '新高考卷': '#b0526b', '自主命题': '#3f7a63', '春季高考': '#b4832b', '四川中考': '#3f7a63' };
   const STAR_PATH = 'M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45 6.2 20.5l1.1-6.47L2.6 9.45l6.5-.95z';
   /* 中考题库的收藏/组卷/搜索历史独立存放；高考保持原键名不变 */
   const SUFFIX = (EXAM_IS_ZK ? '.zk' : '') + window.__hgsScope;
@@ -594,19 +653,7 @@
   const PICK_KEY = 'shixiang.picked.v1' + SUFFIX;
   const COMPOSE_TITLE_KEY = 'shixiang.composeTitle.v1' + SUFFIX;
   const RECENT_KEY = 'shixiang.recent.v1' + SUFFIX;
-  const HOT_TERMS_GK = ['导数大题', '离心率问题', '解三角形大题', '二项式系数与项的系数', '空间角：异面直线角、线面角、二面角', '错位相减求和', '极值点偏移问题', '基本不等式求最值'];
-  const HOT_TERMS_ZK = ['二次函数图象与性质', '切线的性质与判定', '相似三角形的判定与性质', '全等三角形的判定', '垂径定理', '解直角三角形应用', '一元二次方程根的判别式', '概率与树状图法'];
-  const HOT_TERMS = EXAM_IS_ZK ? HOT_TERMS_ZK : HOT_TERMS_GK;
-  /* 站点文案随题库切换；高考保持原文案不变 */
-  const EXAM_EYEBROW = EXAM_IS_ZK ? '四川中考数学真题档案' : '高考数学真题档案';
-  const EXAM_NAME = EXAM_IS_ZK ? '四川省中考数学试卷' : '高考数学试卷';
-  const years = EXAM_IS_ZK
-    ? [...new Set(P.map(p => p.year))].sort((a, b) => a - b)
-    : Array.from({ length: META.years[1] - META.years[0] + 1 }, (_, i) => META.years[0] + i);
-  const YEAR_RANGE = years.length > 1 ? years[0] + '—' + years[years.length - 1] : years.join('');
-  const emptyZk = EXAM_IS_ZK && P.length === 0 && Q.length === 0;
 
-  const fmt = n => Number(n).toLocaleString('en-US');
   const normSpace = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
 
   /* ------------------------------------------------------- 统计派生数据 */
@@ -615,9 +662,6 @@
     const primary = q.keywords.find(k => k.name === mainName) || q.keywords[0] || { chapter: '选做与拓展', name: '综合应用' };
     q._ch = EXAM_IS_ZK ? zkDisplayChapter(primary) : (chapterMap.has(primary.chapter) ? primary.chapter : '选做与拓展');
   });
-
-  const papersByYear = new Map();
-  P.forEach(p => { if (!papersByYear.has(p.year)) papersByYear.set(p.year, []); papersByYear.get(p.year).push(p); });
 
   function paperRank(p) {
     const s = p.shortName;
@@ -675,8 +719,6 @@
     }];
   }));
 
-  const yearCounts = new Map(years.map(y => [y, (papersByYear.get(y) || []).length]));
-  const provinceList = Array.from(new Set(P.flatMap(p => p.provinces))).sort((a, b) => a.localeCompare(b, 'zh-Hans-CN'));
   const totalStarsAvg = Q.length ? Q.reduce((s, q) => s + q.stars, 0) / Q.length : null;
 
   /* ---------------------------------------------------------- 收藏与最近 */
@@ -1170,9 +1212,10 @@
 
   function paperCard(p) {
     const fam = FAMILY_COLOR[p.family] || '#2f5d8a';
-    const qs = questionsByPaper.get(p.id) || [];
-    const avg = paperAvgStars.get(p.id) || 0;
-    const tags = (p.tags || []).map(t => '<span>' + esc(t) + '</span>').join('') + devTagChipsHTML('papers', p.id) + devTagAddHTML('papers', p.id, 'span');
+    const count = catalogOnly ? p.questionCount : (questionsByPaper.get(p.id) || []).length;
+    const avg = catalogOnly ? 0 : paperAvgStars.get(p.id) || 0;
+    const tags = (p.tags || []).map(t => '<span>' + esc(t) + '</span>').join('') +
+      (catalogOnly ? '' : devTagChipsHTML('papers', p.id) + devTagAddHTML('papers', p.id, 'span'));
     let provs = '';
     if (p.provinces.length <= 5) provs = p.provinces.join('、');
     else provs = p.provinces.slice(0, 4).join('、') + ' 等 ' + p.provinces.length + ' 个省级行政区';
@@ -1180,7 +1223,8 @@
       '<div class="paper-card-top"><h3>' + esc(p.shortName) + '</h3><span class="fam-badge">' + esc(p.family) + '</span><span class="chip chip-soft">' + p.year + ' 年</span></div>' +
       '<div class="paper-full-title">' + esc(p.title) + '</div>' +
       '<div class="paper-card-details"><div class="paper-tags">' + tags + '</div><div class="paper-provinces"><b>适用</b> ' + esc(provs) + '</div></div>' +
-      '<div class="paper-card-foot"><div class="meta"><span><b>' + qs.length + '</b> 题</span><span class="stars-wrap">' + '<span class="stars">' + starsPlain(Math.round(avg)) + '</span><span class="stars-text">均 ' + avg.toFixed(1) + '</span></span>' + (paperHasFig.has(p.id) ? '<span>含图题</span>' : '') + '</div><span class="paper-go">' + arrowSvg() + '</span></div>' +
+      '<div class="paper-card-foot"><div class="meta"><span><b>' + count + '</b> 题</span>' +
+        (catalogOnly ? '' : '<span class="stars-wrap">' + '<span class="stars">' + starsPlain(Math.round(avg)) + '</span><span class="stars-text">均 ' + avg.toFixed(1) + '</span></span>' + (paperHasFig.has(p.id) ? '<span>含图题</span>' : '')) + '</div><span class="paper-go">' + arrowSvg() + '</span></div>' +
       '</a>';
   }
 
@@ -1656,10 +1700,6 @@
   }
   async function runPdfExport(job) {
     if (exportBusy) return;
-    if (!window.ShixiangPDF || typeof window.ShixiangPDF.exportSheet !== 'function') {
-      showExportError('PDF 导出组件没有加载成功，请刷新页面后重试', job.direct);
-      return;
-    }
     const trigger = job.trigger || null;
     exportBusy = true;
     pdfBusyEl('正在准备导出…', '请保持页面打开，不要切走或锁屏');
@@ -1667,6 +1707,7 @@
     btns.forEach(b => { b.disabled = true; });
     if (trigger) trigger.disabled = true;
     try {
+      await loadModule('pdf');
       const res = await window.ShixiangPDF.exportSheet({
         sheetHTML: job.sheetHTML,
         filename: job.filename,
@@ -1845,26 +1886,23 @@
       descMain: '2013—2025 年四川各地中考数学真题，支持按知识点、试卷、关键词检索',
       descTail: '' };
     var gb = window.MATHBANK, gmeta = gb && gb.meta;
-    var gyr = (gmeta && gmeta.years && gmeta.years.length >= 2) ? (gmeta.years[0] + '—' + gmeta.years[gmeta.years.length - 1]) : '2018—2026';
+    var gyr = (gmeta && gmeta.years && gmeta.years.length >= 2) ? (gmeta.years[0] + '—' + gmeta.years[gmeta.years.length - 1]) : '2016—2026';
     return { key: 'gaokao', name: '高考数学', sub: '全国高考 · 真题档案', accent: '#ec6b38', soft: '#fbe3dc',
       descMain: gyr + ' 年全国高考数学真题（全国卷、新高考卷、自主命题卷与上海春季卷）',
       descTail: '，按知识点、试卷、关键词检索，含难度星级与参考解析' };
   }
   function gateStats(which) {
     const b = which === 'zhongkao' ? window.MATHBANK_ZK : window.MATHBANK;
-    if (!b || !b.questions || !b.questions.length) return null;
-    return { papers: (b.meta && b.meta.paperCount) || b.papers.length, qs: b.questions.length };
+    if (!b) return { papers: catalogs[which].meta.paperCount, qs: catalogs[which].meta.questionCount };
+    return { papers: b.papers.length, qs: b.questions.length };
   }
   function examGateHTML() {
-    const loc = n => Number(n).toLocaleString('en-US');
-    const currentKey = window.__EXAM === 'zhongkao' ? 'zhongkao' : (window.__EXAM ? 'gaokao' : '');
+    const currentKey = window.__EXAM;
     function card(which) {
       const cfg = gateMeta(which);
       const st = gateStats(which);
       const glyph = which === 'zhongkao' ? '◉' : '★';
-      const stats = st
-        ? '<div class="gate-stats"><b>' + loc(st.papers) + '</b><span>套试卷</span><i></i><b>' + loc(st.qs) + '</b><span>道题目</span></div>'
-        : '<div class="gate-stats pending"><span>题库整理中，敬请期待</span></div>';
+      const stats = '<div class="gate-stats"><b>' + fmt(st.papers) + '</b><span>套试卷</span><i></i><b>' + fmt(st.qs) + '</b><span>道题目</span></div>';
       const cur = currentKey === which ? '<span class="gate-current">✓ 当前使用中</span>' : '';
       return '<button type="button" class="gate-card' + (currentKey === which ? ' is-current' : '') + '" data-exam="' + which + '" style="--g:' + cfg.accent + ';--g-soft:' + cfg.soft + '">' +
         '<span class="gate-glyph" aria-hidden="true">' + glyph + '</span>' +
@@ -1880,50 +1918,143 @@
       '<div class="gate-foot">进入后也可随时点击页头「高考 / 中考」角标返回本页切换。</div>' +
       '</div></div>';
   }
-  function bindExamGate() {
-    document.querySelectorAll('.gate-card').forEach(btn => {
+  function bindExamGate(choose) {
+    view.querySelectorAll('.gate-card').forEach(btn => {
       btn.addEventListener('click', () => {
-        try { localStorage.setItem('shixiang.exam.v1', btn.dataset.exam); } catch (e) {}
-        // 选完一律回首页：入口页也可能从页头角标（#/exam）进入，若停留在 /exam 刷新后会再次落回选择页
-        if (location.hash && location.hash !== '#/' && !/^#\/\?/.test(location.hash)) {
-          try { location.hash = '#/'; } catch (e) {}
-        }
-        location.reload();
+        const exam = btn.dataset.exam;
+        try { localStorage.setItem('shixiang.exam.v1', exam); } catch {}
+        if (parseHash().path !== '/') history.replaceState(null, '', '#/');
+        if (choose) choose(exam);
+        else if (exam === EXAM) handleRoute();
+        else location.reload();
       });
     });
   }
-  /* 入口页需要两侧题库的统计：缺哪侧就注入哪侧的数据脚本（缺失侧静默失败，显示「整理中」） */
-  function injectGateBank() {
-    const need = [];
-    if (!window.MATHBANK) need.push('data/bank.js');
-    if (!window.MATHBANK_ZK) need.push('data/bank_zk.js');
-    if (!need.length) return;
-    let pending = need.length;
-    const done = () => { if (--pending === 0) refreshGateView(); };
-    need.forEach(src => {
-      const s = document.createElement('script');
-      /* 版本号与 index.html 中脚本引用保持一致，用于击穿浏览器旧缓存 */
-      s.src = src + '?v=20261224-2005';
-      s.onload = s.onerror = done;
-      document.head.appendChild(s);
-    });
+
+  // 同版本复用浏览器缓存。通过流读取已解压字节，避免拿压缩后的 Content-Length 计算错误百分比。
+  async function injectGateBank(progress, retry) {
+    const key = EXAM_IS_ZK ? 'MATHBANK_ZK' : 'MATHBANK';
+    if (window[key]) return window[key];
+    const src = EXAM_IS_ZK ? 'data/bank_zk.js' : 'data/bank.js';
+    const s = document.createElement('script');
+    s.src = src + '?v=20261224-2108';
+    if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
+      await new Promise((resolve, reject) => {
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+      if (!window[key]) throw new Error('题库未加载');
+      return window[key];
+    }
+    const controller = new AbortController();
+    let timer;
+    function resetTimeout() {
+      clearTimeout(timer);
+      timer = setTimeout(() => controller.abort(), 30000);
+    }
+    resetTimeout();
+    try {
+      const res = await fetch(s.src, { cache: retry ? 'reload' : 'force-cache', signal: controller.signal });
+      if (!res.ok) throw new Error('题库请求失败');
+      let source = '';
+      if (res.body && res.body.getReader) {
+        const reader = res.body.getReader(), decoder = new TextDecoder();
+        let bytes = 0;
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          resetTimeout();
+          bytes += value.byteLength;
+          source += decoder.decode(value, { stream: true });
+          progress.textContent = '已读取 ' + fmt(Math.ceil(bytes / 1024)) + ' KB';
+        }
+        source += decoder.decode();
+      } else {
+        source = await res.text();
+      }
+      // 两份静态文件都是 window.变量 = JSON，直接解析数据，不执行下载的代码。
+      const bank = JSON.parse(source.slice(source.indexOf('{'), source.lastIndexOf('}') + 1));
+      if (!bank.meta || !Array.isArray(bank.questions) || !Array.isArray(bank.papers)) throw new Error('题库不完整');
+      window[key] = bank;
+      return bank;
+    } finally {
+      clearTimeout(timer);
+    }
   }
-  function refreshGateView() {
-    if (!view || !view.querySelector('.exam-gate')) return;
-    view.innerHTML = '<div class="view-enter">' + examGateHTML() + '</div>';
-    bindExamGate();
+
+  async function startBank() {
+    const transfer = document.body.classList.contains('pdf-transfer');
+    const label = transfer ? '正在准备试卷下载' : '正在读取' + gateMeta(EXAM).name + '题库';
+    const progress = document.createElement('div');
+    progress.className = 'bank-progress';
+    progress.innerHTML = '<span id="bankStatus" role="status"></span> <span id="bankBytes"></span> ' +
+      '<button type="button" class="btn btn-primary" id="bankRetry" hidden>重新加载</button>';
+    const notice = progress.querySelector('#bankStatus');
+    const bytes = progress.querySelector('#bankBytes');
+    const retry = progress.querySelector('#bankRetry');
+    let failed = false, retrying = false;
+    function showCatalog() {
+      const {path, params, frag} = parseHash();
+      const home = path === '/';
+      const listing = home || path === '/papers';
+      const title = transfer ? '试卷下载' : gateMeta(EXAM).name;
+      view.innerHTML = '<section class="hero bank-start"><div class="container hero-inner"><div class="hero-copy">' +
+        accountLinks() + (home ? homeIntro(META.paperCount, META.questionCount) : '<h1>' + title + '</h1>') +
+        '<div id="progressSlot"></div>' +
+        (transfer ? '' : '<a href="#/exam" class="btn btn-soft" id="bankBack">切换题库</a>') +
+        (home ? homeHotLinks() : '') + '</div></div></section>' + (listing ? renderPapers(params, path) : '');
+      byId('progressSlot').appendChild(progress);
+      notice.textContent = failed ? '加载未完成，请检查网络后重试。' :
+        home ? '可以先搜索或浏览试卷，题目正在加载。' :
+        path.startsWith('/paper/') && !transfer ? '正在打开试卷…' : label + '…';
+      if (!transfer) byId('bankBack').onclick = e => {
+        e.preventDefault();
+        history.replaceState(null, '', '#/exam');
+        location.reload();
+      };
+      if (home) {
+        byId('heroSearch').onsubmit = e => {
+          e.preventDefault();
+          const q = byId('heroSearchInput').value.trim();
+          if (q) location.hash = hashUrl('/knowledge', { q });
+        };
+      }
+      if (listing) {
+        initPapers(params, path);
+        const reset = view.querySelector('[data-action="reset-papers"]');
+        if (reset) reset.onclick = () => { location.hash = paperArchiveUrl(path, {}); };
+      }
+      if (frag === 'homePapers' && home) byId('homePapers').scrollIntoView();
+      else window.scrollTo(0, 0);
+    }
+    showCatalog();
+    window.addEventListener('hashchange', showCatalog);
+    for (;;) {
+      retry.hidden = true;
+      bytes.textContent = '';
+      const results = await Promise.allSettled([injectGateBank(bytes, retrying), ...bankModules(EXAM)]);
+      if (results.every(job => job.status === 'fulfilled')) {
+        window.removeEventListener('hashchange', showCatalog);
+        return results[0].value;
+      }
+      failed = retrying = true;
+      notice.textContent = '加载未完成，请检查网络后重试。';
+      retry.hidden = false;
+      await new Promise(resolve => { retry.onclick = resolve; });
+      failed = false;
+      notice.textContent = label + '…';
+    }
   }
-  function renderExamGateLocked() {
-    document.body.classList.add('gate-locked');
-    view.innerHTML = '<div class="view-enter">' + examGateHTML() + '</div>';
-    document.title = SITE_TITLE;
-    injectGateBank();
-    bindExamGate();
+
+  function homeIntro(papers, count) {
+    return '<div class="eyebrow light">' + EXAM_EYEBROW + '</div>' +
+      '<h1>在一千道题里，<br>找到属于你的<em>那颗星</em>。</h1>' +
+      '<p class="hero-sub">把 <strong>' + fmt(papers) + ' 套真题</strong>、<strong>' + fmt(count) + ' 道题目</strong>按知识点重新编排。按模块找题、按试卷刷题，或者直接搜关键词与公式——每道题都标了 <strong>1—5 颗星</strong>的难度参考。</p>' +
+      '<form class="hero-search" id="heroSearch" role="search" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="heroSearchInput" placeholder="搜关键词、题目文字或公式…" aria-label="搜索题目"><button type="submit" class="btn btn-primary">搜题</button></form>';
   }
-  function renderExamGatePage() {
-    document.body.classList.remove('gate-locked');
-    injectGateBank();
-    return examGateHTML();
+  function homeHotLinks() {
+    return '<div class="hero-hot"><span>热门：</span>' + HOT_TERMS.slice(0, 6).map(t => '<a href="' + hashUrl('/knowledge', { q: t }) + '">' + esc(t) + '</a>').join('') + '</div>';
   }
 
   /* ====================================================================== 首页 */
@@ -1990,12 +2121,9 @@
     }
     const html = '<section class="hero"><div class="container hero-inner">' +
       '<div class="hero-copy">' + accountLinks() +
-      '<div class="eyebrow light">' + EXAM_EYEBROW + '</div>' +
-      '<h1>在一千道题里，<br>找到属于你的<em>那颗星</em>。</h1>' +
-      '<p class="hero-sub">把 <strong>' + fmt(META.paperCount) + ' 套真题</strong>、<strong>' + fmt(Q.length) + ' 道题目</strong>按知识点重新编排。按模块找题、按试卷刷题，或者直接搜关键词与公式——每道题都标了 <strong>1—5 颗星</strong>的难度参考。</p>' +
-      '<form class="hero-search" id="heroSearch" role="search" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="heroSearchInput" placeholder="搜关键词、题目文字或公式…" aria-label="搜索题目"><button type="submit" class="btn btn-primary">搜题</button></form>' +
+      homeIntro(META.paperCount, Q.length) +
       '<div class="hero-formula-hint"><span class="hint-label">公式示例</span>' + mathText('x^2-4x+3=0') + '<i>·</i>' + mathText('\\sin x') + '<span>的周期</span><i>·</i>' + mathText('\\dfrac{x^2}{4}+\\dfrac{y^2}{3}=1') + '</div>' +
-      '<div class="hero-hot"><span>热门：</span>' + HOT_TERMS.slice(0, 6).map(t => '<a href="' + hashUrl('/knowledge', { q: t }) + '">' + esc(t) + '</a>').join('') + '</div>' +
+      homeHotLinks() +
       '<div class="hero-stats">' +
       '<div class="hero-stat"><b>' + fmt(Q.length) + '</b><span>道真题</span></div>' +
       '<div class="hero-stat"><b>' + META.paperCount + '</b><span>套试卷</span></div>' +
@@ -2621,6 +2749,21 @@
   }
 
   /* ====================================================================== 绘图板容器 */
+  async function mountTool(name, id, key) {
+    const root = byId(id);
+    root.textContent = '正在加载工具…';
+    try {
+      await loadModule(name);
+      if (!root.isConnected) return;
+      root.textContent = '';
+      window[key].mount(root);
+    } catch {
+      if (!root.isConnected) return;
+      root.innerHTML = '<button type="button" class="btn btn-primary">工具加载失败，点击重试</button>';
+      root.firstChild.onclick = () => mountTool(name, id, key);
+    }
+  }
+
   function renderPlotter() {
     const head = '<section class="page-head"><div class="container"><div class="breadcrumb"><a href="#/">首页</a><i>/</i><span>绘图板</span></div><div class="eyebrow">Precision plotter</div><h1>精准绘图板</h1><p class="lead">按同一比例尺绘制函数、参数曲线与平面多边形：横纵轴单位长度严格相等，图形不会被压扁。滚轮缩放、拖动平移，支持导出 SVG / PNG。</p></div></section>';
     return head + '<section class="section-tight"><div class="container"><div id="plotterMount"></div></div></section>';
@@ -2736,7 +2879,7 @@
     updateNav(path);
     let html = '', init = null, title = SITE_TITLE;
     if (path === '/') { html = renderHome(params); init = () => initPapers(params, '/'); title = SITE_TITLE; }
-    else if (path === '/exam') { html = renderExamGatePage(); init = bindExamGate; title = '选择题库 · 鹤光拾星'; }
+    else if (path === '/exam') { html = examGateHTML(); init = bindExamGate; title = '选择题库 · 鹤光拾星'; }
     else if (path === '/knowledge') { html = renderFind(params); init = () => { initSearch(params); initKnowledge(params, frag); }; title = '知识点与搜题 · 鹤光拾星'; }
     else if (path === '/papers') { html = renderPapers(params); init = () => initPapers(params); title = '按试卷找题 · 鹤光拾星'; }
     else if (path.startsWith('/paper/')) {
@@ -2746,8 +2889,8 @@
     }
     else if (path === '/favorites') { html = renderFavorites(); init = initFavorites; title = '我的收藏 · 鹤光拾星'; }
     else if (path === '/compose') { html = renderCompose(); init = initCompose; title = '组卷 · 鹤光拾星'; }
-    else if (path === '/plotter') { html = renderPlotter(); init = () => { if (window.ShixiangPlotter) window.ShixiangPlotter.mount(document.getElementById('plotterMount')); }; title = '精准绘图板 · 鹤光拾星'; }
-    else if (path === '/calculator') { html = renderCalculator(); init = () => { if (window.SuperCalc) window.SuperCalc.mount(document.getElementById('supercalcMount')); }; title = '超级计算器 · 鹤光拾星'; }
+    else if (path === '/plotter') { html = renderPlotter(); init = () => mountTool('plotter', 'plotterMount', 'ShixiangPlotter'); title = '精准绘图板 · 鹤光拾星'; }
+    else if (path === '/calculator') { html = renderCalculator(); init = () => mountTool('calculator', 'supercalcMount', 'SuperCalc'); title = '超级计算器 · 鹤光拾星'; }
     else if (path === '/about') { html = renderAbout(); title = '数据说明 · 鹤光拾星'; }
     else { html = renderNotFound('这条小路没有题目', '页面可能已被移动，或者链接写错了。回到首页重新出发吧。', '#/'); title = '未找到页面 · 鹤光拾星'; }
     const ad = path === '/exam' ? '' : '<section class="page-ad" aria-label="帮助提示与广告"><div class="page-ad-help">如果你需要帮助的话↓↓↓</div><img src="assets/ad-poster-20261222-1256.jpg" width="456" height="643" alt="广告位招租" loading="lazy" decoding="async"></section>';
@@ -2955,5 +3098,29 @@
 
   updateFavBadges();
   updatePickBar();
+  const draft = byId('heroSearchInput');
+  const oldGrid = byId('papersGrid');
+  const oldCount = oldGrid?.children.length || 0;
+  const oldTop = oldGrid?.getBoundingClientRect().top;
+  const oldScroll = window.scrollY;
+  const route = parseHash();
+  const focused = draft && draft === document.activeElement;
+  if (route.path === '/knowledge') addRecent(route.params.get('q'));
+  if (oldCount > 18 && oldCount > Number(route.params.get('limit') || 0)) {
+    route.params.set('limit', oldCount);
+    history.replaceState(null, '', hashUrl(route.path, Object.fromEntries(route.params)));
+  }
   handleRoute();
+  const grid = byId('papersGrid');
+  if (grid && oldGrid && oldScroll > 0 && oldTop < innerHeight) {
+    window.scrollTo(0, grid.getBoundingClientRect().top - oldTop);
+  }
+  const input = byId('heroSearchInput');
+  if (draft && input) {
+    input.value = draft.value;
+    if (focused) {
+      input.focus({preventScroll:true});
+      input.setSelectionRange(draft.selectionStart, draft.selectionEnd);
+    }
+  }
 })();

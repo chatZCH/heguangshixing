@@ -293,14 +293,14 @@ h1, h2, h3, h4, p { margin-top: 0; }
   background-repeat: no-repeat;
   padding: 62px 0 62px;
 }
-@media (max-width: 940px) {
-  .hero {
-    background-image:
-      linear-gradient(180deg, rgba(5, 10, 20, .64) 0%, rgba(5, 10, 20, .67) 47%, rgba(5, 10, 20, .46) 76%, rgba(5, 10, 20, .42) 100%),
-      url("../home-galaxy-20261221.jpg");
-    background-position: center center;
-  }
-}
+.bank-start { padding-block: 32px; }
+.bank-progress { margin: 12px 0; color: #fff; line-height: 1.7; overflow-wrap: anywhere; }
+.bank-progress #bankStatus { color: inherit; }
+.bank-start .hero-sub { margin-bottom: 16px; overflow-wrap: anywhere; }
+.bank-start .hero-hot { margin-top: 20px; }
+#bankRetry[hidden] { display: none; }
+#bankBytes { white-space: nowrap; font-variant-numeric: tabular-nums; }
+body.gate-locked .bank-start { background-image: radial-gradient(ellipse at top, #1e395b, #080e19 72%); }
 .hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 40px; align-items: center; }
 .hero-copy { max-width: 650px; }
 .hero .eyebrow { color: var(--gold-2); margin-bottom: 22px; }
@@ -461,6 +461,18 @@ body.gate-locked { padding-top: 0; }
   background-repeat: no-repeat;
 }
 body.gate-locked .exam-gate { min-height: 100vh; }
+/* 手机上用渐变画星空，避免两张大背景与题库同时下载。 */
+@media (max-width: 940px), (pointer: coarse) {
+  .hero, .exam-gate, body.gate-locked .bank-start {
+    background:
+      radial-gradient(circle at 11px 17px, #fff9 .8px, transparent 1.4px) 0 0 / 103px 127px,
+      radial-gradient(circle at 39px 24px, #c8dfff70 .6px, transparent 1.2px) 0 0 / 71px 89px,
+      radial-gradient(circle at 20px 26px, #e5ebff44 .5px, transparent 1px) 0 0 / 43px 53px,
+      radial-gradient(ellipse at 105% 38%, #23517a99, transparent 47%),
+      radial-gradient(ellipse at 20% 85%, #223354aa, transparent 50%),
+      linear-gradient(155deg, #090f1d, #101e35 58%, #060b15);
+  }
+}
 @media (max-width: 760px) {
   body:not(.gate-locked) #view.is-exam-gate { padding-bottom: 0; }
   .exam-gate { background-position: center center; }

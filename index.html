@@ -20,9 +20,8 @@
   <meta name="theme-color" content="#101a2e">
   <title>鹤光拾星.中考高考数学真题库</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261224-2005">
-  <link rel="stylesheet" href="assets/css/supercalc.css?v=20261224-2005">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261224-2108">
+  <link rel="preload" as="script" href="assets/js/app.js?v=20261224-2108">
   <style>
     .wechat-browser body > :not(#wechatBrowserGate) { display: none !important; }
     @media (max-width: 760px) {
@@ -71,7 +70,7 @@
   </script>
   <script>
     /* 双题库装载：localStorage 记忆用户在中考/高考间做出的选择；
-       未选择时先装高考题库供入口页展示统计，中考题库 bank_zk.js 由入口页按需注入 */
+       首次进入直接显示选择页，确认题库后只加载对应数据 */
     (function () {
       if (document.documentElement.classList.contains('wechat-browser')) return;
       document.body.classList.add('hgs-locked');
@@ -94,7 +93,7 @@
           }
         }
       } catch (e) {}
-      window.__EXAM = exam;
+      window.__EXAM = exam === 'zhongkao' || exam === 'gaokao' ? exam : '';
     })();
   </script>
   <main id="accountGate" class="hgs-login">
@@ -111,9 +110,11 @@
           maxlength="72" required disabled>
       </div>
       <p class="hgs-note">请用昵称。站长可查看用户名、使用时间和在线状态。收藏与组卷保存在当前浏览器。</p>
-      <button id="accountSubmit" type="submit" class="btn btn-primary">进入题库</button>
-      <button id="accountToggle" type="button">站长登录</button>
-      <div role="status" aria-live="polite" id="accountStatus"></div>
+      <button id="accountSubmit" disabled type="submit" class="btn btn-primary">进入题库</button>
+      <button id="accountToggle" disabled type="button">站长登录</button>
+      <div role="status" aria-live="polite" id="accountStatus">
+        <button hidden id="entryFailed" class="btn btn-soft" type="button" onclick="location.reload()">入口加载失败，点击重试</button>
+      </div>
     </form>
   </main>
   <dialog id="usagePanel" class="hgs-card" aria-labelledby="usageTitle">
@@ -203,7 +204,7 @@
   <div id="helpOverlay" class="help-overlay" hidden>
     <div class="help-panel" role="dialog" aria-modal="true" aria-label="帮助海报">
       <button class="help-close back-button" type="button" aria-label="返回上一页">返回</button>
-      <img src="assets/ad-poster-20261222-1256.jpg" width="456" height="643" alt="广告位招租">
+      <img loading="lazy" decoding="async" src="assets/ad-poster-20261222-1256.jpg" width="456" height="643" alt="广告位招租">
     </div>
   </div>
   <script>
@@ -221,27 +222,265 @@
     })();
   </script>
 
-  <script src="assets/vendor/katex/katex.min.js"></script>
-  <script>
-    (function () {
-      if (document.documentElement.classList.contains('wechat-browser')) return;
-      window.__loadBank = function () {
-        return new Promise(function (resolve, reject) {
-          var script = document.createElement('script');
-          script.src = 'data/' + (window.__EXAM === 'zhongkao' ? 'bank_zk.js' : 'bank.js') + '?v=20261224-2005';
-          script.onload = resolve;
-          script.onerror = reject;
-          document.head.appendChild(script);
-        });
-      };
-    })();
+  <!-- 入口只使用两库的试卷目录和统计，更新题库时同步此处。 -->
+  <script type="application/json" id="paperCatalog">
+{
+  "gaokao": {
+    "meta": {
+      "years": [
+        2016,
+        2026
+      ],
+      "provinceCount": 31,
+      "paperCount": 152,
+      "questionCount": 3325
+    },
+    "papers": [
+      {"id":"2017-beijing_liberal","year":2017,"title":"2017年北京卷（文）","shortName":"北京卷 · 文","family":"自主命题","provinces":["北京"],"tags":["文科"],"questionCount":20},
+      {"id":"2017-beijing_science","year":2017,"title":"2017年北京卷（理）","shortName":"北京卷 · 理","family":"自主命题","provinces":["北京"],"tags":["理科"],"questionCount":20},
+      {"id":"2017-tianjin_liberal","year":2017,"title":"2017年天津卷（文）","shortName":"天津卷 · 文","family":"自主命题","provinces":["天津"],"tags":["文科"],"questionCount":20},
+      {"id":"2017-shandong_science","year":2017,"title":"2017年山东卷（理）","shortName":"山东卷 · 理","family":"自主命题","provinces":["山东"],"tags":["理科"],"questionCount":21},
+      {"id":"2017-national_paper_1_liberal","year":2017,"title":"2017年全国I卷（文）","shortName":"全国 I 卷 · 文","family":"全国卷","provinces":["河南","河北","山西","江西","湖北","湖南","广东","安徽","福建","山东"],"tags":["文科"],"questionCount":23},
+      {"id":"2017-national_paper_2_liberal","year":2017,"title":"2017年全国II卷（文）","shortName":"全国 II 卷 · 文","family":"全国卷","provinces":["甘肃","青海","内蒙古","黑龙江","吉林","辽宁","海南","宁夏","新疆","陕西","重庆"],"tags":["文科"],"questionCount":23},
+      {"id":"2017-national_paper_3_liberal","year":2017,"title":"2017年全国III卷（文）","shortName":"全国 III 卷 · 文","family":"全国卷","provinces":["云南","广西","贵州","西藏","四川"],"tags":["文科"],"questionCount":23},
+      {"id":"2017-national_paper_1_science","year":2017,"title":"2017年全国I卷（理）","shortName":"全国 I 卷 · 理","family":"全国卷","provinces":["河南","河北","山西","江西","湖北","湖南","广东","安徽","福建","山东"],"tags":["理科"],"questionCount":23},
+      {"id":"2017-national_paper_2_science","year":2017,"title":"2017年全国II卷（理）","shortName":"全国 II 卷 · 理","family":"全国卷","provinces":["甘肃","青海","内蒙古","黑龙江","吉林","辽宁","海南","宁夏","新疆","陕西","重庆"],"tags":["理科"],"questionCount":23},
+      {"id":"2017-national_paper_3_science","year":2017,"title":"2017年全国III卷（理）","shortName":"全国 III 卷 · 理","family":"全国卷","provinces":["云南","广西","贵州","西藏","四川"],"tags":["理科"],"questionCount":23},
+      {"id":"2017-jiangsu","year":2017,"title":"2017年江苏卷","shortName":"江苏卷","family":"自主命题","provinces":["江苏"],"tags":["附加题"],"questionCount":26},
+      {"id":"2017-zhejiang","year":2017,"title":"2017年浙江卷","shortName":"浙江卷","family":"自主命题","provinces":["浙江"],"tags":[],"questionCount":22},
+      {"id":"2017-shandong_liberal","year":2017,"title":"2017年山东卷（文）","shortName":"山东卷 · 文","family":"自主命题","provinces":["山东"],"tags":["文科"],"questionCount":21},
+      {"id":"2017-shanghai","year":2017,"title":"2017年上海卷（秋）","shortName":"上海卷（秋）","family":"自主命题","provinces":["上海"],"tags":[],"questionCount":21},
+      {"id":"2017-shanghai_spring","year":2017,"title":"2017年上海卷（春）","shortName":"上海卷（春）","family":"春季高考","provinces":["上海"],"tags":["春季高考"],"questionCount":21},
+      {"id":"2017-tianjin_science","year":2017,"title":"2017年天津卷（理）","shortName":"天津卷 · 理","family":"自主命题","provinces":["天津"],"tags":["理科"],"questionCount":20},
+      {"id":"2018-beijing_liberal","year":2018,"title":"2018年北京卷（文）","shortName":"北京卷 · 文","family":"自主命题","provinces":["北京"],"tags":["文科"],"questionCount":20},
+      {"id":"2018-beijing_science","year":2018,"title":"2018年北京卷（理）","shortName":"北京卷 · 理","family":"自主命题","provinces":["北京"],"tags":["理科"],"questionCount":20},
+      {"id":"2018-jiangsu","year":2018,"title":"2018年江苏卷","shortName":"江苏卷","family":"自主命题","provinces":["江苏"],"tags":["附加题"],"questionCount":26},
+      {"id":"2018-national_paper_1_liberal","year":2018,"title":"2018年全国I卷（文）","shortName":"全国 I 卷 · 文","family":"全国卷","provinces":["河南","河北","山西","江西","湖北","湖南","广东","安徽","福建","山东"],"tags":["文科"],"questionCount":23},
+      {"id":"2018-national_paper_1_science","year":2018,"title":"2018年全国I卷（理）","shortName":"全国 I 卷 · 理","family":"全国卷","provinces":["河南","河北","山西","江西","湖北","湖南","广东","安徽","福建","山东"],"tags":["理科"],"questionCount":23},
+      {"id":"2018-national_paper_2_liberal","year":2018,"title":"2018年全国II卷（文）","shortName":"全国 II 卷 · 文","family":"全国卷","provinces":["甘肃","青海","内蒙古","黑龙江","吉林","辽宁","海南","宁夏","新疆","陕西","重庆"],"tags":["文科"],"questionCount":23},
+      {"id":"2018-national_paper_2_science","year":2018,"title":"2018年全国II卷（理）","shortName":"全国 II 卷 · 理","family":"全国卷","provinces":["甘肃","青海","内蒙古","黑龙江","吉林","辽宁","海南","宁夏","新疆","陕西","重庆"],"tags":["理科"],"questionCount":23},
+      {"id":"2018-national_paper_3_liberal","year":2018,"title":"2018年全国III卷（文）","shortName":"全国 III 卷 · 文","family":"全国卷","provinces":["云南","广西","贵州","西藏","四川"],"tags":["文科"],"questionCount":23},
+      {"id":"2018-national_paper_3_science","year":2018,"title":"2018年全国III卷（理）","shortName":"全国 III 卷 · 理","family":"全国卷","provinces":["云南","广西","贵州","西藏","四川"],"tags":["理科"],"questionCount":23},
+      {"id":"2018-shanghai","year":2018,"title":"2018年上海卷（秋）","shortName":"上海卷（秋）","family":"自主命题","provinces":["上海"],"tags":[],"questionCount":21},
+      {"id":"2018-shanghai_spring","year":2018,"title":"2018年上海卷（春）","shortName":"上海卷（春）","family":"春季高考","provinces":["上海"],"tags":["春季高考"],"questionCount":21},
+      {"id":"2018-tianjin_liberal","year":2018,"title":"2018年天津卷（文）","shortName":"天津卷 · 文","family":"自主命题","provinces":["天津"],"tags":["文科"],"questionCount":20},
+      {"id":"2018-tianjin_science","year":2018,"title":"2018年天津卷（理）","shortName":"天津卷 · 理","family":"自主命题","provinces":["天津"],"tags":["理科"],"questionCount":20},
+      {"id":"2018-zhejiang","year":2018,"title":"2018年浙江卷","shortName":"浙江卷","family":"自主命题","provinces":["浙江"],"tags":[],"questionCount":22},
+      {"id":"2019-beijing_liberal","year":2019,"title":"2019年北京卷（文）","shortName":"北京卷 · 文","family":"自主命题","provinces":["北京"],"tags":["文科"],"questionCount":20},
+      {"id":"2019-beijing_science","year":2019,"title":"2019年北京卷（理）","shortName":"北京卷 · 理","family":"自主命题","provinces":["北京"],"tags":["理科"],"questionCount":20},
+      {"id":"2019-jiangsu","year":2019,"title":"2019年江苏卷","shortName":"江苏卷","family":"自主命题","provinces":["江苏"],"tags":["附加题"],"questionCount":25},
+      {"id":"2019-national_paper_1_liberal","year":2019,"title":"2019年全国I卷（文）","shortName":"全国 I 卷 · 文","family":"全国卷","provinces":["河南","河北","山西","江西","湖北","湖南","广东","安徽","福建","山东"],"tags":["文科"],"questionCount":23},
+      {"id":"2019-national_paper_1_science","year":2019,"title":"2019年全国I卷（理）","shortName":"全国 I 卷 · 理","family":"全国卷","provinces":["河南","河北","山西","江西","湖北","湖南","广东","安徽","福建","山东"],"tags":["理科"],"questionCount":23},
+      {"id":"2019-national_paper_2_liberal","year":2019,"title":"2019年全国II卷（文）","shortName":"全国 II 卷 · 文","family":"全国卷","provinces":["甘肃","青海","内蒙古","黑龙江","吉林","辽宁","海南","宁夏","新疆","陕西","重庆"],"tags":["文科"],"questionCount":23},
+      {"id":"2019-national_paper_2_science","year":2019,"title":"2019年全国II卷（理）","shortName":"全国 II 卷 · 理","family":"全国卷","provinces":["甘肃","青海","内蒙古","黑龙江","吉林","辽宁","海南","宁夏","新疆","陕西","重庆"],"tags":["理科"],"questionCount":23},
+      {"id":"2019-national_paper_3_liberal","year":2019,"title":"2019年全国III卷（文）","shortName":"全国 III 卷 · 文","family":"全国卷","provinces":["云南","广西","贵州","西藏","四川"],"tags":["文科"],"questionCount":23},
+      {"id":"2019-national_paper_3_science","year":2019,"title":"2019年全国III卷（理）","shortName":"全国 III 卷 · 理","family":"全国卷","provinces":["云南","广西","贵州","西藏","四川"],"tags":["理科"],"questionCount":23},
+      {"id":"2019-shanghai","year":2019,"title":"2019年上海卷（秋）","shortName":"上海卷（秋）","family":"自主命题","provinces":["上海"],"tags":[],"questionCount":21},
+      {"id":"2019-shanghai_spring","year":2019,"title":"2019年上海卷（春）","shortName":"上海卷（春）","family":"春季高考","provinces":["上海"],"tags":["春季高考"],"questionCount":20},
+      {"id":"2019-tianjin_liberal","year":2019,"title":"2019年天津卷（文）","shortName":"天津卷 · 文","family":"自主命题","provinces":["天津"],"tags":["文科"],"questionCount":20},
+      {"id":"2019-tianjin_science","year":2019,"title":"2019年天津卷（理）","shortName":"天津卷 · 理","family":"自主命题","provinces":["天津"],"tags":["理科"],"questionCount":20},
+      {"id":"2019-zhejiang","year":2019,"title":"2019年浙江卷","shortName":"浙江卷","family":"自主命题","provinces":["浙江"],"tags":[],"questionCount":22},
+      {"id":"2020-beijing","year":2020,"title":"2020年北京卷","shortName":"北京卷","family":"自主命题","provinces":["北京"],"tags":[],"questionCount":21},
+      {"id":"2020-jiangsu","year":2020,"title":"2020年江苏卷","shortName":"江苏卷","family":"自主命题","provinces":["江苏"],"tags":["附加题"],"questionCount":25},
+      {"id":"2020-national_paper_1_liberal","year":2020,"title":"2020年全国I卷（文）","shortName":"全国 I 卷 · 文","family":"全国卷","provinces":["河南","河北","山西","江西","湖北","湖南","广东","安徽","福建"],"tags":["文科"],"questionCount":23},
+      {"id":"2020-national_paper_1_science","year":2020,"title":"2020年全国I卷（理）","shortName":"全国 I 卷 · 理","family":"全国卷","provinces":["河南","河北","山西","江西","湖北","湖南","广东","安徽","福建"],"tags":["理科"],"questionCount":23},
+      {"id":"2020-national_paper_2_liberal","year":2020,"title":"2020年全国II卷（文）","shortName":"全国 II 卷 · 文","family":"全国卷","provinces":["甘肃","青海","内蒙古","黑龙江","吉林","辽宁","宁夏","新疆","陕西","重庆"],"tags":["文科"],"questionCount":23},
+      {"id":"2020-national_paper_2_science","year":2020,"title":"2020年全国II卷（理）","shortName":"全国 II 卷 · 理","family":"全国卷","provinces":["甘肃","青海","内蒙古","黑龙江","吉林","辽宁","宁夏","新疆","陕西","重庆"],"tags":["理科"],"questionCount":23},
+      {"id":"2020-national_paper_3_liberal","year":2020,"title":"2020年全国III卷（文）","shortName":"全国 III 卷 · 文","family":"全国卷","provinces":["云南","广西","贵州","西藏","四川"],"tags":["文科"],"questionCount":23},
+      {"id":"2020-national_paper_3_science","year":2020,"title":"2020年全国III卷（理）","shortName":"全国 III 卷 · 理","family":"全国卷","provinces":["云南","广西","贵州","西藏","四川"],"tags":["理科"],"questionCount":23},
+      {"id":"2020-new_gaokao_paper_1","year":2020,"title":"2020年新高考I卷","shortName":"新高考 I 卷","family":"新高考卷","provinces":["山东"],"tags":["新高考","文理合卷"],"questionCount":22},
+      {"id":"2020-new_gaokao_paper_2","year":2020,"title":"2020年新高考II卷","shortName":"新高考 II 卷","family":"新高考卷","provinces":["海南"],"tags":["新高考","文理合卷"],"questionCount":22},
+      {"id":"2020-shanghai","year":2020,"title":"2020年上海卷（秋）","shortName":"上海卷（秋）","family":"自主命题","provinces":["上海"],"tags":[],"questionCount":21},
+      {"id":"2020-shanghai_spring","year":2020,"title":"2020年上海卷（春）","shortName":"上海卷（春）","family":"春季高考","provinces":["上海"],"tags":["春季高考"],"questionCount":21},
+      {"id":"2020-tianjin","year":2020,"title":"2020年天津卷","shortName":"天津卷","family":"自主命题","provinces":["天津"],"tags":[],"questionCount":20},
+      {"id":"2020-zhejiang","year":2020,"title":"2020年浙江卷","shortName":"浙江卷","family":"自主命题","provinces":["浙江"],"tags":[],"questionCount":22},
+      {"id":"2021-beijing","year":2021,"title":"2021年北京卷","shortName":"北京卷","family":"自主命题","provinces":["北京"],"tags":[],"questionCount":21},
+      {"id":"2021-national_paper_a_liberal","year":2021,"title":"2021年全国甲卷（文）","shortName":"全国甲卷 · 文","family":"全国卷","provinces":["云南","广西","贵州","西藏","四川"],"tags":["文科"],"questionCount":23},
+      {"id":"2021-national_paper_a_science","year":2021,"title":"2021年全国甲卷（理）","shortName":"全国甲卷 · 理","family":"全国卷","provinces":["云南","广西","贵州","西藏","四川"],"tags":["理科"],"questionCount":23},
+      {"id":"2021-national_paper_b_liberal","year":2021,"title":"2021年全国乙卷（文）","shortName":"全国乙卷 · 文","family":"全国卷","provinces":["河南","山西","江西","安徽","陕西","甘肃","青海","内蒙古","黑龙江","吉林","宁夏","新疆"],"tags":["文科"],"questionCount":23},
+      {"id":"2021-national_paper_b_science","year":2021,"title":"2021年全国乙卷（理）","shortName":"全国乙卷 · 理","family":"全国卷","provinces":["河南","山西","江西","安徽","陕西","甘肃","青海","内蒙古","黑龙江","吉林","宁夏","新疆"],"tags":["理科"],"questionCount":23},
+      {"id":"2021-new_gaokao_paper_1","year":2021,"title":"2021年新高考I卷","shortName":"新高考 I 卷","family":"新高考卷","provinces":["山东","广东","湖南","湖北","河北","江苏","福建"],"tags":["新高考","文理合卷"],"questionCount":22},
+      {"id":"2021-new_gaokao_paper_2","year":2021,"title":"2021年新高考II卷","shortName":"新高考 II 卷","family":"新高考卷","provinces":["海南","辽宁","重庆"],"tags":["新高考","文理合卷"],"questionCount":22},
+      {"id":"2021-shanghai","year":2021,"title":"2021年上海卷（秋）","shortName":"上海卷（秋）","family":"自主命题","provinces":["上海"],"tags":[],"questionCount":21},
+      {"id":"2021-shanghai_spring","year":2021,"title":"2021年上海卷（春）","shortName":"上海卷（春）","family":"春季高考","provinces":["上海"],"tags":["春季高考"],"questionCount":21},
+      {"id":"2021-tianjin","year":2021,"title":"2021年天津卷","shortName":"天津卷","family":"自主命题","provinces":["天津"],"tags":[],"questionCount":20},
+      {"id":"2021-zhejiang","year":2021,"title":"2021年浙江卷","shortName":"浙江卷","family":"自主命题","provinces":["浙江"],"tags":[],"questionCount":22},
+      {"id":"2022-beijing","year":2022,"title":"2022年北京卷","shortName":"北京卷","family":"自主命题","provinces":["北京"],"tags":[],"questionCount":21},
+      {"id":"2022-national_paper_a_liberal","year":2022,"title":"2022年全国甲卷（文）","shortName":"全国甲卷 · 文","family":"全国卷","provinces":["云南","广西","贵州","西藏","四川"],"tags":["文科"],"questionCount":23},
+      {"id":"2022-national_paper_a_science","year":2022,"title":"2022年全国甲卷（理）","shortName":"全国甲卷 · 理","family":"全国卷","provinces":["云南","广西","贵州","西藏","四川"],"tags":["理科"],"questionCount":23},
+      {"id":"2022-national_paper_b_liberal","year":2022,"title":"2022年全国乙卷（文）","shortName":"全国乙卷 · 文","family":"全国卷","provinces":["河南","山西","江西","安徽","陕西","甘肃","青海","内蒙古","黑龙江","吉林","宁夏","新疆"],"tags":["文科"],"questionCount":23},
+      {"id":"2022-national_paper_b_science","year":2022,"title":"2022年全国乙卷（理）","shortName":"全国乙卷 · 理","family":"全国卷","provinces":["河南","山西","江西","安徽","陕西","甘肃","青海","内蒙古","黑龙江","吉林","宁夏","新疆"],"tags":["理科"],"questionCount":23},
+      {"id":"2022-new_gaokao_paper_1","year":2022,"title":"2022年新高考I卷","shortName":"新高考 I 卷","family":"新高考卷","provinces":["山东","广东","湖南","湖北","河北","江苏","福建"],"tags":["新高考","文理合卷"],"questionCount":22},
+      {"id":"2022-new_gaokao_paper_2","year":2022,"title":"2022年新高考II卷","shortName":"新高考 II 卷","family":"新高考卷","provinces":["海南","辽宁","重庆"],"tags":["新高考","文理合卷"],"questionCount":22},
+      {"id":"2022-shanghai","year":2022,"title":"2022年上海卷（秋）","shortName":"上海卷（秋）","family":"自主命题","provinces":["上海"],"tags":[],"questionCount":21},
+      {"id":"2022-shanghai_spring","year":2022,"title":"2022年上海卷（春）","shortName":"上海卷（春）","family":"春季高考","provinces":["上海"],"tags":["春季高考"],"questionCount":21},
+      {"id":"2022-tianjin","year":2022,"title":"2022年天津卷","shortName":"天津卷","family":"自主命题","provinces":["天津"],"tags":[],"questionCount":20},
+      {"id":"2022-zhejiang","year":2022,"title":"2022年浙江卷","shortName":"浙江卷","family":"自主命题","provinces":["浙江"],"tags":[],"questionCount":22},
+      {"id":"2023-beijing","year":2023,"title":"2023年北京卷","shortName":"北京卷","family":"自主命题","provinces":["北京"],"tags":[],"questionCount":21},
+      {"id":"2023-national_paper_a_liberal","year":2023,"title":"2023年全国甲卷（文）","shortName":"全国甲卷 · 文","family":"全国卷","provinces":["云南","广西","贵州","西藏","四川"],"tags":["文科"],"questionCount":23},
+      {"id":"2023-national_paper_a_science","year":2023,"title":"2023年全国甲卷（理）","shortName":"全国甲卷 · 理","family":"全国卷","provinces":["云南","广西","贵州","西藏","四川"],"tags":["理科"],"questionCount":23},
+      {"id":"2023-national_paper_b_liberal","year":2023,"title":"2023年全国乙卷（文）","shortName":"全国乙卷 · 文","family":"全国卷","provinces":["河南","江西","陕西","甘肃","青海","内蒙古","宁夏","新疆"],"tags":["文科"],"questionCount":23},
+      {"id":"2023-national_paper_b_science","year":2023,"title":"2023年全国乙卷（理）","shortName":"全国乙卷 · 理","family":"全国卷","provinces":["河南","江西","陕西","甘肃","青海","内蒙古","宁夏","新疆"],"tags":["理科"],"questionCount":23},
+      {"id":"2023-new_gaokao_paper_1","year":2023,"title":"2023年新高考I卷","shortName":"新高考 I 卷","family":"新高考卷","provinces":["山东","广东","湖南","湖北","河北","江苏","福建","浙江"],"tags":["新高考","文理合卷"],"questionCount":22},
+      {"id":"2023-new_gaokao_paper_2","year":2023,"title":"2023年新高考II卷","shortName":"新高考 II 卷","family":"新高考卷","provinces":["海南","辽宁","重庆","安徽","吉林","黑龙江","山西","云南"],"tags":["新高考","文理合卷"],"questionCount":22},
+      {"id":"2023-shanghai","year":2023,"title":"2023年上海卷（秋）","shortName":"上海卷（秋）","family":"自主命题","provinces":["上海"],"tags":[],"questionCount":21},
+      {"id":"2023-shanghai_spring","year":2023,"title":"2023年上海卷（春）","shortName":"上海卷（春）","family":"春季高考","provinces":["上海"],"tags":["春季高考"],"questionCount":21},
+      {"id":"2023-tianjin","year":2023,"title":"2023年天津卷","shortName":"天津卷","family":"自主命题","provinces":["天津"],"tags":[],"questionCount":20},
+      {"id":"2024-beijing","year":2024,"title":"2024年北京卷","shortName":"北京卷","family":"自主命题","provinces":["北京"],"tags":[],"questionCount":21},
+      {"id":"2024-national_paper_a_liberal","year":2024,"title":"2024年全国甲卷（文）","shortName":"全国甲卷 · 文","family":"全国卷","provinces":["西藏","四川","内蒙古","陕西","青海","宁夏"],"tags":["文科"],"questionCount":23},
+      {"id":"2024-national_paper_a_science","year":2024,"title":"2024年全国甲卷（理）","shortName":"全国甲卷 · 理","family":"全国卷","provinces":["西藏","四川","内蒙古","陕西","青海","宁夏"],"tags":["理科"],"questionCount":23},
+      {"id":"2024-new_gaokao_paper_1","year":2024,"title":"2024年新高考I卷","shortName":"新高考 I 卷","family":"新高考卷","provinces":["山东","广东","湖南","湖北","河北","江苏","福建","浙江","河南","江西","安徽"],"tags":["新高考","文理合卷"],"questionCount":19},
+      {"id":"2024-new_gaokao_paper_2","year":2024,"title":"2024年新高考II卷","shortName":"新高考 II 卷","family":"新高考卷","provinces":["辽宁","重庆","海南","吉林","黑龙江","山西","云南","广西","甘肃","贵州","新疆"],"tags":["新高考","文理合卷"],"questionCount":19},
+      {"id":"2024-shanghai","year":2024,"title":"2024年上海卷（秋）","shortName":"上海卷（秋）","family":"自主命题","provinces":["上海"],"tags":[],"questionCount":21},
+      {"id":"2024-shanghai_spring","year":2024,"title":"2024年上海卷（春）","shortName":"上海卷（春）","family":"春季高考","provinces":["上海"],"tags":["春季高考"],"questionCount":21},
+      {"id":"2024-tianjin","year":2024,"title":"2024年天津卷","shortName":"天津卷","family":"自主命题","provinces":["天津"],"tags":[],"questionCount":20},
+      {"id":"2025-beijing","year":2025,"title":"2025年北京卷","shortName":"北京卷","family":"自主命题","provinces":["北京"],"tags":[],"questionCount":21},
+      {"id":"2025-national_paper_1","year":2025,"title":"2025年全国I卷","shortName":"全国 I 卷","family":"全国卷","provinces":["山东","广东","湖南","湖北","河北","江苏","福建","浙江","河南","江西","安徽"],"tags":["新高考","文理合卷"],"questionCount":19},
+      {"id":"2025-national_paper_2","year":2025,"title":"2025年全国II卷","shortName":"全国 II 卷","family":"全国卷","provinces":["辽宁","重庆","海南","吉林","黑龙江","山西","云南","广西","甘肃","贵州","新疆","四川","内蒙古","陕西","青海","宁夏","西藏"],"tags":["新高考","文理合卷"],"questionCount":19},
+      {"id":"2025-shanghai","year":2025,"title":"2025年上海卷（秋）","shortName":"上海卷（秋）","family":"自主命题","provinces":["上海"],"tags":[],"questionCount":21},
+      {"id":"2025-shanghai_spring","year":2025,"title":"2025年上海卷（春）","shortName":"上海卷（春）","family":"春季高考","provinces":["上海"],"tags":["春季高考"],"questionCount":21},
+      {"id":"2025-tianjin","year":2025,"title":"2025年天津卷","shortName":"天津卷","family":"自主命题","provinces":["天津"],"tags":[],"questionCount":20},
+      {"id":"2026-beijing","year":2026,"title":"2026年北京卷","shortName":"北京卷","family":"自主命题","provinces":["北京"],"tags":[],"questionCount":21},
+      {"id":"2026-national_paper_1","year":2026,"title":"2026年全国I卷","shortName":"全国 I 卷","family":"全国卷","provinces":["山东","广东","湖南","湖北","河北","江苏","福建","浙江","河南","江西","安徽"],"tags":["新高考","文理合卷"],"questionCount":19},
+      {"id":"2026-national_paper_2","year":2026,"title":"2026年全国II卷","shortName":"全国 II 卷","family":"全国卷","provinces":["辽宁","重庆","海南","吉林","黑龙江","山西","云南","广西","甘肃","贵州","新疆","四川","内蒙古","陕西","青海","宁夏","西藏"],"tags":["新高考","文理合卷"],"questionCount":19},
+      {"id":"2026-shanghai","year":2026,"title":"2026年上海卷（秋）","shortName":"上海卷（秋）","family":"自主命题","provinces":["上海"],"tags":[],"questionCount":21},
+      {"id":"2026-shanghai_spring","year":2026,"title":"2026年上海卷（春）","shortName":"上海卷（春）","family":"春季高考","provinces":["上海"],"tags":["春季高考"],"questionCount":21},
+      {"id":"2026-tianjin","year":2026,"title":"2026年天津卷","shortName":"天津卷","family":"自主命题","provinces":["天津"],"tags":[],"questionCount":20},
+      {"id":"2016-zhejiang_science","year":2016,"title":"2016年浙江卷（理）","shortName":"浙江卷 · 理","family":"自主命题","provinces":["浙江"],"tags":["理科"],"questionCount":20},
+      {"id":"2016-shanghai_spring","year":2016,"title":"2016年上海卷（春）","shortName":"上海卷（春）","family":"自主命题","provinces":["上海"],"tags":["春考","附加题"],"questionCount":36},
+      {"id":"2016-shanghai_liberal","year":2016,"title":"2016年上海卷（文）","shortName":"上海卷 · 文","family":"自主命题","provinces":["上海"],"tags":["文科"],"questionCount":23},
+      {"id":"2016-beijing_liberal","year":2016,"title":"2016年北京卷（文）","shortName":"北京卷 · 文","family":"自主命题","provinces":["北京"],"tags":["文科"],"questionCount":20},
+      {"id":"2016-sichuan_liberal","year":2016,"title":"2016年四川卷（文）","shortName":"四川卷 · 文","family":"自主命题","provinces":["四川"],"tags":["文科"],"questionCount":21},
+      {"id":"2016-tianjin_liberal","year":2016,"title":"2016年天津卷（文）","shortName":"天津卷 · 文","family":"自主命题","provinces":["天津"],"tags":["文科"],"questionCount":20},
+      {"id":"2016-shandong_liberal","year":2016,"title":"2016年山东卷（文）","shortName":"山东卷 · 文","family":"自主命题","provinces":["山东"],"tags":["文科"],"questionCount":21},
+      {"id":"2016-national_paper_1_liberal","year":2016,"title":"2016年全国I卷（文）","shortName":"全国 I 卷 · 文","family":"全国卷","provinces":["河南","河北","山西","江西","湖北","湖南","广东","安徽","福建"],"tags":["文科"],"questionCount":24},
+      {"id":"2016-national_paper_2_liberal","year":2016,"title":"2016年全国II卷（文）","shortName":"全国 II 卷 · 文","family":"全国卷","provinces":["甘肃","青海","内蒙古","黑龙江","吉林","辽宁","海南","宁夏","新疆","陕西","重庆"],"tags":["文科"],"questionCount":24},
+      {"id":"2016-national_paper_3_liberal","year":2016,"title":"2016年全国III卷（文）","shortName":"全国 III 卷 · 文","family":"全国卷","provinces":["云南","广西","贵州","西藏"],"tags":["文科"],"questionCount":24},
+      {"id":"2016-zhejiang_liberal","year":2016,"title":"2016年浙江卷（文）","shortName":"浙江卷 · 文","family":"自主命题","provinces":["浙江"],"tags":["文科"],"questionCount":20},
+      {"id":"2016-jiangsu","year":2016,"title":"2016年江苏卷","shortName":"江苏卷","family":"自主命题","provinces":["江苏"],"tags":["附加题"],"questionCount":26},
+      {"id":"2016-shanghai_science","year":2016,"title":"2016年上海卷（理）","shortName":"上海卷 · 理","family":"自主命题","provinces":["上海"],"tags":["理科"],"questionCount":23},
+      {"id":"2016-beijing_science","year":2016,"title":"2016年北京卷（理）","shortName":"北京卷 · 理","family":"自主命题","provinces":["北京"],"tags":["理科"],"questionCount":20},
+      {"id":"2016-sichuan_science","year":2016,"title":"2016年四川卷（理）","shortName":"四川卷 · 理","family":"自主命题","provinces":["四川"],"tags":["理科"],"questionCount":21},
+      {"id":"2016-tianjin_science","year":2016,"title":"2016年天津卷（理）","shortName":"天津卷 · 理","family":"自主命题","provinces":["天津"],"tags":["理科"],"questionCount":20},
+      {"id":"2016-shandong_science","year":2016,"title":"2016年山东卷（理）","shortName":"山东卷 · 理","family":"自主命题","provinces":["山东"],"tags":["理科"],"questionCount":21},
+      {"id":"2016-national_paper_1_science","year":2016,"title":"2016年全国I卷（理）","shortName":"全国 I 卷 · 理","family":"全国卷","provinces":["河南","河北","山西","江西","湖北","湖南","广东","安徽","福建"],"tags":["理科"],"questionCount":24},
+      {"id":"2016-national_paper_2_science","year":2016,"title":"2016年全国II卷（理）","shortName":"全国 II 卷 · 理","family":"全国卷","provinces":["甘肃","青海","内蒙古","黑龙江","吉林","辽宁","海南","宁夏","新疆","陕西","重庆"],"tags":["理科"],"questionCount":24},
+      {"id":"2016-national_paper_3_science","year":2016,"title":"2016年全国III卷（理）","shortName":"全国 III 卷 · 理","family":"全国卷","provinces":["云南","广西","贵州","西藏"],"tags":["理科"],"questionCount":24},
+      {"id":"2018-chengdu-yizhen-science","year":2018,"title":"2018届成都市高中毕业班数学一诊试卷（理科）","shortName":"成都一诊 · 理科","family":"成都诊断","provinces":["四川"],"tags":["诊断考试","理科"],"questionCount":23},
+      {"id":"2019-chengdu-lingzhen-science","year":2019,"title":"2019届成都市高中毕业班数学零诊试卷（理科）","shortName":"成都零诊 · 理科","family":"成都诊断","provinces":["四川"],"tags":["诊断考试","理科"],"questionCount":22},
+      {"id":"2021-chengdu-yizhen-science","year":2021,"title":"2021届成都市高中毕业班数学一诊试卷（理科）","shortName":"成都一诊 · 理科","family":"成都诊断","provinces":["四川"],"tags":["诊断考试","理科"],"questionCount":23},
+      {"id":"2021-chengdu-yizhen-liberal","year":2021,"title":"2021届成都市高中毕业班数学一诊试卷（文科）","shortName":"成都一诊 · 文科","family":"成都诊断","provinces":["四川"],"tags":["诊断考试","文科"],"questionCount":23},
+      {"id":"2021-chengdu-sanzhen-science","year":2021,"title":"2021届成都市高中毕业班数学三诊试卷（理科）","shortName":"成都三诊 · 理科","family":"成都诊断","provinces":["四川"],"tags":["诊断考试","理科"],"questionCount":23},
+      {"id":"2022-chengdu-lingzhen-science","year":2022,"title":"2022届成都市高中毕业班数学零诊试卷（理科）","shortName":"成都零诊 · 理科","family":"成都诊断","provinces":["四川"],"tags":["诊断考试","理科"],"questionCount":22},
+      {"id":"2022-chengdu-erzhen-science","year":2022,"title":"2022届成都市高中毕业班数学二诊试卷（理科）","shortName":"成都二诊 · 理科","family":"成都诊断","provinces":["四川"],"tags":["诊断考试","理科"],"questionCount":23},
+      {"id":"2022-chengdu-erzhen-liberal","year":2022,"title":"2022届成都市高中毕业班数学二诊试卷（文科）","shortName":"成都二诊 · 文科","family":"成都诊断","provinces":["四川"],"tags":["诊断考试","文科"],"questionCount":23},
+      {"id":"2022-chengdu-sanzhen-science","year":2022,"title":"2022届成都市高中毕业班数学三诊试卷（理科）","shortName":"成都三诊 · 理科","family":"成都诊断","provinces":["四川"],"tags":["诊断考试","理科"],"questionCount":23},
+      {"id":"2023-chengdu-yizhen-science","year":2023,"title":"2023届成都市高中毕业班数学一诊试卷（理科）","shortName":"成都一诊 · 理科","family":"成都诊断","provinces":["四川"],"tags":["诊断考试","理科"],"questionCount":23},
+      {"id":"2023-chengdu-erzhen-liberal","year":2023,"title":"2023届成都市高中毕业班数学二诊试卷（文科）","shortName":"成都二诊 · 文科","family":"成都诊断","provinces":["四川"],"tags":["诊断考试","文科"],"questionCount":23},
+      {"id":"2023-chengdu-erzhen-science","year":2023,"title":"2023届成都市高中毕业班数学二诊试卷（理科）","shortName":"成都二诊 · 理科","family":"成都诊断","provinces":["四川"],"tags":["诊断考试","理科"],"questionCount":23},
+      {"id":"2023-chengdu-sanzhen-science","year":2023,"title":"2023届成都市高中毕业班数学三诊试卷（理科）","shortName":"成都三诊 · 理科","family":"成都诊断","provinces":["四川"],"tags":["诊断考试","理科"],"questionCount":23},
+      {"id":"2024-chengdu-lingzhen-science","year":2024,"title":"2024届成都市高中毕业班数学零诊试卷（理科）","shortName":"成都零诊 · 理科","family":"成都诊断","provinces":["四川"],"tags":["诊断考试","理科"],"questionCount":22},
+      {"id":"2024-chengdu-yizhen-science","year":2024,"title":"2024届成都市高中毕业班数学一诊试卷（理科）","shortName":"成都一诊 · 理科","family":"成都诊断","provinces":["四川"],"tags":["诊断考试","理科"],"questionCount":23},
+      {"id":"2024-chengdu-erzhen-science","year":2024,"title":"2024届成都市高中毕业班数学二诊试卷（理科）","shortName":"成都二诊 · 理科","family":"成都诊断","provinces":["四川"],"tags":["诊断考试","理科"],"questionCount":23},
+      {"id":"2024-chengdu-sanzhen-science","year":2024,"title":"2024届成都市高中毕业班数学三诊试卷（理科）","shortName":"成都三诊 · 理科","family":"成都诊断","provinces":["四川"],"tags":["诊断考试","理科"],"questionCount":23},
+      {"id":"2025-chengdu-erzhen","year":2025,"title":"2025届成都市高中毕业班数学二诊试卷","shortName":"成都二诊","family":"成都诊断","provinces":["四川"],"tags":["诊断考试"],"questionCount":19},
+      {"id":"2025-chengdu-sanzhen","year":2025,"title":"2025届成都市高中毕业班数学三诊试卷","shortName":"成都三诊","family":"成都诊断","provinces":["四川"],"tags":["诊断考试"],"questionCount":19},
+      {"id":"2026-chengdu-lingzhen","year":2026,"title":"2026届成都市高中毕业班数学零诊试卷","shortName":"成都零诊","family":"成都诊断","provinces":["四川"],"tags":["诊断考试"],"questionCount":19},
+      {"id":"2026-chengdu-yizhen","year":2026,"title":"2026届成都市高中毕业班数学一诊试卷","shortName":"成都一诊","family":"成都诊断","provinces":["四川"],"tags":["诊断考试"],"questionCount":19},
+      {"id":"2026-chengdu-erzhen","year":2026,"title":"2026届成都市高中毕业班数学二诊试卷","shortName":"成都二诊","family":"成都诊断","provinces":["四川"],"tags":["诊断考试"],"questionCount":19}
+    ]
+  },
+  "zhongkao": {
+    "meta": {
+      "years": [
+        2025,
+        2024,
+        2023,
+        2022,
+        2021,
+        2020,
+        2019,
+        2018,
+        2017,
+        2016,
+        2015,
+        2014,
+        2013
+      ],
+      "provinceCount": 1,
+      "paperCount": 54,
+      "questionCount": 1398
+    },
+    "papers": [
+      {"id":"2025-chengdu-zhongkao","year":2025,"title":"2025年四川省成都中考数学试卷","shortName":"成都中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":26},
+      {"id":"2025-dazhou-zhongkao","year":2025,"title":"2025年四川省达州中考数学试卷","shortName":"达州中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2025-guangan-zhongkao","year":2025,"title":"2025年四川省广安中考数学试卷","shortName":"广安中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":27},
+      {"id":"2025-liangshan-zhongkao","year":2025,"title":"2025年四川省凉山中考数学试卷","shortName":"凉山中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2025-luzhou-zhongkao","year":2025,"title":"2025年四川省泸州中考数学试卷","shortName":"泸州中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2025-nanchong-zhongkao","year":2025,"title":"2025年四川省南充中考数学试卷","shortName":"南充中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2025-zigong-zhongkao","year":2025,"title":"2025年四川省自贡中考数学试卷","shortName":"自贡中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2025-suining-zhongkao","year":2025,"title":"2025年四川省遂宁中考数学试卷","shortName":"遂宁中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2024-leshan-zhongkao","year":2024,"title":"2024年四川省乐山中考数学试卷","shortName":"乐山中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":26},
+      {"id":"2024-liangshan-zhongkao","year":2024,"title":"2024年四川省凉山中考数学试卷","shortName":"凉山中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":28},
+      {"id":"2024-nanchong-zhongkao","year":2024,"title":"2024年四川省南充中考数学试卷","shortName":"南充中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2024-guangyuan-zhongkao","year":2024,"title":"2024年四川省广元中考数学试卷","shortName":"广元中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":26},
+      {"id":"2024-guangan-zhongkao","year":2024,"title":"2024年四川省广安中考数学试卷","shortName":"广安中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":26},
+      {"id":"2024-deyang-zhongkao","year":2024,"title":"2024年四川省德阳中考数学试卷","shortName":"德阳中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2024-chengdu-zhongkao","year":2024,"title":"2024年四川省成都中考数学试卷","shortName":"成都中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":26},
+      {"id":"2024-luzhou-zhongkao","year":2024,"title":"2024年四川省泸州中考数学试卷","shortName":"泸州中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2024-meishan-zhongkao","year":2024,"title":"2024年四川省眉山中考数学试卷","shortName":"眉山中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":26},
+      {"id":"2024-dazhou-zhongkao","year":2024,"title":"2024年四川省达州中考数学试卷","shortName":"达州中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2023-luzhou-zhongkao","year":2023,"title":"2023年四川省泸州市中考数学试卷","shortName":"泸州中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2023-chengdu-zhongkao","year":2023,"title":"2023年四川省成都中考数学试卷","shortName":"成都中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":26},
+      {"id":"2023-dazhou-zhongkao","year":2023,"title":"2023年四川省达州中考数学试卷","shortName":"达州中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2023-deyang-zhongkao","year":2023,"title":"2023年四川省德阳中考数学试卷","shortName":"德阳中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2023-yaan-zhongkao","year":2023,"title":"2023年四川省雅安中考数学试卷","shortName":"雅安中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":24},
+      {"id":"2023-yibin-zhongkao","year":2023,"title":"2023年四川省宜宾中考数学试卷","shortName":"宜宾中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2023-bazhong-zhongkao","year":2023,"title":"2023年四川省巴中中考数学试卷","shortName":"巴中中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2023-guangan-zhongkao","year":2023,"title":"2023年四川省广安中考数学试卷","shortName":"广安中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":26},
+      {"id":"2023-liangshan-zhongkao","year":2023,"title":"2023年四川省凉山中考数学试卷","shortName":"凉山中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":28},
+      {"id":"2023-neijiang-zhongkao","year":2023,"title":"2023年四川省内江中考数学试卷","shortName":"内江中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":28},
+      {"id":"2023-nanchong-zhongkao","year":2023,"title":"2023年四川省南充中考数学试卷","shortName":"南充中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2023-meishan-zhongkao","year":2023,"title":"2023年四川省眉山中考数学试卷","shortName":"眉山中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":26},
+      {"id":"2023-suining-zhongkao","year":2023,"title":"2023年四川省遂宁中考数学试卷","shortName":"遂宁中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2023-zigong-zhongkao","year":2023,"title":"2023年四川省自贡中考数学试卷","shortName":"自贡中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":26},
+      {"id":"2013-chengdu-zhongkao","year":2013,"title":"2013年四川省成都中考数学试卷","shortName":"成都中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":28},
+      {"id":"2014-chengdu-zhongkao","year":2014,"title":"2014年四川省成都中考数学试卷","shortName":"成都中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":28},
+      {"id":"2015-mianyang-zhongkao","year":2015,"title":"2015年四川省绵阳中考数学试卷","shortName":"绵阳中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2016-nanchong-zhongkao","year":2016,"title":"2016年四川省南充中考数学试卷","shortName":"南充中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2017-chengdu-zhongkao","year":2017,"title":"2017年四川省成都中考数学试卷","shortName":"成都中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":28},
+      {"id":"2017-mianyang-zhongkao","year":2017,"title":"2017年四川省绵阳中考数学试卷","shortName":"绵阳中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2018-chengdu-zhongkao","year":2018,"title":"2018年四川省成都中考数学试卷","shortName":"成都中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":28},
+      {"id":"2019-chengdu-zhongkao","year":2019,"title":"2019年四川省成都中考数学试卷","shortName":"成都中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":28},
+      {"id":"2020-chengdu-zhongkao","year":2020,"title":"2020年四川省成都中考数学试卷","shortName":"成都中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":28},
+      {"id":"2020-nanchong-zhongkao","year":2020,"title":"2020年四川省南充中考数学试卷","shortName":"南充中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2021-chengdu-zhongkao","year":2021,"title":"2021年四川省成都中考数学试卷","shortName":"成都中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":28},
+      {"id":"2021-nanchong-zhongkao","year":2021,"title":"2021年四川省南充中考数学试卷","shortName":"南充中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2022-chengdu-zhongkao","year":2022,"title":"2022年四川省成都中考数学试卷","shortName":"成都中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":26},
+      {"id":"2022-nanchong-zhongkao","year":2022,"title":"2022年四川省南充中考数学试卷","shortName":"南充中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2013-mianyang-zhongkao","year":2013,"title":"2013年四川省绵阳中考数学试卷","shortName":"绵阳中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2014-mianyang-zhongkao","year":2014,"title":"2014年四川省绵阳中考数学试卷","shortName":"绵阳中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2015-chengdu-zhongkao","year":2015,"title":"2015年四川省成都中考数学试卷","shortName":"成都中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":28},
+      {"id":"2016-chengdu-zhongkao","year":2016,"title":"2016年四川省成都中考数学试卷","shortName":"成都中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":28},
+      {"id":"2016-mianyang-zhongkao","year":2016,"title":"2016年四川省绵阳中考数学试卷","shortName":"绵阳中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2018-mianyang-zhongkao","year":2018,"title":"2018年四川省绵阳中考数学试卷","shortName":"绵阳中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2019-mianyang-zhongkao","year":2019,"title":"2019年四川省绵阳中考数学试卷","shortName":"绵阳中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25},
+      {"id":"2020-mianyang-zhongkao","year":2020,"title":"2020年四川省绵阳中考数学试卷","shortName":"绵阳中考","family":"四川中考","provinces":["四川"],"tags":["中考真题"],"questionCount":25}
+    ]
+  }
+}
   </script>
-  <script src="assets/js/plotter.js?v=20261224-2005"></script>
-  <script src="assets/js/equation.js?v=20261224-2005"></script>
-  <script src="assets/js/supercalc.js?v=20261224-2005"></script>
-  <script src="assets/js/pdfexport.js?v=20261224-2005"></script>
-  <script src="data/scores.js?v=20261224-2005"></script>
-  <script src="data/dev_tags.js?v=20261224-2005"></script>
-  <script src="assets/js/app.js?v=20261224-2005"></script>
+  <template id="resources">
+    <link data-module="math" rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+    <script data-module="math" src="assets/vendor/katex/katex.min.js"></script>
+    <link data-module="calculator" rel="stylesheet" href="assets/css/supercalc.css?v=20261224-2108">
+    <script data-module="plotter" src="assets/js/plotter.js?v=20261224-2108"></script>
+    <script data-module="calculator" src="assets/js/equation.js?v=20261224-2108"></script>
+    <script data-module="calculator" src="assets/js/supercalc.js?v=20261224-2108"></script>
+    <script data-module="pdf" src="assets/js/pdfexport.js?v=20261224-2108"></script>
+    <script data-module="scores" src="data/scores.js?v=20261224-2108"></script>
+    <script data-module="tags" src="data/dev_tags.js?v=20261224-2108"></script>
+  </template>
+  <script src="assets/js/app.js?v=20261224-2108" onerror="document.getElementById('entryFailed').hidden=false"></script>
 </body>
 </html>
