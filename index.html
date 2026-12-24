@@ -11,8 +11,8 @@
   <title>鹤光拾星 · 高考数学真题库</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261224-1303">
-  <link rel="stylesheet" href="assets/css/supercalc.css?v=20261224-1303">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261224-1322">
+  <link rel="stylesheet" href="assets/css/supercalc.css?v=20261224-1322">
   <style>
     @media (max-width: 760px) {
       body:not(.gate-locked) #view {
@@ -23,6 +23,32 @@
 
 </head>
 <body>
+  <script>
+    /* 双题库装载：localStorage 记忆用户在中考/高考间做出的选择；
+       未选择时先装高考题库供入口页展示统计，中考题库 bank_zk.js 由入口页按需注入 */
+    (function () {
+      var exam = '';
+      try { exam = localStorage.getItem('shixiang.exam.v1') || ''; } catch (e) {}
+      // A copied paper/compose link carries its own bank choice before any bank script loads.
+      try {
+        var fragment = location.hash.slice(1);
+        var queryIndex = fragment.indexOf('?');
+        if (queryIndex >= 0) {
+          var route = fragment.slice(0, queryIndex);
+          var params = new URLSearchParams(fragment.slice(queryIndex + 1).split('#')[0]);
+          var incoming = params.get('exam');
+          if (params.get('transfer') === '1' && (route === '/compose' || route.indexOf('/paper/') === 0) &&
+              (incoming === 'gaokao' || incoming === 'zhongkao')) {
+            exam = incoming;
+            document.body.classList.add('pdf-transfer');
+            document.title = '试卷下载 · 鹤光拾星';
+            try { localStorage.setItem('shixiang.exam.v1', exam); } catch (e) {}
+          }
+        }
+      } catch (e) {}
+      window.__EXAM = exam;
+    })();
+  </script>
   <a class="skip-link" href="#view">跳到主要内容</a>
 
   <header class="site-header" id="siteHeader">
@@ -94,7 +120,7 @@
 
   <div id="helpOverlay" class="help-overlay" hidden>
     <div class="help-panel" role="dialog" aria-modal="true" aria-label="帮助海报">
-      <button class="help-close" type="button" aria-label="关闭帮助">✕</button>
+      <button class="help-close back-button" type="button" aria-label="返回上一页">返回</button>
       <img src="assets/ad-poster-20261222-1256.jpg" width="456" height="643" alt="广告位招租">
     </div>
   </div>
@@ -116,36 +142,17 @@
   <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
   <script src="assets/vendor/katex/katex.min.js"></script>
   <script>
-    /* 双题库装载：localStorage 记忆用户在中考/高考间做出的选择；
-       未选择时先装高考题库供入口页展示统计，中考题库 bank_zk.js 由入口页按需注入 */
     (function () {
-      var exam = '';
-      try { exam = localStorage.getItem('shixiang.exam.v1') || ''; } catch (e) {}
-      // A copied paper/compose link carries its own bank choice before any bank script loads.
-      try {
-        var fragment = location.hash.slice(1);
-        var queryIndex = fragment.indexOf('?');
-        if (queryIndex >= 0) {
-          var route = fragment.slice(0, queryIndex);
-          var params = new URLSearchParams(fragment.slice(queryIndex + 1).split('#')[0]);
-          var incoming = params.get('exam');
-          if (params.get('transfer') === '1' && (route === '/compose' || route.indexOf('/paper/') === 0) &&
-              (incoming === 'gaokao' || incoming === 'zhongkao')) {
-            exam = incoming;
-            try { localStorage.setItem('shixiang.exam.v1', exam); } catch (e) {}
-          }
-        }
-      } catch (e) {}
-      window.__EXAM = exam;
-      document.write('<script src="data/' + (exam === 'zhongkao' ? 'bank_zk.js' : 'bank.js') + '?v=20261224-1303"><\/script>');
+      var exam = window.__EXAM;
+      document.write('<script src="data/' + (exam === 'zhongkao' ? 'bank_zk.js' : 'bank.js') + '?v=20261224-1322"><\/script>');
     })();
   </script>
-  <script src="assets/js/plotter.js?v=20261224-1303"></script>
-  <script src="assets/js/equation.js?v=20261224-1303"></script>
-  <script src="assets/js/supercalc.js?v=20261224-1303"></script>
-  <script src="assets/js/pdfexport.js?v=20261224-1303"></script>
-  <script src="data/scores.js?v=20261224-1303"></script>
-  <script src="data/dev_tags.js?v=20261224-1303"></script>
-  <script src="assets/js/app.js?v=20261224-1303"></script>
+  <script src="assets/js/plotter.js?v=20261224-1322"></script>
+  <script src="assets/js/equation.js?v=20261224-1322"></script>
+  <script src="assets/js/supercalc.js?v=20261224-1322"></script>
+  <script src="assets/js/pdfexport.js?v=20261224-1322"></script>
+  <script src="data/scores.js?v=20261224-1322"></script>
+  <script src="data/dev_tags.js?v=20261224-1322"></script>
+  <script src="assets/js/app.js?v=20261224-1322"></script>
 </body>
 </html>

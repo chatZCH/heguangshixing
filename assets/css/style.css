@@ -1735,6 +1735,17 @@ textarea.plot-input { height: 82px; padding: 8px 11px; resize: vertical; line-he
 /* --------------------------------------------------------------------------
    PDF 导出：忙碌遮罩 / 导出结果面板 / 手机端打印工具栏
    -------------------------------------------------------------------------- */
+body.pdf-transfer #view:empty::before {
+  content: "正在加载试卷…";
+  display: block;
+  padding-top: 30vh;
+  text-align: center;
+}
+body.pdf-transfer .site-header,
+body.pdf-transfer .mobile-tabbar,
+body.pdf-transfer #pickBar { display: none !important; }
+body.pdf-transfer .pdf-busy, body.pdf-transfer .pdf-result { background: var(--paper); }
+body.pdf-transfer .pdf-result-panel { box-shadow: 0 8px 32px rgba(4, 10, 22, .12); }
 .pdf-busy {
   position: fixed; inset: 0; z-index: 400; display: flex; align-items: center; justify-content: center;
   padding: 24px; background: rgba(10, 16, 28, .74);
@@ -2197,24 +2208,11 @@ textarea.plot-input { height: 82px; padding: 8px 11px; resize: vertical; line-he
 .knowledge-panel, .find-results { padding: 10px 0; }
 .k-compact-nav {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: 6px;
   margin-bottom: 8px;
 }
-.k-compact-nav .k-back {
-  display: inline-flex;
-  align-items: center;
-  height: 40px;
-  padding: 0 8px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: var(--card);
-  white-space: nowrap;
-  font-size: 12px;
-  color: var(--ink-2);
-}
-.k-compact-nav .k-back:hover { color: var(--orange-dark); border-color: var(--orange); }
 .knowledge-panel .k-hero {
   padding: 7px 10px;
   margin: 0 0 8px;
@@ -2472,4 +2470,87 @@ textarea.plot-input { height: 82px; padding: 8px 11px; resize: vertical; line-he
 }
 @media (max-width: 360px) {
   .zk-grade-nav a { font-size: 11px; }
+}
+
+/* 页面返回与知识目录 */
+.back-bar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 25;
+  padding: 7px 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.back-bar .container { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.back-bar + .view-enter :is(.paper-toolbar, .about-toc) { top: calc(var(--header-h) + 72px); }
+.back-bar + .view-enter .q-card { scroll-margin-top: calc(var(--header-h) + 140px); }
+.back-directory { padding: 10px 4px; color: var(--ink-2); font-size: 15px; font-weight: 600; }
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 9px;
+  width: auto;
+  min-width: 112px;
+  height: 50px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  background: #bd441a;
+  box-shadow: 0 3px 8px rgba(147, 54, 18, .2);
+  font: 700 18px/1.2 var(--font-sans);
+  white-space: nowrap;
+}
+.back-button[hidden] { display: none; }
+.back-button::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-left: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: rotate(45deg);
+}
+.back-button:hover { color: #fff; background: #9c3511; }
+.back-button:active { background: #852b10; }
+.pdf-viewer-gap { width: 112px; }
+.pt-actions, .pdf-result-actions { align-items: center; flex-wrap: wrap; }
+.view-enter:has(.knowledge-back) { animation: none; }
+.lightbox img { max-height: calc(100dvh - 148px); }
+.knowledge-panel :is(.chapter-card, .zk-unit-card, .topic-card, .zk-grade-group, .k-questions) {
+  scroll-margin-top: calc(var(--header-h) + 72px);
+}
+.knowledge-panel [aria-expanded="true"] {
+  grid-column: 1 / -1;
+  border-color: var(--ch, #3f7a63);
+  background: var(--ch-soft, #e7f3ec);
+}
+.knowledge-panel .chapter-card[aria-expanded="true"] .chapter-arrow {
+  background: var(--ch);
+  color: #fff;
+  transform: rotate(-90deg);
+}
+.zk-unit-card { position: relative; padding-right: 24px; }
+.zk-unit-card::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid #3f7a63;
+  border-bottom: 2px solid #3f7a63;
+  transform: rotate(45deg);
+}
+.zk-unit-card[aria-expanded="true"]::after { transform: rotate(225deg); }
+.k-expanded, .k-questions { grid-column: 1 / -1; min-width: 0; }
+.k-expanded { padding: 2px 0 10px 10px; border-left: 3px solid var(--gold); }
+.k-expanded .k-hero { margin-bottom: 7px; }
+.k-questions { padding: 4px 0 8px; }
+:is(.k-questions, .find-results) .q-top-right { flex-wrap: wrap; justify-content: flex-end; max-width: 100%; }
+@media (max-width: 760px) {
+  .back-bar .back-button { min-width: 46%; }
+  .zk-unit-grid { grid-template-columns: 1fr; gap: 6px; }
+  .k-expanded { padding-left: 6px; }
+  .pdf-result-actions .back-button { width: 100%; }
 }

@@ -25,6 +25,10 @@
   /* 未选择题库时：整页只显示中考/高考入口选择（隐藏站点框架），选完 reload 进入对应题库 */
   if (!window.__EXAM) {
     renderExamGateLocked();
+    // A same-tab paste can change only the fragment, without reloading index.html.
+    window.addEventListener('hashchange', () => {
+      if (parseHash().params.get('transfer') === '1') location.reload();
+    });
     return;
   }
 
@@ -959,8 +963,15 @@
     document.body.classList.remove('modal-open');
     document.body.classList.remove('print-mode');
   }
+  function dismissOverlay() {
+    if (document.body.classList.contains('pdf-transfer')) {
+      location.replace(hashUrl(currentPath, {}));
+      return;
+    }
+    closeOverlay();
+  }
   function openLightbox(src) {
-    openOverlay('<div class="lightbox" data-action="close-modal" role="dialog" aria-modal="true" aria-label="题图放大查看"><button type="button" class="lightbox-close" data-action="close-modal" aria-label="关闭">×</button><img src="' + esc(src) + '" alt="题目配图放大"><div class="lightbox-cap">题图 · 点击空白处或按 Esc 关闭</div></div>');
+    openOverlay('<div class="lightbox" data-action="close-modal" role="dialog" aria-modal="true" aria-label="题图放大查看"><button type="button" class="lightbox-close back-button" data-action="close-modal" aria-label="返回题目">返回</button><img src="' + esc(src) + '" alt="题目配图放大"><div class="lightbox-cap">题图 · 点击空白处或按 Esc 关闭</div></div>');
   }
 
   function openQuestionModal(id) {
@@ -987,7 +998,7 @@
     const html = '<div class="modal-backdrop" data-action="close-modal" role="presentation">' +
       '<div class="qmodal" role="dialog" aria-modal="true" aria-labelledby="qmodalTitle" style="' + style + '">' +
       '<div class="qmodal-head"><div class="q-origin"><a class="chip chip-paper" href="#/paper/' + encodeURIComponent(p.id) + '" data-close-on-click>' + p.year + ' · ' + esc(p.shortName) + '</a><span class="q-no">第 ' + q.no + ' 题' + scoreTag(q) + '</span><span class="chip chip-type type-' + q.type + '" id="qmodalTitle">' + TYPE_LABEL[q.type] + '</span>' + (q.optional ? '<span class="chip chip-soft">选做 ' + esc(q.optional) + '</span>' : '') + '<span class="stars-wrap">' + starsHTML(q.stars, true) + '<span class="stars-text">' + q.stars + '/5</span></span></div>' +
-      '<div class="modal-actions">' + pickButton(q) + favButton(q) + '<button type="button" class="icon-btn modal-close-btn" data-action="close-modal" aria-label="关闭题目详情"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>' +
+      '<div class="modal-actions">' + pickButton(q) + favButton(q) + '<button type="button" class="modal-close-btn back-button" data-action="close-modal" aria-label="返回题目列表">返回</button></div></div>' +
       '<div class="qmodal-body"><div class="q-stem rich-text">' + renderStem(q) + '</div>' + renderOptions(q) + answerBlock + solutionBlock +
       '<div class="modal-foot"><div class="q-kws">' + kws + '</div><div class="modal-links">' + geoHint + '<a class="btn btn-ghost btn-sm" href="#/paper/' + encodeURIComponent(p.id) + '" data-close-on-click>查看本卷全部题目</a></div></div></div></div></div>';
     openOverlay(html);
@@ -1177,7 +1188,7 @@
       '<div class="print-toolbar"><span class="pt-label">' + esc(label) + ' · 共 ' + picked.length + ' 题 · A4 排版</span>' +
       '<div class="pt-actions"><button type="button" class="pb-btn pb-go" data-action="compose-print-pdf">导出 PDF 文件</button>' +
       (handheld ? '' : '<button type="button" class="pb-btn pb-ghost" data-action="compose-print">打印</button>') +
-      '<button type="button" class="pb-btn pb-ghost" data-action="close-modal">返回修改</button></div></div>' +
+      '<button type="button" class="back-button" data-action="close-modal">返回修改</button></div></div>' +
       '<div class="print-tip">' + (handheld
         ? (isInAppBrowser() ? '点「导出 PDF 文件」生成预览，可长按保存图片或复制组卷链接到系统浏览器继续导出。' : '点「导出 PDF 文件」生成 PDF，可使用浏览器下载。')
         : '点「导出 PDF 文件」直接下载 PDF；也可以点「打印」，在打印对话框里把「目标打印机」选为「另存为 PDF」。') + '</div>' +
@@ -1262,7 +1273,7 @@
     pdfViewerEl.setAttribute('aria-modal', 'true');
     pdfViewerEl.setAttribute('aria-label', 'PDF 页面预览');
     pdfViewerEl.innerHTML =
-      '<div class="pdf-viewer-bar"><button type="button" class="pdf-viewer-close" data-action="pdf-viewer-close" aria-label="关闭页面预览">×</button><span class="pdf-viewer-cap"></span><span class="pdf-viewer-gap" aria-hidden="true"></span></div>' +
+      '<div class="pdf-viewer-bar"><button type="button" class="pdf-viewer-close back-button" data-action="pdf-viewer-close" aria-label="返回下载界面">返回</button><span class="pdf-viewer-cap"></span><span class="pdf-viewer-gap" aria-hidden="true"></span></div>' +
       '<div class="pdf-viewer-stage"><img class="pdf-viewer-img" src="" alt=""></div>' +
       '<div class="pdf-viewer-foot">' +
         '<div class="pdf-viewer-pager">' +
@@ -1335,13 +1346,14 @@
     try { copied = document.execCommand('copy'); } catch (e) {}
     showToast(copied ? '链接已复制，请到系统浏览器地址栏粘贴打开' : '请长按下方链接，全选并复制');
   }
-  function showPdfResult(res, url, opts) {
+  function showPdfResult(res, url, opts = {}) {
     const inApp = isInAppBrowser();
     const handheld = isHandheld();
-    const backLabel = (opts && opts.backLabel) || '返回组卷页';
+    const backLabel = opts.backLabel || '返回组卷页';
     const shareOk = (handheld || inApp) && canSharePdf(res);
-    const transferUrl = opts && opts.transferUrl;
-    const transferLabel = (opts && opts.transferLabel) || '复制组卷链接';
+    const direct = opts.direct;
+    const transferUrl = opts.transferUrl;
+    const transferLabel = opts.transferLabel || '复制组卷链接';
     const size = res.blob && res.blob.size ? fmtFileSize(res.blob.size) : '';
     pdfResultData = res;
     const imgs = (res.previews || []).map((src, i) =>
@@ -1349,15 +1361,20 @@
     ).join('');
     let tip;
     if (inApp) {
-      tip = '微信 / QQ 内置浏览器可能无法下载本地 PDF。可点「' + transferLabel + '」，打开手机浏览器并粘贴链接，恢复这份试卷后重新导出。也可点「全屏预览」后长按图片保存到相册' +
+      tip = '微信 / QQ 内置浏览器可能无法下载本地 PDF。可点「' + transferLabel + '」，打开手机浏览器并粘贴链接，即可进入下载页。也可点「全屏预览」后长按图片保存到相册' +
         (shareOk ? '，或尝试「分享 / 发送 PDF」' : '') + '。';
+    } else if (direct) {
+      tip = '点击「下载 PDF 文件」保存到本机，也可以在下方预览每一页。';
     } else if (handheld) {
       tip = 'PDF 已生成。手机上推荐点「全屏预览」后长按页面图片保存到相册' + (shareOk ? '，或用「分享 / 发送 PDF」把文件发到其他应用' : '') + '；若点「下载 PDF 文件」没有开始保存，也请用这两种方式。';
     } else {
       tip = 'PDF 已开始下载。如果浏览器没有弹出保存框，请点下面的「下载 PDF 文件」。';
     }
     let actions = '';
-    if (handheld || inApp) {
+    if (direct && !inApp && url) {
+      actions += '<a class="btn btn-primary" href="' + url + '" download="' + esc(res.filename) + '">下载 PDF 文件</a>';
+      if (shareOk) actions += '<button type="button" class="btn btn-ink" data-action="pdf-share">分享 / 发送 PDF</button>';
+    } else if (handheld || inApp) {
       if (res.previews && res.previews.length) actions += '<button type="button" class="btn btn-primary" data-action="pdf-preview" data-idx="0">全屏预览 / 长按保存</button>';
       if (inApp && transferUrl) actions += '<button type="button" class="btn btn-ink" data-action="pdf-copy-link">' + esc(transferLabel) + '</button>';
       if (shareOk) actions += '<button type="button" class="btn btn-ink" data-action="pdf-share">分享 / 发送 PDF</button>';
@@ -1366,10 +1383,10 @@
       actions += '<a class="btn btn-primary" href="' + url + '" download="' + esc(res.filename) + '">下载 PDF 文件</a>' +
                  '<a class="btn btn-ink" href="' + url + '" target="_blank" rel="noopener">新窗口打开 / 预览</a>';
     }
-    actions += '<button type="button" class="btn btn-ghost" data-action="close-modal">' + esc(backLabel) + '</button>';
+    actions += '<button type="button" class="back-button" data-action="close-modal">' + esc(backLabel) + '</button>';
     openOverlay('<div class="modal-backdrop pdf-result" data-action="close-modal" role="dialog" aria-modal="true" aria-label="PDF 导出完成">' +
       '<div class="pdf-result-panel">' +
-        '<div class="pdf-result-head"><div><h3>PDF 已生成</h3><p class="pdf-result-meta">' + esc(res.filename) + ' · 共 ' + res.pages + ' 页' + (size ? ' · ' + size : '') + '</p></div>' +
+        '<div class="pdf-result-head"><div><h3>' + (direct && !inApp ? '试卷下载' : 'PDF 已生成') + '</h3><p class="pdf-result-meta">' + esc(res.filename) + ' · 共 ' + res.pages + ' 页' + (size ? ' · ' + size : '') + '</p></div>' +
         '<button type="button" class="icon-btn pdf-result-close" data-action="close-modal" aria-label="关闭导出结果"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
         '<div class="pdf-result-tip' + (inApp ? ' is-inapp' : '') + '">' + esc(tip) + '</div>' +
         '<div class="pdf-result-actions">' + actions + '</div>' +
@@ -1380,10 +1397,16 @@
   function pdfFileBase(text, fallback) {
     return String(text || '').replace(/[\\/:*?"<>|\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40) || fallback;
   }
+  function showExportError(message, direct) {
+    if (!direct) { showToast(message); return; }
+    view.innerHTML = '<section class="container empty-state" role="alert"><h3>暂时无法生成 PDF</h3><p>' + esc(message) + '</p>' +
+      '<button type="button" class="btn btn-primary" data-action="retry-pdf">重新生成</button> ' +
+      '<a class="back-button" href="' + esc(hashUrl(currentPath, {})) + '">返回查看</a></section>';
+  }
   async function runPdfExport(job) {
     if (exportBusy) return;
     if (!window.ShixiangPDF || typeof window.ShixiangPDF.exportSheet !== 'function') {
-      showToast('PDF 导出组件没有加载成功，请刷新页面后重试');
+      showExportError('PDF 导出组件没有加载成功，请刷新页面后重试', job.direct);
       return;
     }
     const trigger = job.trigger || null;
@@ -1408,25 +1431,26 @@
       let url = '';
       try { url = URL.createObjectURL(res.blob); pdfResultUrl = url; } catch (e) { url = ''; }
       // A local blob URL cannot be reliably handed off from WeChat to another browser.
-      if (url && !isInAppBrowser()) triggerPdfDownload(url, res.filename);
-      showPdfResult(res, url, { backLabel: job.backLabel, transferUrl: job.transferUrl, transferLabel: job.transferLabel });
+      if (job.direct && !url && !isInAppBrowser()) throw new Error('无法创建 PDF 下载链接');
+      if (!job.direct && url && !isInAppBrowser()) triggerPdfDownload(url, res.filename);
+      showPdfResult(res, url, job);
     } catch (err) {
       pdfBusyHide();
       console.error('[PDF 导出失败]', err);
-      showToast('导出失败：' + ((err && err.message) ? err.message : '未知错误') + '。可刷新页面后重试');
+      showExportError('导出失败：' + ((err && err.message) ? err.message : '未知错误') + '。可刷新页面后重试', job.direct);
     } finally {
       exportBusy = false;
       btns.forEach(b => { b.disabled = false; });
       if (trigger) trigger.disabled = false;
     }
   }
-  async function runSheetExport() {
+  async function runSheetExport(mode = printSheetMode, direct = false) {
     if (exportBusy) return;
     if (!picked.length) { showToast('请先在题目卡片上点「选入试卷」'); return; }
-    const mode = printSheetMode === 'answer' ? 'answer' : 'paper';
     const sheet = mode === 'answer' ? answerSheetHTML() : paperSheetHTML();
     const base = pdfFileBase(composeTitle() || '数学自组试卷', '数学自组试卷');
     await runPdfExport({
+      direct,
       sheetHTML: sheet,
       filename: base + (mode === 'answer' ? '_参考答案与解析' : '_试卷') + '.pdf',
       backLabel: '返回组卷页',
@@ -1434,13 +1458,14 @@
       transferLabel: '复制组卷链接'
     });
   }
-  async function runPaperExport(pid, trigger) {
+  async function runPaperExport(pid, trigger, direct = false) {
     if (exportBusy) return;
     const p = pById.get(pid);
     const qs = (questionsByPaper.get(pid) || []).slice().sort((a, b) => a.no - b.no);
     if (!p || !qs.length) { showToast('这套试卷暂时没有可下载的题目'); return; }
     const base = pdfFileBase(p.title || (p.year + ' 年' + (p.shortName || '数学') + '试卷'), '数学试卷');
     await runPdfExport({
+      direct,
       sheetHTML: paperPdfSheetHTML(p, qs),
       filename: base + '_含答案与解析.pdf',
       backLabel: '返回试卷页',
@@ -1627,7 +1652,7 @@
     need.forEach(src => {
       const s = document.createElement('script');
       /* 版本号与 index.html 中脚本引用保持一致，用于击穿浏览器旧缓存 */
-      s.src = src + '?v=20261224-1303';
+      s.src = src + '?v=20261224-1322';
       s.onload = s.onerror = done;
       document.head.appendChild(s);
     });
@@ -1732,21 +1757,20 @@
     return html;
   }
 
-  function chapterCard(c) {
+  function chapterCard(c, attrs) {
     const st = chapterStats.get(c.id) || { count: 0, avg: 0, topics: [] };
     const top = (topicsByChapter.get(c.id) || []).slice(0, 2).map(t => '<span>' + esc(t.name) + '</span>').join('');
-    return '<a class="chapter-card" href="' + hashUrl('/knowledge', { chapter: c.id }) + '" style="--ch:' + c.color + ';--ch-soft:' + c.soft + '">' +
+    return '<a class="chapter-card" ' + attrs + ' style="--ch:' + c.color + ';--ch-soft:' + c.soft + '">' +
       '<div class="chapter-top"><span class="chapter-glyph" aria-hidden="true">' + c.glyph + '</span><h3>' + esc(c.id) + '</h3><span class="chapter-count"><b>' + fmt(st.count) + '</b><span>道题</span></span></div>' +
       '<div class="chapter-book">' + booksOf(c).map(b => '<span class="book-chip">' + esc(b) + '</span>').join('') + '</div>' +
       '<div class="chapter-desc">' + esc(c.desc) + '</div>' +
       '<div class="chapter-foot"><div class="chapter-topics">' + top + '</div><span class="chapter-arrow">' + arrowSvg() + '</span></div></a>';
   }
 
-  /* ====================================================================== 知识点 */
-  function renderTopicCard(t, ch) {
+  function renderTopicCard(t, ch, attrs) {
     const unit = EXAM_IS_ZK ? zkUnitByTopic.get(t.name) : null;
     const gradeAttr = unit ? ' data-grade="' + unit.grade + '" data-unit="' + unit.id + '"' : '';
-    return '<a class="topic-card"' + gradeAttr + ' href="' + hashUrl('/knowledge', { chapter: t.chapter, topic: t.name }) + '" style="--ch:' + ch.color + ';--ch-soft:' + ch.soft + '">' +
+    return '<a class="topic-card"' + gradeAttr + ' ' + attrs + ' style="--ch:' + ch.color + ';--ch-soft:' + ch.soft + '">' +
       '<h3>' + esc(t.name) + '<span>' + fmt(t.count) + ' 题</span></h3>' +
       '<div class="topic-meta"><span class="stars">' + starsPlain(Math.round(t.avg)) + '</span><span>均 ' + t.avg.toFixed(1) + ' 星</span><span class="topic-years">' + t.yMin + (t.yMax !== t.yMin ? '—' + t.yMax : '') + '</span><span>' + t.papers.size + ' 套试卷</span></div></a>';
   }
@@ -1759,68 +1783,13 @@
     }));
   }
 
-  function renderZkGradeNav(grade) {
+  function renderZkGradeNav(grade, opened) {
     const options = [{ grade: '', label: '全部年级' }, ...ZK_GRADES];
     return '<nav class="zk-grade-nav" aria-label="按年级找题">' + options.map(g => {
       const selected = (grade || '') === g.grade;
       const label = g.grade ? g.label.split('（')[0] : g.label;
-      return '<a href="' + hashUrl('/knowledge', { grade: g.grade }) + '"' + (selected ? ' aria-current="page"' : '') + '>' + label + '</a>';
+      return '<a href="' + hashUrl('/knowledge', { grade: g.grade, open: g.grade ? opened.join(',') : '' }) + '"' + (selected ? ' aria-current="page"' : '') + '>' + label + '</a>';
     }).join('') + '</nav>';
-  }
-
-  function renderZkUnitBreadcrumb(unit) {
-    const grade = ZK_GRADES.find(g => g.grade === unit.grade);
-    return '<div class="zk-unit-path"><a href="' + hashUrl('/knowledge', { grade: unit.grade }) + '">' + grade.label + '</a><span aria-hidden="true"> › </span><a href="' + hashUrl('/knowledge', { grade: unit.grade, unit: unit.id }) + '">' + esc(unit.title) + '</a></div>';
-  }
-
-  function renderZkGradeGroups(selectedGrade, excludeUnit) {
-    const grades = selectedGrade
-      ? [...ZK_GRADES.filter(g => g.grade === selectedGrade), ...ZK_GRADES.filter(g => g.grade !== selectedGrade)]
-      : ZK_GRADES;
-    return grades.map(g => {
-      const units = ZK_GRADE_UNITS.filter(u => u.grade === g.grade && u.id !== excludeUnit && u.topics.some(name => topicStats.has(name)));
-      if (!units.length) return '';
-      const terms = ['上', '下', '综合'].map(term => {
-        const cards = units.filter(u => u.term === term).map(unit => {
-          const topicCount = unit.topics.filter(name => topicStats.has(name)).length;
-          return '<a class="zk-unit-card" data-grade="' + unit.grade + '" data-unit="' + unit.id + '" href="' + hashUrl('/knowledge', { grade: unit.grade, unit: unit.id }) + '"><strong>' + esc(unit.title) + '</strong><span>' + topicCount + ' 知识点 · ' + fmt(zkUnitQuestions.get(unit.id).size) + ' 题</span></a>';
-        }).join('');
-        return cards ? '<div class="zk-term"><h4>' + (term === '综合' ? '中考综合' : term + '册') + '</h4><div class="zk-unit-grid">' + cards + '</div></div>' : '';
-      }).join('');
-      return '<section class="zk-grade-group" data-grade="' + g.grade + '"><h3><a href="' + hashUrl('/knowledge', { grade: g.grade }) + '">' + g.label + '</a></h3>' + terms + '</section>';
-    }).join('');
-  }
-
-  function renderZkGroupedTopics(topics) {
-    const groups = ZK_GRADES.map(g => ({
-      label: g.label,
-      topics: topics.filter(t => zkUnitByTopic.get(t.name)?.grade === g.grade)
-    }));
-    groups.push({ label: '待归类知识点', topics: topics.filter(t => !zkUnitByTopic.has(t.name)) });
-    return groups.filter(g => g.topics.length).map(g =>
-      '<section class="zk-grade-group"><h3>' + g.label + '</h3><div class="topic-grid">' + g.topics.map(t => renderTopicCard(t, chapterMap.get(t.chapter))).join('') + '</div></section>'
-    ).join('');
-  }
-
-  function renderZkGradeIndex(params) {
-    const unit = ZK_GRADE_UNITS.find(u => u.id === params.get('unit'));
-    const grade = unit ? unit.grade : (ZK_GRADES.find(g => String(g.grade) === params.get('grade'))?.grade || null);
-    let main = '';
-    if (unit) {
-      const topics = unit.topics.map(name => topicStats.get(name)).filter(Boolean);
-      main += renderZkUnitBreadcrumb(unit) + '<section class="zk-grade-group zk-selected-unit"><h3>' + esc(unit.title) + ' <small>' + topics.length + ' 知识点 · ' + fmt(zkUnitQuestions.get(unit.id).size) + ' 题</small></h3>';
-      main += topics.length
-        ? '<div class="topic-grid">' + topics.map(t => renderTopicCard(t, chapterMap.get(t.chapter))).join('') + '</div>'
-        : '<p>本单元暂未收录题目。</p>';
-      main += '</section><h3 class="zk-other-title">其他教材单元</h3>';
-    } else {
-      main += '<div class="zk-grade-intro">按人教版教材的主要学习年级分类 · ' + topicList.length + ' 个知识点 · ' + fmt(Q.length) + ' 道真题</div>';
-    }
-    main += renderZkGradeGroups(grade, unit?.id);
-    const unassigned = topicList.filter(t => !zkUnitByTopic.has(t.name));
-    if (unassigned.length) main += renderZkGroupedTopics(unassigned);
-    if (!Q.length) main += '<p class="zk-grade-intro">题库暂未收录题目。</p>';
-    return '<section class="section-tight knowledge-panel" id="knowledgePanel"><div class="container">' + renderZkGradeNav(grade) + '<div class="k-main" id="kMain">' + main + '</div></div></section>';
   }
 
   /* 模块与知识点使用下拉导航，保留直接跳转与本模块全部题目入口。 */
@@ -1833,7 +1802,7 @@
     const topicOpts = ['<option value="">浏览本模块知识点</option>', '<option value="__all"' + (topic === '__all' ? ' selected' : '') + '>本模块全部题目</option>'].concat((topicsByChapter.get(chapter) || []).map(t =>
       '<option value="' + esc(t.name) + '"' + (topic === t.name ? ' selected' : '') + '>' + esc(t.name) + '（' + fmt(t.count) + '）</option>'
     )).join('');
-    return '<div class="k-compact-nav" aria-label="知识点导航"><a class="k-back" href="#/knowledge">全部模块</a><select class="select" id="kChapterSelect" aria-label="选择知识模块">' + moduleOpts + '</select><select class="select" id="kTopicSelect" aria-label="选择知识点">' + topicOpts + '</select></div>';
+    return '<div class="k-compact-nav" aria-label="知识点导航"><select class="select" id="kChapterSelect" aria-label="选择知识模块">' + moduleOpts + '</select><select class="select" id="kTopicSelect" aria-label="选择知识点">' + topicOpts + '</select></div>';
   }
 
   function filterQuestions(qs, yearFilter, typeFilter, sort) {
@@ -1847,89 +1816,192 @@
     return arr;
   }
 
-  function renderKnowledge(params) {
-    let chapter = params.get('chapter') || '';
+
+  // 跨册模块在每一册都有独立的位置。展开顺序只用于返回，展示顺序始终由教材决定。
+  const knowledgeBlocks = new Map();
+  BOOKS.forEach((book, bookIndex) => {
+    CHAPTERS.forEach((chapter, chapterIndex) => {
+      if (booksOf(chapter).includes(book.id)) {
+        knowledgeBlocks.set('b' + bookIndex + 'c' + chapterIndex, { chapter: chapter.id, book: book.id });
+      }
+    });
+  });
+  if (EXAM_IS_ZK) {
+    ZK_GRADE_UNITS.forEach(unit => knowledgeBlocks.set(unit.id, { grade: unit.grade, unit: unit.id }));
+  }
+
+  function knowledgeParams(opened, topic) {
+    const current = knowledgeBlocks.get(opened[opened.length - 1]);
+    return { ...current, open: opened.slice(0, -1).join(','), topic };
+  }
+
+  function knowledgeUrl(opened, topic) {
+    return hashUrl('/knowledge', knowledgeParams(opened, topic));
+  }
+
+  function knowledgeState(params) {
     let topic = params.get('topic') || '';
-    if (chapter && !chapterMap.has(chapter)) chapter = '';
+    let chapter = params.get('chapter');
     if (topic && topic !== '__all') {
-      const ts = topicStats.get(topic);
-      if (!ts) topic = ''; else if (!chapter || EXAM_IS_ZK) chapter = ts.chapter;
+      const info = topicStats.get(topic);
+      if (info) chapter = info.chapter;
+      else topic = '';
     }
-    if (topic === '__all' && !chapter) topic = '';
-    if (EXAM_IS_ZK && !chapter && !topic) return renderZkGradeIndex(params);
-    const zkUnit = EXAM_IS_ZK ? zkUnitByTopic.get(topic) : null;
+    const unit = EXAM_IS_ZK && !params.has('book') &&
+      (topic ? zkUnitByTopic.get(topic) : ZK_GRADE_UNITS.find(u => u.id === params.get('unit')));
+    const matches = [...knowledgeBlocks].filter(([, block]) => block.chapter && block.chapter === chapter);
+    const match = matches.find(([, block]) => block.book === params.get('book')) || matches[0];
+    const active = unit ? unit.id : match?.[0];
+    const opened = [...new Set((params.get('open') || '').split(',').filter(key => knowledgeBlocks.has(key) && key !== active))];
+    if (active) opened.push(active);
+    return { active, opened, topic: active ? topic : '', grade: unit?.grade || Number(params.get('grade')) };
+  }
+
+  function renderTopicQuestions(params, chapter, topic, opened) {
     const yearFilter = params.get('year') || 'all';
     const typeFilter = params.get('type') || 'all';
     const sort = params.get('sort') || 'year-desc';
-
     let main = '';
-    if (!chapter) {
-      main += '<div class="k-hero" data-glyph="✦" style="--ch:#dfa84f;--ch-soft:#f6ecd8"><div class="k-hero-top"><span class="k-glyph">✦</span><div><h2>' + (EXAM_IS_ZK ? '按初中领域分类的知识地图' : '十二大模块，按人教A版教材分类') + '</h2><div class="k-en">' + fmt(Q.length) + ' QUESTIONS · ' + topicList.length + ' TOPICS</div></div></div><p>' + (EXAM_IS_ZK
-        ? '按数与代数、图形与几何、统计与概率、综合与压轴分类。'
-        : '按人教A版（2019）教材分类，跨册模块可重复归类。') + '</p><div class="k-hero-stats"><div><b>' + CHAPTERS.length + '</b><span>知识模块</span></div><span class="vline"></span><div><b>' + BOOKS.length + '</b><span>' + (EXAM_IS_ZK ? '知识领域' : '教材册次') + '</span></div><span class="vline"></span><div><b>' + topicList.length + '</b><span>细分知识点</span></div><span class="vline"></span><div><b>' + fmt(Q.length) + '</b><span>道真题</span></div></div></div>';
-      main += BOOKS.map(b => {
-        const group = CHAPTERS.filter(c => booksOf(c).includes(b.id));
-        if (!group.length) return '';
-        return '<div class="k-book-section"><div class="k-book-head big"><h3>' + esc(b.id) + '</h3><span class="k-book-desc">' + esc(b.desc) + '</span></div><div class="chapter-overview">' + group.map(chapterCard).join('') + '</div></div>';
-      }).join('');
-    } else if (!topic) {
-      const c = chapterMap.get(chapter);
-      const st = chapterStats.get(chapter);
-      const topics = topicsByChapter.get(chapter) || [];
-      main += '<div class="k-hero" data-glyph="' + esc(c.glyph) + '" style="--ch:' + c.color + ';--ch-soft:' + c.soft + '"><div class="k-hero-top"><span class="k-glyph" aria-hidden="true">' + c.glyph + '</span><div><h2>' + esc(c.id) + '</h2><div class="k-en">' + esc(c.en) + '</div></div></div><p>' + esc(c.desc) + '</p><div class="k-book-detail">' + esc(c.bookCh) + '</div><div class="k-hero-stats"><div><b>' + fmt(st.count) + '</b><span>本模块题目</span></div><span class="vline"></span><div><b>' + topics.length + '</b><span>细分知识点</span></div><span class="vline"></span><div><b>' + st.avg.toFixed(1) + '</b><span>平均难度（星）</span></div><span class="vline"></span><a class="btn btn-ink btn-sm" href="' + hashUrl('/knowledge', { chapter, topic: '__all' }) + '">浏览本模块全部题目 ' + arrowSvg() + '</a></div></div>';
-      main += EXAM_IS_ZK ? renderZkGroupedTopics(topics) : '<div class="topic-grid">' + topics.map(t => renderTopicCard(t, c)).join('') + '</div>';
+    const baseQs = topic === '__all' ? (chapterPrimaryQs.get(chapter) || []) : Q.filter(q => q.keywords.some(k => k.name === topic));
+    const filtered = filterQuestions(baseQs, yearFilter, typeFilter, sort);
+    const avg = baseQs.length ? baseQs.reduce((s, q) => s + q.stars, 0) / baseQs.length : 0;
+    const yearOpts = ['<option value="all">全部年份</option>'].concat(years.slice().reverse().map(y => '<option value="' + y + '"' + (String(yearFilter) === String(y) ? ' selected' : '') + '>' + y + ' 年</option>')).join('');
+    const typeOpts = [['all', '全部题型'], ['single', '单选题'], ['multiple', '多选题'], ['fill', '填空题'], ['solve', '解答题']].map(([v, l]) => '<option value="' + v + '"' + (typeFilter === v ? ' selected' : '') + '>' + l + '</option>').join('');
+    const sortOpts = [['year-desc', '最新年份优先'], ['stars-desc', '难度从高到低'], ['stars-asc', '难度从低到高'], ['year-asc', '最早年份优先']].map(([v, l]) => '<option value="' + v + '"' + (sort === v ? ' selected' : '') + '>' + l + '</option>').join('');
+    const limit = Math.max(6, parseInt(params.get('limit') || '12', 10) || 12);
+    const visible = filtered.slice(0, limit);
+    const solved = baseQs.filter(q => q.solution).length;
+    if (topic === '__all') {
+      main += '<div class="k-hero"><h2>' + esc(chapter) + ' · 全部题目</h2><p>按主知识点归类，跨模块综合题只计一次。</p>' +
+        '<div class="k-hero-stats"><span>共 ' + fmt(baseQs.length) + ' 题</span><span>平均难度 ' + avg.toFixed(1) +
+        ' 星</span><span>' + fmt(solved) + ' 题附解析</span></div></div>';
     } else {
-      const c = chapterMap.get(chapter) || CHAPTERS[CHAPTERS.length - 1];
-      const baseQs = topic === '__all' ? (chapterPrimaryQs.get(chapter) || []) : Q.filter(q => q.keywords.some(k => k.name === topic));
-      const ts = topic === '__all' ? null : topicStats.get(topic);
-      const filtered = filterQuestions(baseQs, yearFilter, typeFilter, sort);
-      const avg = baseQs.length ? baseQs.reduce((s, q) => s + q.stars, 0) / baseQs.length : 0;
-      const title = topic === '__all' ? chapter + ' · 全部题目' : topic;
-      const yearOpts = ['<option value="all">全部年份</option>'].concat(years.slice().reverse().map(y => '<option value="' + y + '"' + (String(yearFilter) === String(y) ? ' selected' : '') + '>' + y + ' 年</option>')).join('');
-      const typeOpts = [['all', '全部题型'], ['single', '单选题'], ['multiple', '多选题'], ['fill', '填空题'], ['solve', '解答题']].map(([v, l]) => '<option value="' + v + '"' + (typeFilter === v ? ' selected' : '') + '>' + l + '</option>').join('');
-      const sortOpts = [['year-desc', '最新年份优先'], ['stars-desc', '难度从高到低'], ['stars-asc', '难度从低到高'], ['year-asc', '最早年份优先']].map(([v, l]) => '<option value="' + v + '"' + (sort === v ? ' selected' : '') + '>' + l + '</option>').join('');
-      const limit = Math.max(6, parseInt(params.get('limit') || '12', 10) || 12);
-      const visible = filtered.slice(0, limit);
-      main += '<div class="k-hero" data-glyph="' + esc(c.glyph) + '" style="--ch:' + c.color + ';--ch-soft:' + c.soft + '"><div class="k-hero-top"><span class="k-glyph" aria-hidden="true">' + (topic === '__all' ? c.glyph : '✦') + '</span><div><h2>' + esc(title) + '</h2><div class="k-en">' + esc(c.en) + (ts ? ' · ' + (ts.yMin === ts.yMax ? ts.yMin : ts.yMin + '—' + ts.yMax) : '') + '</div></div></div><p>' + (topic === '__all' ? '按主知识点归类，跨模块综合题只计一次。' : '该标签共关联 ' + fmt(baseQs.length) + ' 道题（含跨模块综合题）。标签为自动标注。') + '</p><div class="k-hero-stats"><div><b>' + fmt(baseQs.length) + '</b><span>关联题目</span></div><span class="vline"></span><div><b>' + avg.toFixed(1) + '</b><span>平均难度（星）</span></div><span class="vline"></span><div><b>' + fmt(baseQs.filter(q => q.solution).length) + '</b><span>附解析</span></div></div></div>';
-      main += '<div class="filter-shelf k-filters"><div class="filter-row"><select class="select" id="kYear" aria-label="按年份筛选">' + yearOpts + '</select><select class="select" id="kType" aria-label="按题型筛选">' + typeOpts + '</select><select class="select" id="kSort" aria-label="排序方式">' + sortOpts + '</select><span class="filter-summary">筛出 <b>' + fmt(filtered.length) + '</b> 道题</span></div></div>';
-      if (!filtered.length) {
-        main += '<div class="empty-state"><div class="glyph">' + arrowSvg() + '</div><h3>这个组合下暂时没有题目</h3><p>换一个年份或题型试试，或者回到本模块查看全部题目。</p><a class="btn btn-ink btn-sm" href="' + hashUrl('/knowledge', { chapter, topic: topic !== '__all' ? topic : '', year: '', type: '', sort: '' }) + '">清除筛选</a></div>';
-      } else {
-        main += '<div id="kQuestionWrap">' + questionList(visible) + '</div>';
-        if (filtered.length > limit) {
-          main += '<div class="load-more-row"><button type="button" class="btn btn-ghost btn-lg" data-action="k-more" data-total="' + filtered.length + '" data-shown="' + limit + '">加载更多题目（还有 ' + (filtered.length - limit) + ' 道）</button></div>';
-        }
+      main += '<p class="k-book-detail">含跨模块综合题，' + fmt(solved) + ' 题附解析。标签为自动标注。</p>';
+    }
+    main += '<div class="filter-shelf k-filters"><div class="filter-row"><select class="select" id="kYear" aria-label="按年份筛选">' + yearOpts + '</select><select class="select" id="kType" aria-label="按题型筛选">' + typeOpts + '</select><select class="select" id="kSort" aria-label="排序方式">' + sortOpts + '</select><span class="filter-summary">筛出 <b>' + fmt(filtered.length) + '</b> 道题</span></div></div>';
+    if (!filtered.length) {
+      main += '<div class="empty-state"><div class="glyph">' + arrowSvg() + '</div><h3>这个组合下暂时没有题目</h3><p>换一个年份或题型试试，或者回到本模块查看全部题目。</p><a class="btn btn-ink btn-sm" href="' + knowledgeUrl(opened, topic) + '">清除筛选</a></div>';
+    } else {
+      main += '<div id="kQuestionWrap">' + questionList(visible) + '</div>';
+      if (filtered.length > limit) {
+        main += '<div class="load-more-row"><button type="button" class="btn btn-ghost btn-lg" data-action="k-more" data-total="' + filtered.length + '" data-shown="' + limit + '">加载更多题目（还有 ' + (filtered.length - limit) + ' 道）</button></div>';
       }
-      main += '<div id="kMoreData" hidden data-base-year="' + esc(yearFilter) + '" data-base-type="' + esc(typeFilter) + '" data-base-sort="' + esc(sort) + '" data-chapter="' + esc(chapter) + '" data-topic="' + esc(topic) + '"></div>';
     }
-
-    if (EXAM_IS_ZK && zkUnit) {
-      const related = zkUnit.topics.map(name => topicStats.get(name)).filter(t => t && t.name !== topic);
-      if (related.length) main += '<section class="related-knowledge"><h3>本单元其他知识点</h3><div class="topic-grid">' + related.map(t => renderTopicCard(t, chapterMap.get(t.chapter))).join('') + '</div></section>';
-      main += renderZkGradeGroups(zkUnit.grade, zkUnit.id);
-    } else if (chapter && topic) {
-      const related = (topicsByChapter.get(chapter) || []).filter(t => t.name !== topic);
-      const c = chapterMap.get(chapter);
-      if (c && related.length) main += '<section class="related-knowledge"><h3>本模块其他知识点</h3>' + (EXAM_IS_ZK ? renderZkGroupedTopics(related) : '<div class="topic-grid">' + related.map(t => renderTopicCard(t, c)).join('') + '</div>') + '</section>';
-      const others = CHAPTERS.filter(ch => ch.id !== chapter);
-      if (EXAM_IS_ZK) main += renderZkGradeGroups();
-      else if (others.length) main += '<section class="related-knowledge"><h3>其他知识模块</h3><div class="chapter-overview">' + others.map(chapterCard).join('') + '</div></section>';
-    }
-
-    const navigation = EXAM_IS_ZK
-      ? renderZkGradeNav(zkUnit?.grade) + (zkUnit ? renderZkUnitBreadcrumb(zkUnit) : renderKnowledgeNavigation(chapter, topic))
-      : renderKnowledgeNavigation(chapter, topic);
-    return '<section class="section-tight knowledge-panel" id="knowledgePanel"><div class="container">' + navigation + '<div class="k-main" id="kMain">' + main + '</div></div></section>';
+    main += '<div id="kMoreData" hidden data-base-year="' + esc(yearFilter) + '" data-base-type="' + esc(typeFilter) + '" data-base-sort="' + esc(sort) + '" data-chapter="' + esc(chapter) + '" data-topic="' + esc(topic) + '"></div>';
+    return '<div class="k-questions" id="kQuestions">' + main + '</div>';
   }
 
-  function initKnowledge(params) {
+  function renderKnowledgeBlock(key, state, params) {
+    const block = knowledgeBlocks.get(key);
+    const unit = block.unit && ZK_GRADE_UNITS.find(u => u.id === key);
+    const chapter = block.chapter;
+    const c = chapterMap.get(chapter);
+    const topics = unit ? unit.topics.map(name => topicStats.get(name)).filter(Boolean) : topicsByChapter.get(chapter) || [];
+    const expanded = state.opened.includes(key);
+    const others = state.opened.filter(id => id !== key);
+    const opened = [...others, key];
+    const topic = state.active === key ? state.topic : '';
+    const id = 'k-' + key;
+    const keepTopic = state.active !== key && state.active === others[others.length - 1];
+    const href = expanded ? knowledgeUrl(others, keepTopic ? state.topic : '') + '#' + id : knowledgeUrl(opened);
+    const attrs = 'id="' + id + '" aria-expanded="' + expanded + '" href="' + esc(href) + '"';
+    let card;
+    if (unit) {
+      card = '<a class="zk-unit-card" data-grade="' + unit.grade + '" data-unit="' + unit.id + '" ' + attrs + '><strong>' + esc(unit.title) +
+        '</strong><span>' + topics.length + ' 知识点 · ' + fmt(zkUnitQuestions.get(key).size) + ' 题</span></a>';
+    } else {
+      card = chapterCard(c, attrs);
+    }
+    if (!expanded) return card;
+    const panel = [];
+    if (!unit) {
+      const st = chapterStats.get(chapter);
+      panel.push('<div class="k-hero"><div class="k-book-detail">' + esc(c.bookCh) + '</div>' +
+        '<div class="k-hero-stats"><span>' + topics.length + ' 个知识点</span><span>平均难度 ' + st.avg.toFixed(1) + ' 星</span>' +
+        '<a class="btn btn-ink btn-sm" href="' + knowledgeUrl(opened, '__all') + '">浏览本模块全部题目 ' + arrowSvg() + '</a></div></div>');
+      if (topic === '__all') panel.push(renderTopicQuestions(params, chapter, topic, opened));
+    }
+    const cards = topics.map((t, index) => {
+      const selected = topic === t.name;
+      const topicId = id + '-t' + index;
+      const target = selected ? knowledgeUrl(opened) + '#' + topicId : knowledgeUrl(opened, t.name);
+      const attrs = 'id="' + topicId + '" aria-expanded="' + selected + '" href="' + esc(target) + '"';
+      const entry = renderTopicCard(t, chapterMap.get(t.chapter), attrs);
+      return selected ? entry + renderTopicQuestions(params, t.chapter, topic, opened) : entry;
+    });
+    panel.push('<div class="topic-grid">' + cards.join('') + '</div>');
+    return card + '<div class="k-expanded">' + panel.join('') + '</div>';
+  }
+
+  function renderGradeDirectory(state, params) {
+    const sections = ZK_GRADES.map(g => {
+      const terms = ['上', '下', '综合'].map(term => {
+        const units = ZK_GRADE_UNITS.filter(u => u.grade === g.grade && u.term === term && u.topics.some(name => topicStats.has(name)));
+        if (!units.length) return '';
+        return '<div class="zk-term"><h4>' + (term === '综合' ? '中考综合' : term + '册') + '</h4><div class="zk-unit-grid">' +
+          units.map(u => renderKnowledgeBlock(u.id, state, params)).join('') + '</div></div>';
+      }).join('');
+      return '<section class="zk-grade-group" id="k-grade-' + g.grade + '" data-grade="' + g.grade + '"><h3>' + g.label + '</h3>' + terms + '</section>';
+    });
+    // 首页星图和旧链接仍可按初中知识领域浏览。
+    const domains = [...knowledgeBlocks.keys()].filter(key => state.opened.includes(key) && knowledgeBlocks.get(key).chapter);
+    const extra = domains.length ? '<div class="chapter-overview">' + domains.map(key => renderKnowledgeBlock(key, state, params)).join('') + '</div>' : '';
+    const unassigned = topicList.filter(t => !zkUnitByTopic.has(t.name));
+    if (unassigned.length) {
+      sections.push('<section class="zk-grade-group"><h3>待归类知识点</h3><div class="topic-grid">' +
+        unassigned.map(t => renderTopicCard(t, chapterMap.get(t.chapter), 'href="' + hashUrl('/knowledge', { topic: t.name }) + '"')).join('') + '</div></section>');
+    }
+    return '<div class="zk-grade-intro">按人教版教材的主要学习年级分类 · ' + topicList.length + ' 个知识点 · ' + fmt(Q.length) + ' 道真题</div>' + extra + sections.join('');
+  }
+
+  function renderBookDirectory(state, params) {
+    const intro = '<div class="k-hero" style="--ch:#dfa84f;--ch-soft:#f6ecd8">' +
+      '<div class="k-hero-top"><span class="k-glyph">✦</span><h2>十二大模块，按人教A版教材分类</h2></div>' +
+      '<p>按人教A版（2019）教材分类，跨册模块可重复归类。</p><div class="k-hero-stats">' +
+      '<div><b>' + CHAPTERS.length + '</b><span>知识模块</span></div><span class="vline"></span>' +
+      '<div><b>' + BOOKS.length + '</b><span>教材册次</span></div><span class="vline"></span>' +
+      '<div><b>' + topicList.length + '</b><span>细分知识点</span></div><span class="vline"></span>' +
+      '<div><b>' + fmt(Q.length) + '</b><span>道真题</span></div></div></div>';
+    return intro + BOOKS.map(book => {
+      const group = [...knowledgeBlocks].filter(([, block]) => block.book === book.id);
+      if (!group.length) return '';
+      return '<div class="k-book-section"><div class="k-book-head big"><h3>' + esc(book.id) + '</h3><span class="k-book-desc">' + esc(book.desc) + '</span></div><div class="chapter-overview">' +
+        group.map(([key]) => renderKnowledgeBlock(key, state, params)).join('') + '</div></div>';
+    }).join('');
+  }
+
+  function renderKnowledge(params, state) {
+    const current = knowledgeBlocks.get(state.active);
+    let navigation = EXAM_IS_ZK ? renderZkGradeNav(state.grade, state.opened) : '';
+    if (current?.chapter) navigation += renderKnowledgeNavigation(current.chapter, state.topic);
+    const directory = EXAM_IS_ZK ? renderGradeDirectory(state, params) : renderBookDirectory(state, params);
+    return '<section class="section-tight knowledge-panel" id="knowledgePanel"><div class="container">' + navigation + '<div class="k-main" id="kMain">' + directory + '</div></div></section>';
+  }
+
+  function locateKnowledge(state, frag) {
+    const panel = document.getElementById('knowledgePanel');
+    if (!panel || panel.hidden) return;
+    let target = frag && frag.startsWith('k-') ? document.getElementById(frag) : null;
+    if (!target && state.topic) target = panel.querySelector('.topic-card[aria-expanded="true"]') || document.getElementById('kQuestions');
+    if (!target && state.active) target = document.getElementById('k-' + state.active);
+    if (!target && state.grade) target = document.getElementById('k-grade-' + state.grade);
+    if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function initKnowledge(params, frag) {
+    const state = knowledgeState(params);
+    const selected = document.querySelector('.topic-card[aria-expanded="true"]');
+    const back = document.getElementById('knowledgeBack');
+    if (selected) back.setAttribute('href', back.getAttribute('href') + '#' + selected.id);
+    locateKnowledge(state, frag);
     const moduleSelect = document.getElementById('kChapterSelect');
     const topicSelect = document.getElementById('kTopicSelect');
     if (moduleSelect) moduleSelect.addEventListener('change', () => {
-      location.hash = hashUrl('/knowledge', { chapter: moduleSelect.value });
+      location.hash = hashUrl('/knowledge', { chapter: moduleSelect.value, open: moduleSelect.value ? state.opened.join(',') : '' });
     });
     if (topicSelect && moduleSelect) topicSelect.addEventListener('change', () => {
-      location.hash = hashUrl('/knowledge', { chapter: moduleSelect.value, topic: topicSelect.value });
+      location.hash = knowledgeUrl(state.opened, topicSelect.value);
     });
     const y = document.getElementById('kYear');
     const t = document.getElementById('kType');
@@ -1938,6 +2010,7 @@
     const dataEl = document.getElementById('kMoreData');
     function go(extra) {
       const base = {
+        ...knowledgeParams(state.opened),
         chapter: dataEl ? dataEl.dataset.chapter : (params.get('chapter') || ''),
         topic: dataEl ? dataEl.dataset.topic : (params.get('topic') || ''),
         year: y && y.value !== 'all' ? y.value : '',
@@ -2108,14 +2181,33 @@
   }
 
   /* ====================================================================== 搜索 */
+  function knowledgeBackBar(state) {
+    let href = '#/', label = '返回首页';
+    if (state.topic) {
+      href = knowledgeUrl(state.opened);
+      label = '返回知识点';
+    } else if (state.active) {
+      href = knowledgeUrl(state.opened.slice(0, -1)) + '#k-' + state.active;
+      label = EXAM_IS_ZK ? '返回单元目录' : '返回模块目录';
+    } else if (state.grade || state.opened.length) {
+      href = '#/knowledge';
+      label = '返回全部年级';
+    }
+    return '<div class="back-bar knowledge-back"><div class="container">' +
+      '<a class="back-button" id="knowledgeBack" href="' + esc(href) + '">' + label + '</a>' +
+      '<button type="button" class="back-button" id="returnKnowledge" hidden>返回知识点</button>' +
+      '<a class="back-directory" href="#/knowledge">' + (EXAM_IS_ZK ? '全部年级' : '全部模块') + '</a></div></div>';
+  }
+
   function renderFind(params) {
+    const state = knowledgeState(params);
     const q = params.get('q') || '';
-    const head = '<section class="page-head find-head"><div class="container"><div class="find-title"><h1>知识点与搜题</h1><a href="#/knowledge">' + (EXAM_IS_ZK ? '全部年级' : '全部知识模块') + '</a></div>' +
+    const head = '<section class="page-head find-head"><div class="container"><div class="find-title"><h1>知识点与搜题</h1></div>' +
       '<div class="find-search-row"><div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="searchInput" type="search" value="' + esc(q) + '" placeholder="输入知识点、题干或公式…" autocomplete="off" spellcheck="false" aria-label="搜索题目"><button type="button" class="search-clear" id="searchClear" aria-label="清空搜索">×</button><button type="button" class="btn btn-primary" id="searchGo">搜索</button></div>' +
       '<select class="select" id="searchScope" aria-label="搜索范围"><option value="all">全部范围</option><option value="keyword">只搜关键词</option><option value="body">只搜题干与公式</option></select></div>' +
       '<details class="find-suggestions" id="searchSuggestions"><summary>热门与最近搜索 · 搜索提示</summary><div id="searchIdle"></div></details></div></section>';
-    const results = '<section class="section-tight search-body find-results" id="searchPanel" hidden><div class="container"><div class="find-result-head"><span class="search-status" id="searchStatus" aria-live="polite"></span><button type="button" class="filter-reset" id="returnKnowledge">返回知识点</button></div><div class="filter-shelf find-result-filters"><select class="select" id="searchYear" aria-label="按年份筛选"><option value="all">全部年份</option>' + years.slice().reverse().map(y => '<option value="' + y + '">' + y + ' 年</option>').join('') + '</select><select class="select" id="searchType" aria-label="按题型筛选"><option value="all">全部题型</option><option value="single">单选题</option><option value="multiple">多选题</option><option value="fill">填空题</option><option value="solve">解答题</option></select><select class="select" id="searchSort" aria-label="排序方式"><option value="relevance">相关度优先</option><option value="stars-desc">难度从高到低</option><option value="stars-asc">难度从低到高</option><option value="year-desc">最新年份优先</option><option value="year-asc">最早年份优先</option></select></div><div id="searchResults"></div></div></section>';
-    return head + renderKnowledge(params) + results;
+    const results = '<section class="section-tight search-body find-results" id="searchPanel" hidden><div class="container"><div class="find-result-head"><span class="search-status" id="searchStatus" aria-live="polite"></span></div><div class="filter-shelf find-result-filters"><select class="select" id="searchYear" aria-label="按年份筛选"><option value="all">全部年份</option>' + years.slice().reverse().map(y => '<option value="' + y + '">' + y + ' 年</option>').join('') + '</select><select class="select" id="searchType" aria-label="按题型筛选"><option value="all">全部题型</option><option value="single">单选题</option><option value="multiple">多选题</option><option value="fill">填空题</option><option value="solve">解答题</option></select><select class="select" id="searchSort" aria-label="排序方式"><option value="relevance">相关度优先</option><option value="stars-desc">难度从高到低</option><option value="stars-asc">难度从低到高</option><option value="year-desc">最新年份优先</option><option value="year-asc">最早年份优先</option></select></div><div id="searchResults"></div></div></section>';
+    return knowledgeBackBar(state) + head + renderKnowledge(params, state) + results;
   }
 
   function renderSearchIdle() {
@@ -2150,7 +2242,7 @@
     selectParam(sortSel, 'searchSort', 'relevance');
     const st = { q: input.value || '', limit: 20 };
     const browse = {};
-    ['chapter', 'topic', 'year', 'type', 'sort', 'limit', 'grade', 'unit'].forEach(key => {
+    ['chapter', 'topic', 'year', 'type', 'sort', 'limit', 'grade', 'unit', 'book', 'open'].forEach(key => {
       if (params.has(key)) browse[key] = params.get(key);
     });
     let timer = null;
@@ -2171,6 +2263,8 @@
       st.q = input.value || '';
       const query = st.q.trim();
       clearBtn.classList.toggle('is-show', !!st.q);
+      document.getElementById('knowledgeBack').hidden = !!query;
+      document.getElementById('returnKnowledge').hidden = !query;
       knowledgePanel.hidden = !!query;
       searchPanel.hidden = !query;
       suggestions.hidden = !!query;
@@ -2202,7 +2296,7 @@
       sortSel.value = 'relevance';
       execute(true);
       if (focus) input.focus();
-      else window.scrollTo(0, 0);
+      else locateKnowledge(knowledgeState(params));
     }
     input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => execute(true), 170); });
     clearBtn.addEventListener('click', () => clearSearch(true));
@@ -2288,7 +2382,7 @@
 
   /* ====================================================================== 404 */
   function renderNotFound(title, text, back) {
-    return '<section class="section"><div class="container"><div class="empty-state"><div class="glyph">' + arrowSvg() + '</div><h3>' + esc(title) + '</h3><p>' + esc(text) + '</p><a class="btn btn-primary" href="' + back + '">返回</a></div></div></section>';
+    return '<section class="section"><div class="container"><div class="empty-state"><div class="glyph">' + arrowSvg() + '</div><h3>' + esc(title) + '</h3><p>' + esc(text) + '</p><a class="back-button" href="' + back + '">返回</a></div></div></section>';
   }
 
   /* ====================================================================== 路由 */
@@ -2320,27 +2414,59 @@
     if (menuBtn) { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', '打开导航菜单'); }
   }
 
-  function handleRoute() {
+  function pageBackBar(path, previous) {
+    if (path === '/' || path === '/knowledge') return '';
+    let href = '#/', label = '返回首页';
+    if (path.startsWith('/paper/') || path === '/compose' || path === '/exam') {
+      if (previous && previous.startsWith('#/') && previous.split('?')[0] !== '#' + path && !previous.includes('transfer=1')) {
+        href = previous;
+        label = '返回上一页';
+      } else if (path.startsWith('/paper/')) {
+        href = '#/papers';
+        label = '返回试卷列表';
+      }
+    }
+    return '<div class="back-bar"><div class="container"><a class="back-button" href="' + esc(href) + '">' + label + '</a></div></div>';
+  }
+
+  function handleRoute(event) {
+    let { path, params, frag } = parseHash();
+    // Do not let an earlier export replace a different download in the same tab.
+    if (exportBusy && (document.body.classList.contains('pdf-transfer') || params.get('transfer') === '1')) {
+      location.reload();
+      return;
+    }
+    document.body.classList.remove('pdf-transfer');
     if (typeof beforeRouteCleanup === 'function') { try { beforeRouteCleanup(); } catch (e) {} beforeRouteCleanup = null; }
     if (window.__searchCleanup) { try { window.__searchCleanup(); } catch (e) {} window.__searchCleanup = null; }
     closeOverlay();
     closeDrawer();
-    let { path, params, frag } = parseHash();
-    let transferredMode = null;
-    let transferMessage = '';
     const transferExam = params.get('exam');
     if (params.get('transfer') === '1' && (path === '/compose' || path.startsWith('/paper/')) &&
         (transferExam === 'gaokao' || transferExam === 'zhongkao')) {
       if (transferExam !== EXAM) {
-        // The inline loader chooses the requested bank on the next document load.
         location.reload();
         return;
       }
-      if (path === '/compose') {
-        transferredMode = restoreComposeTransfer(params);
-        transferMessage = transferredMode ? '已恢复链接中的组卷' : '组卷链接无效或题目已不存在，原有组卷已保留';
+      const isCompose = path === '/compose';
+      const mode = isCompose ? restoreComposeTransfer(params) : null;
+      let pid = '';
+      if (!isCompose) {
+        try { pid = decodeURIComponent(path.slice('/paper/'.length)); } catch (e) { /* malformed link */ }
       }
-      // Consume the import once so editing/reordering does not reset to the imported list.
+      const validPaper = pById.has(pid) && questionsByPaper.get(pid)?.length;
+      if (mode || validPaper) {
+        // Keep the link valid on refresh. Only dismissing the download returns to the editor or paper.
+        currentPath = path;
+        document.body.classList.add('pdf-transfer');
+        document.title = '试卷下载 · 鹤光拾星';
+        view.innerHTML = '';
+        if (isCompose) runSheetExport(mode, true);
+        else runPaperExport(pid, null, true);
+        return;
+      }
+      showToast(isCompose ? '组卷链接无效或题目已不存在，原有组卷已保留' : '试卷链接无效或该试卷没有可下载的题目');
+      if (!isCompose) path = '/papers';
       try { history.replaceState(null, '', hashUrl(path, {})); } catch (e) {}
       params = new URLSearchParams();
     }
@@ -2360,7 +2486,7 @@
     let html = '', init = null, title = SITE_TITLE;
     if (path === '/') { html = renderHome(params); init = () => initPapers(params, '/'); title = SITE_TITLE; }
     else if (path === '/exam') { html = renderExamGatePage(); init = bindExamGate; title = '选择题库 · 鹤光拾星'; }
-    else if (path === '/knowledge') { html = renderFind(params); init = () => { initKnowledge(params); initSearch(params); }; title = '知识点与搜题 · 鹤光拾星'; }
+    else if (path === '/knowledge') { html = renderFind(params); init = () => { initSearch(params); initKnowledge(params, frag); }; title = '知识点与搜题 · 鹤光拾星'; }
     else if (path === '/papers') { html = renderPapers(params); init = () => initPapers(params); title = '按试卷找题 · 鹤光拾星'; }
     else if (path.startsWith('/paper/')) {
       const pid = decodeURIComponent(path.slice('/paper/'.length));
@@ -2374,12 +2500,11 @@
     else if (path === '/about') { html = renderAbout(); title = '数据说明 · 鹤光拾星'; }
     else { html = renderNotFound('这条小路没有题目', '页面可能已被移动，或者链接写错了。回到首页重新出发吧。', '#/'); title = '未找到页面 · 鹤光拾星'; }
     const ad = path === '/exam' ? '' : '<section class="page-ad" aria-label="帮助提示与广告"><div class="page-ad-help">如果你需要帮助的话↓↓↓</div><img src="assets/ad-poster-20261222-1256.jpg" width="456" height="643" alt="广告位招租" loading="lazy" decoding="async"></section>';
-    view.innerHTML = '<div class="view-enter">' + html + ad + '</div>';
+    const previous = event && event.oldURL ? new URL(event.oldURL).hash : '';
+    view.innerHTML = pageBackBar(path, previous) + '<div class="view-enter">' + html + ad + '</div>';
     document.title = title;
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
     if (typeof init === 'function') { try { init(); } catch (e) { console.error(e); } }
-    if (transferredMode) openPrintStage(transferredMode);
-    if (transferMessage) showToast(transferMessage);
     if (path === '/' && frag === 'homePapers') {
       const archive = document.getElementById('homePapers');
       const header = document.querySelector('.site-header');
@@ -2410,7 +2535,7 @@
       if (act === 'close-modal') {
         if (actionEl.classList.contains('modal-backdrop') && e.target !== actionEl) return;
         if (actionEl.classList.contains('lightbox') && !actionEl.classList.contains('lightbox-close') && e.target.tagName === 'IMG') return;
-        closeOverlay();
+        dismissOverlay();
         return;
       }
       if (act === 'zoom') { openLightbox(actionEl.dataset.src); return; }
@@ -2424,6 +2549,7 @@
       if (act === 'pdf-viewer-next') { pdfViewerIdx += 1; updatePdfViewer(); return; }
       if (act === 'pdf-share') { e.preventDefault(); pdfShareFile(); return; }
       if (act === 'pdf-save') { e.preventDefault(); pdfSaveFile(); return; }
+      if (act === 'retry-pdf') { e.preventDefault(); location.reload(); return; }
       if (act === 'pdf-copy-link') { e.preventDefault(); copyPdfTransferLink(); return; }
       if (act === 'edit-devtags') {
         e.preventDefault();
@@ -2482,7 +2608,7 @@
       if (act === 'scroll-to-list') {
         e.preventDefault();
         const el = document.getElementById('paperList');
-        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 130, behavior: 'smooth' });
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 198, behavior: 'smooth' });
         return;
       }
       if (act === 'reset-papers') { location.hash = paperArchiveUrl(currentPath === '/' ? '/' : '/papers', {}); return; }
@@ -2496,7 +2622,7 @@
         e.preventDefault();
         closeOverlay();
         const target = document.getElementById(anchor.dataset.anchor);
-        if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 92, behavior: 'smooth' });
+        if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 158, behavior: 'smooth' });
         return;
       }
       // 点击当前地址时手动触发重渲染
@@ -2521,13 +2647,13 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       if (pdfViewerEl) { closePdfViewer(); return; }
-      if (overlayRoot.innerHTML) { closeOverlay(); return; }
+      if (overlayRoot.innerHTML) { dismissOverlay(); return; }
       closeDrawer();
       return;
     }
     const tag = (e.target && e.target.tagName || '').toLowerCase();
     const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
-    if (e.key === '/' && !typing && !overlayRoot.innerHTML && currentPath !== '/calculator') {
+    if (e.key === '/' && !document.body.classList.contains('pdf-transfer') && !typing && !overlayRoot.innerHTML && currentPath !== '/calculator') {
       e.preventDefault();
       if (currentPath !== '/knowledge') location.hash = '#/knowledge';
       setTimeout(() => { const el = document.getElementById('searchInput'); if (el) el.focus(); }, 60);
