@@ -1191,7 +1191,7 @@ window.MATHBANK_ZK = {
         }
       ],
       "answer": "B",
-      "solution": "",
+      "solution": "中午 \\(5℃\\)，傍晚比中午下降 \\(7℃\\)，则傍晚气温为 \\(5-7=-2℃\\)．故选 B．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1240,7 +1240,7 @@ window.MATHBANK_ZK = {
         }
       ],
       "answer": "C",
-      "solution": "",
+      "solution": "A：圆柱的主视图是矩形、俯视图是圆，不相同；B：三棱柱的主视图是矩形、俯视图是三角形，不相同；C：球的主视图与俯视图都是圆，相同；D：四棱锥的主视图是三角形、俯视图是四边形，不相同．故选 C．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1289,7 +1289,7 @@ window.MATHBANK_ZK = {
         }
       ],
       "answer": "D",
-      "solution": "",
+      "solution": "A：\\(x\\) 与 \\(2y\\) 所含字母不同，不是同类项，不能合并；B：\\((x^{3})^{2}=x^{6}\\neq x^{5}\\)；C：\\((x-y)^{2}=x^{2}-2xy+y^{2}\\neq x^{2}-y^{2}\\)；D：\\(2xy\\cdot 3x=6x^{2}y\\)，正确．故选 D．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1338,7 +1338,7 @@ window.MATHBANK_ZK = {
         }
       ],
       "answer": "B",
-      "solution": "",
+      "solution": "因为 \\(a^{2}\\ge 0\\)，所以 \\(a^{2}+1>0\\)；又点 \\(P\\) 的横坐标 \\(-2<0\\)，所以点 \\(P(-2,a^{2}+1)\\) 在第二象限．故选 B．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1387,7 +1387,7 @@ window.MATHBANK_ZK = {
         }
       ],
       "answer": "B",
-      "solution": "",
+      "solution": "由扇形统计图知“元宇宙”占 \\(40\\%\\)，由表格知选“元宇宙”的有 \\(16\\) 人，故总人数为 \\(16\\div 40\\%=40\\)（人）．所以 \\(a=40-16-14=10\\)．故选 B．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1436,7 +1436,7 @@ window.MATHBANK_ZK = {
         }
       ],
       "answer": "A",
-      "solution": "",
+      "solution": "良田 \\(x\\) 亩、劣田 \\(y\\) 亩共 \\(100\\) 亩，得 \\(x+y=100\\)；良田每亩 \\(300\\) 钱、劣田每亩 \\(\\frac{500}{7}\\) 钱，共 \\(10000\\) 钱，得 \\(300x+\\frac{500}{7}y=10000\\)．故选 A．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1485,7 +1485,7 @@ window.MATHBANK_ZK = {
         }
       ],
       "answer": "D",
-      "solution": "",
+      "solution": "矩形的对角线相等（真命题）；菱形的对角线互相垂直（真命题）；正方形的对角线相等且互相垂直（真命题）；平行四边形的对角线只互相平分而不一定相等，故“平行四边形的对角线相等”是假命题．故选 D．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1534,7 +1534,7 @@ window.MATHBANK_ZK = {
         }
       ],
       "answer": "C",
-      "solution": "",
+      "solution": "由图可知：从家到体育馆 \\(15\\min\\) 内离家距离增到 \\(2.5\\text{ km}\\)，故家到体育馆 \\(2.5\\text{ km}\\)，A 错；\\(15\\sim 45\\min\\) 在体育馆锻炼 \\(30\\min\\)，B 错；\\(60\\min\\) 时离家 \\(1\\text{ km}\\)，随后一段保持 \\(1\\text{ km}\\)，故家到书店 \\(1\\text{ km}\\)，C 对；\\(80\\sim 100\\min\\) 从书店步行回家共 \\(20\\min\\)，D 错．故选 C．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1566,7 +1566,7 @@ window.MATHBANK_ZK = {
       "stem": "若\\(\\frac{a}{b}=3\\)，则\\(\\frac{a+b}{b}\\)的值为________．",
       "options": [],
       "answer": "4",
-      "solution": "",
+      "solution": "由 \\(\\frac{a}{b}=3\\) 得 \\(\\frac{a+b}{b}=\\frac{a}{b}+1=3+1=4\\)．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1598,7 +1598,7 @@ window.MATHBANK_ZK = {
       "stem": "任意给一个数\\(x\\)，按下列程序进行计算．若输出的结果是15，则\\(x\\)的值为________．\n[[fig:assets/figures/2025/chengdu/q10-program.png]]",
       "options": [],
       "answer": "3",
-      "solution": "",
+      "solution": "由程序框图：输入 \\(x\\)，乘以 \\(6\\)，减去 \\(3\\)，输出 \\(6x-3\\)．令 \\(6x-3=15\\)，得 \\(6x=18\\)，\\(x=3\\)．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1634,7 +1634,7 @@ window.MATHBANK_ZK = {
       "stem": "正六边形\\(ABCDEF\\)的边长为1，则对角线\\(AD\\)的长为________．",
       "options": [],
       "answer": "2",
-      "solution": "",
+      "solution": "正六边形 \\(ABCDEF\\) 中，\\(AD\\) 是过中心的最长对角线，其长等于边长的 \\(2\\) 倍，故 \\(AD=2\\times 1=2\\)．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1666,7 +1666,7 @@ window.MATHBANK_ZK = {
       "stem": "某蓄电池的电压为定值．使用此电源时，用电器的电流\\(I\\)（A）与电阻\\(R\\)（Ω）之间的函数关系为\\(I=\\frac{36}{R}\\)，则电流\\(I\\)的值随电阻\\(R\\)值的增大而________（填“增大”或“减小”）．",
       "options": [],
       "answer": "减小",
-      "solution": "",
+      "solution": "由 \\(I=\\frac{36}{R}\\) 知电压 \\(U=36\\) 为定值，电流 \\(I\\) 与电阻 \\(R\\) 成反比例关系；当 \\(R>0\\) 且 \\(R\\) 增大时，\\(I\\) 减小．故填“减小”．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1698,7 +1698,7 @@ window.MATHBANK_ZK = {
       "stem": "如图，在\\(\\mathrm{Rt}\\triangle ABC\\)中，\\(\\angle ABC=90^\\circ,\\ AB=1,\\ BC=2\\)．以点A为圆心，以AB长为半径作弧；再以点C为圆心，以BC长为半径作弧，两弧在AC上方交于点D，连接BD，则BD的长为________．\n[[fig:assets/figures/2025/chengdu/q13-figure.png]]",
       "options": [],
       "answer": "\\(\\frac{4\\sqrt5}{5}\\)",
-      "solution": "",
+      "solution": "以 \\(B\\) 为原点、\\(BC\\) 为 \\(x\\) 轴正方向：\\(B(0,0)\\)，\\(C(2,0)\\)，\\(A(0,1)\\)．设 \\(D(x,y)\\)，由 \\(DA=AB=1\\) 得 \\(x^{2}+(y-1)^{2}=1\\)，即 \\(x^{2}+y^{2}=2y\\)；由 \\(DC=BC=2\\) 得 \\((x-2)^{2}+y^{2}=4\\)，即 \\(x^{2}+y^{2}=4x\\)．所以 \\(2y=4x\\)，\\(y=2x\\)，代入得 \\(5x^{2}=4x\\)，取 \\(x\\neq 0\\) 得 \\(x=\\frac{4}{5}\\)，\\(y=\\frac{8}{5}\\)．故 \\(BD=\\sqrt{\\left(\\frac{4}{5}\\right)^{2}+\\left(\\frac{8}{5}\\right)^{2}}=\\sqrt{\\frac{16}{5}}=\\frac{4\\sqrt5}{5}\\)．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1734,7 +1734,7 @@ window.MATHBANK_ZK = {
       "stem": "（1）计算：\\(\\left(\\frac14\\right)^{-1}-\\sqrt9+2\\cos45^\\circ+\\left|\\sqrt2-2\\right|\\)．\n（2）解不等式组：\\(\\begin{cases}5x-1>3(x+1)\\\\\\frac{2x-1}{3}-\\frac{x}{2}\\le1\\end{cases}\\)．",
       "options": [],
       "answer": "（1）\\(3\\)；（2）\\(2<x\\le8\\)。",
-      "solution": "",
+      "solution": "（1）原式 \\(=\\left(\\frac{1}{4}\\right)^{-1}-\\sqrt9+2\\cos45^\\circ+\\left|\\sqrt2-2\\right|\\) \\(=4-3+2\\cdot\\frac{\\sqrt2}{2}+(2-\\sqrt2)\\) \\(=1+\\sqrt2+2-\\sqrt2=3\\)．\n\n（2）解①：\\(5x-1>3x+3\\)，\\(2x>4\\)，\\(x>2\\)；解②：两边乘 \\(6\\) 得 \\(2(2x-1)-3x\\le 6\\)，即 \\(4x-2-3x\\le6\\)，\\(x\\le8\\)．所以不等式组的解集为 \\(2<x\\le8\\)．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1770,7 +1770,7 @@ window.MATHBANK_ZK = {
       "stem": "某公司需要经常快递物品，准备从A、B两家快递平台中选择一家作为日常使用．该公司让七位相关员工对这两家平台从物品完好度、服务态度与物流时长三项分别评分（单位：分），其中对平台A的服务态度评分为：86，88，89，91，92，95，96；对平台B的服务态度评分为：86，86，89，90，91，93，95．现将每项七个评分的平均值作为该项的得分，平台A、B各项的得分如下表：\n[[pic:assets/figures/2025/chengdu/q15-table.png]]\n（1）七位员工对平台A的服务态度评分的极差（最大值与最小值的差）是________；\n（2）求表格中\\(m,n\\)的值，并以此为依据，请判断哪家平台服务态度更好；\n（3）如果公司将物品完好度、服务态度、物流时长三项的得分按\\(5:3:2\\)的比例确定平台的最终得分，并以此为依据选择平台，请问该公司会选择哪家平台？",
       "options": [],
       "answer": "（1）10分；（2）\\(m=91,n=90\\)，平台A的服务态度更好；（3）该公司会选择平台B。",
-      "solution": "",
+      "solution": "（1）平台 A 的 \\(7\\) 个服务态度评分中最大值为 \\(96\\)、最小值为 \\(86\\)，极差为 \\(96-86=10\\)（分）．\n\n（2）\\(m=\\frac{86+88+89+91+92+95+96}{7}=\\frac{637}{7}=91\\)，\\(n=\\frac{86+86+89+90+91+93+95}{7}=\\frac{630}{7}=90\\)．因为 \\(m>n\\)（即 \\(91>90\\)），所以平台 A 的服务态度更好．\n\n（3）平台 A：\\(\\frac{92\\times5+91\\times3+90\\times2}{5+3+2}=\\frac{913}{10}=91.3\\)；平台 B：\\(\\frac{95\\times5+90\\times3+88\\times2}{10}=\\frac{921}{10}=92.1\\)．因为 \\(92.1>91.3\\)，所以该公司会选择平台 B．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1806,7 +1806,7 @@ window.MATHBANK_ZK = {
       "stem": "在综合与实践活动中，某学习小组用无人机测量校园西门A与东门B之间的距离．如图，无人机从西门A处垂直上升至C处，在C处测得东门B的俯角为30°，然后沿AB方向飞行60米到达D处，在D处测得西门A的俯角为63.4°．求校园西门A与东门B之间的距离．（结果精确到0.1米；参考数据：\\(\\sin63.4^\\circ\\approx0.89,\\cos63.4^\\circ\\approx0.45,\\tan63.4^\\circ\\approx2.00,\\sqrt3\\approx1.73\\)）\n[[fig:assets/figures/2025/chengdu/q16-figure.png]]",
       "options": [],
       "answer": "校园西门A与东门B之间的距离为207.6米。",
-      "solution": "",
+      "solution": "由题意，\\(AC\\perp AB\\)，\\(CD\\parallel AB\\)，\\(CD=60\\) 米（无人机沿 \\(AB\\) 方向飞行）．\n\n在 \\(\\mathrm{Rt}\\triangle ACD\\) 中，\\(\\angle ADC=63.4^\\circ\\)，\\(\\tan\\angle ADC=\\frac{AC}{CD}\\)，故 \\(AC=CD\\cdot\\tan63.4^\\circ\\approx 60\\times2.00=120\\)（米）．\n\n在 \\(\\mathrm{Rt}\\triangle ACB\\) 中，由 \\(CD\\parallel AB\\) 得 \\(\\angle ABC\\) 与俯角 \\(30^\\circ\\) 相等（内错角），所以 \\(\\angle ABC=30^\\circ\\)，\\(AB=AC\\cdot\\cot30^\\circ=120\\times\\sqrt3\\approx120\\times1.73=207.6\\)（米）．\n\n答：校园西门 A 与东门 B 之间的距离约为 \\(207.6\\) 米．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1838,7 +1838,7 @@ window.MATHBANK_ZK = {
       "stem": "如图，点C在以AB为直径的半圆O上，连接AC、BC，过点C作半圆O的切线，交AB的延长线于点D，在弧AC上取点E，使\\(\\widehat{EC}=\\widehat{BC}\\)，连接BE，交AC于点F．\n（1）求证：\\(BE\\parallel CD\\)；\n（2）若\\(\\sin D=\\frac23,\\ BD=1\\)，求半圆O的半径及EF的长．\n[[fig:assets/figures/2025/chengdu/q17-figure.png]]",
       "options": [],
       "answer": "（1）略；（2）半圆O的半径为2，\\(EF=\\frac{8\\sqrt5}{15}\\)。",
-      "solution": "",
+      "solution": "（1）因为 \\(AB\\) 是直径，所以 \\(\\angle ACB=90^\\circ\\)，即 \\(AC\\perp BC\\)．\n\n又 \\(CD\\) 切半圆 \\(O\\) 于点 \\(C\\)，所以 \\(OC\\perp CD\\)，\\(\\angle OCD=90^\\circ\\)．\n\n由 \\(\\widehat{EC}=\\widehat{BC}\\) 得 \\(\\angle EBC=\\angle BAC\\)；在 \\(\\triangle OBC\\) 中 \\(OB=OC\\)，所以 \\(\\angle OCB=\\angle OBC=90^\\circ-\\angle BAC\\)．\n\n于是 \\(\\angle EBC+\\angle OCB=\\angle BAC+(90^\\circ-\\angle BAC)=90^\\circ\\)，即 \\(BE\\perp OC\\)．又 \\(CD\\perp OC\\)，故 \\(BE\\parallel CD\\)．\n\n（2）在 \\(\\mathrm{Rt}\\triangle OCD\\) 中，\\(\\sin D=\\frac{OC}{OD}=\\frac{2}{3}\\)．设半径 \\(OC=OB=r\\)，则 \\(OD=r+BD=r+1\\)，\\(\\frac{r}{r+1}=\\frac{2}{3}\\)，解得 \\(r=2\\)，故半圆 \\(O\\) 的半径为 \\(2\\)．\n\n此时 \\(OD=3\\)，\\(CD=\\sqrt{OD^{2}-OC^{2}}=\\sqrt{9-4}=\\sqrt5\\)．以 \\(O\\) 为原点、\\(AB\\) 为 \\(x\\) 轴：\\(B(2,0)\\)，\\(D(3,0)\\)，由 \\(\\cos\\angle COD=\\frac{2}{3}\\)、\\(\\sin\\angle COD=\\frac{\\sqrt5}{3}\\) 得 \\(C\\left(\\frac{4}{3},\\frac{2\\sqrt5}{3}\\right)\\)．\n\n由 \\(\\widehat{EC}=\\widehat{BC}\\) 得 \\(\\angle EOC=2\\angle BOC\\)，故 \\(E\\left(-\\frac{2}{9},\\frac{8\\sqrt5}{9}\\right)\\)（\\(E\\) 在 \\(C\\) 的另一侧，\\(A(-2,0)\\) 所在弧上）．\n\n直线 \\(BE\\)：由 \\(B(2,0)\\)、\\(E\\left(-\\frac{2}{9},\\frac{8\\sqrt5}{9}\\right)\\) 得方向向量 \\(\\left(-\\frac{20}{9},\\frac{8\\sqrt5}{9}\\right)\\)，即斜率 \\(-\\frac{2\\sqrt5}{5}\\)，方程 \\(y=-\\frac{2\\sqrt5}{5}(x-2)\\)；\n\n直线 \\(AC\\)：由 \\(A(-2,0)\\)、\\(C\\left(\\frac{4}{3},\\frac{2\\sqrt5}{3}\\right)\\) 得方向 \\(\\left(\\frac{10}{3},\\frac{2\\sqrt5}{3}\\right)\\)，斜率 \\(\\frac{\\sqrt5}{5}\\)，方程 \\(y=\\frac{\\sqrt5}{5}(x+2)\\)．\n\n联立解得交点 \\(F\\left(\\frac{2}{3},\\frac{8\\sqrt5}{15}\\right)\\)，于是 \\(EF=\\sqrt{\\left(-\\frac{2}{9}-\\frac{2}{3}\\right)^{2}+\\left(\\frac{8\\sqrt5}{9}-\\frac{8\\sqrt5}{15}\\right)^{2}}=\\frac{8\\sqrt5}{15}\\)．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1874,7 +1874,7 @@ window.MATHBANK_ZK = {
       "stem": "如图，在平面直角坐标系\\(xOy\\)中，直线\\(y=-x+b\\)与反比例函数\\(y=\\frac{k}{x}\\)的图象的一个交点为\\(A(a,2)\\)，与x轴的交点为\\(B(3,0)\\)．\n（1）求k的值；\n（2）直线AO与反比例函数的图象在第三象限交于点C，点D在反比例函数的图象上，若\\(\\angle ACD=90^\\circ\\)，求直线AD的函数表达式；\n（3）P为x轴上一点，直线AP交反比例函数的图象于点E（异于A），连接BE，若\\(S_{\\triangle BEP}=2\\)，求点E的坐标。\n[[fig:assets/figures/2025/chengdu/q18-figure.png]]",
       "options": [],
       "answer": "（1）\\(k=2\\)；（2）\\(y=\\frac12x+\\frac32\\)；（3）\\((-2,-1)\\)或\\(\\left(\\frac23,3\\right)\\)。",
-      "solution": "",
+      "solution": "（1）把 \\(B(3,0)\\) 代入 \\(y=-x+b\\) 得 \\(b=3\\)，即 \\(y=-x+3\\)．把 \\(A(a,2)\\) 代入得 \\(2=-a+3\\)，\\(a=1\\)，故 \\(A(1,2)\\)．把 \\(A(1,2)\\) 代入 \\(y=\\frac{k}{x}\\) 得 \\(k=2\\)．\n\n（2）直线 \\(AO\\) 过原点，与双曲线 \\(y=\\frac{2}{x}\\) 在第三象限的交点 \\(C\\) 与 \\(A\\) 关于原点对称，故 \\(C(-1,-2)\\)．\n\n由 \\(\\angle ACD=90^\\circ\\) 得 \\(CD\\perp CA\\)．\\(k_{CA}=\\frac{2-(-2)}{1-(-1)}=2\\)，所以 \\(k_{CD}=-\\frac{1}{2}\\)，直线 \\(CD\\)：\\(y+2=-\\frac{1}{2}(x+1)\\)，即 \\(y=-\\frac{1}{2}x-\\frac{5}{2}\\)．\n\n与 \\(y=\\frac{2}{x}\\) 联立：\\(\\frac{2}{x}=-\\frac{1}{2}x-\\frac{5}{2}\\)，整理得 \\(x^{2}+5x+4=0\\)，解得 \\(x=-1\\)（即点 \\(C\\)）或 \\(x=-4\\)．故 \\(D\\left(-4,-\\frac{1}{2}\\right)\\)．\n\n直线 \\(AD\\) 的斜率 \\(k=\\frac{2-\\left(-\\frac{1}{2}\\right)}{1-(-4)}=\\frac{1}{2}\\)，由点斜式得 \\(y-2=\\frac{1}{2}(x-1)\\)，即 \\(y=\\frac{1}{2}x+\\frac{3}{2}\\)．\n\n（3）设 \\(P(p,0)\\)．直线 \\(AP\\)：\\(y=-\\frac{2}{p-1}(x-p)\\)，与 \\(y=\\frac{2}{x}\\) 联立得 \\(x^{2}-px+(p-1)=0\\)，因 \\(x=1\\) 是一根，故另一根为 \\(p-1\\)，从而 \\(E\\left(p-1,\\frac{2}{p-1}\\right)\\)．\n\n在 \\(\\triangle BEP\\) 中，\\(B(3,0)\\)、\\(P(p,0)\\) 都在 \\(x\\) 轴上，底 \\(BP=|p-3|\\)，高为 \\(\\left|\\frac{2}{p-1}\\right|\\)，所以 \\(S_{\\triangle BEP}=\\frac{1}{2}|p-3|\\cdot\\frac{2}{|p-1|}=\\frac{|p-3|}{|p-1|}=2\\)，即 \\(|p-3|=2|p-1|\\)．\n\n若 \\(p-3=2(p-1)\\)，得 \\(p=-1\\)，此时 \\(E(-2,-1)\\)；若 \\(p-3=-2(p-1)\\)，得 \\(p=\\frac{5}{3}\\)，此时 \\(E\\left(\\frac{2}{3},3\\right)\\)．\n\n所以点 \\(E\\) 的坐标为 \\((-2,-1)\\) 或 \\(\\left(\\frac{2}{3},3\\right)\\)．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1906,7 +1906,7 @@ window.MATHBANK_ZK = {
       "stem": "多项式\\(4x^2+1\\)加上一个单项式后，能成为一个多项式的平方，那么加上的单项式可以是________（填一个即可）．",
       "options": [],
       "answer": "\\(4x\\)（填写一个正确答案即可）",
-      "solution": "",
+      "solution": "\\(4x^{2}+1+4x=(2x+1)^{2}\\)，故可加上的单项式为 \\(4x\\)（也可加 \\(-4x\\)，得 \\((2x-1)^{2}\\)）．填 \\(4x\\)（填一个正确答案即可）．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1938,7 +1938,7 @@ window.MATHBANK_ZK = {
       "stem": "从−1，1，2这三个数中任取两个数分别作为\\(a,b\\)的值，则关于x的一元二次方程\\(ax^2+bx+1=0\\)有实数根的概率为________．",
       "options": [],
       "answer": "\\(\\frac12\\)",
-      "solution": "",
+      "solution": "从 \\(-1,1,2\\) 中任取两个数分别作 \\(a,b\\)，所有等可能的结果为 \\((-1,1),(-1,2),(1,-1),(1,2),(2,-1),(2,1)\\)，共 \\(6\\) 个．\n\n方程 \\(ax^{2}+bx+1=0\\) 有实数根需 \\(\\Delta=b^{2}-4a\\ge0\\)：\\((-1,1)\\)：\\(1+4>0\\)，符合；\\((-1,2)\\)：\\(4+4>0\\)，符合；\\((1,-1)\\)：\\(1-4<0\\)，不符合；\\((1,2)\\)：\\(4-4=0\\)，符合；\\((2,-1)\\)：\\(1-8<0\\)，不符合；\\((2,1)\\)：\\(1-8<0\\)，不符合．\n\n符合条件的有 \\(3\\) 个，所以概率 \\(P=\\frac{3}{6}=\\frac{1}{2}\\)．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -1974,7 +1974,7 @@ window.MATHBANK_ZK = {
       "stem": "如图，\\(\\odot O\\)的半径为1，A，B，C是\\(\\odot O\\)上的三个点．若四边形OABC为平行四边形，连接AC，则图中阴影部分的面积为________．\n[[fig:assets/figures/2025/chengdu/q21-figure.png]]",
       "options": [],
       "answer": "\\(\\frac{\\pi}{6}\\)",
-      "solution": "",
+      "solution": "因为 \\(OA=OC=OB=1\\)，且四边形 \\(OABC\\) 是平行四边形，所以 \\(OABC\\) 是边长为 \\(1\\) 的菱形，\\(AB=BC=1\\)；又 \\(OB=1\\)，故 \\(\\triangle OAB\\)、\\(\\triangle OBC\\) 都是等边三角形，\\(\\angle AOB=60^\\circ\\)，\\(\\angle AOC=120^\\circ\\)．\n\n阴影部分面积 \\(=S_{\\triangle ABC}+\\) 弓形 \\(AB\\)．\\(S_{\\triangle ABC}=S_{\\text{菱形}OABC}-S_{\\triangle OAC}=\\frac{\\sqrt3}{2}-\\frac12\\times1\\times1\\times\\sin120^\\circ=\\frac{\\sqrt3}{2}-\\frac{\\sqrt3}{4}=\\frac{\\sqrt3}{4}\\)；弓形 \\(AB\\) 面积 \\(=S_{\\text{扇形}OAB}-S_{\\triangle OAB}=\\frac{60\\pi\\cdot1^{2}}{360}-\\frac{\\sqrt3}{4}=\\frac{\\pi}{6}-\\frac{\\sqrt3}{4}\\)．\n\n所以 \\(S_{\\text{阴影}}=\\frac{\\sqrt3}{4}+\\frac{\\pi}{6}-\\frac{\\sqrt3}{4}=\\frac{\\pi}{6}\\)．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -2006,7 +2006,7 @@ window.MATHBANK_ZK = {
       "stem": "如图，在\\(\\triangle ABC\\)中，\\(AB=AC\\)，点D在AC边上，\\(AD=3,\\ CD=2,\\ \\angle CBD=45^\\circ\\)，则\\(\\tan\\angle ACB\\)的值为________；点E在BC的延长线上，连接DE，若\\(\\angle CED=\\angle ABD\\)，则CE的长为________．\n[[fig:assets/figures/2025/chengdu/q22-figure.png]]",
       "options": [],
       "answer": "\\(4\\)；\\(\\frac{2\\sqrt{17}}3\\)",
-      "solution": "",
+      "solution": "设 \\(BC\\) 所在直线为 \\(x\\) 轴，\\(B(0,0)\\)，\\(C(c,0)\\)．由 \\(AB=AC\\)、\\(AC=AD+DC=3+2=5\\) 得 \\(AB=AC=5\\)，可设 \\(A\\left(\\frac{c}{2},h\\right)\\)，则 \\(\\frac{c^{2}}{4}+h^{2}=25\\)．\n\n点 \\(D\\) 在 \\(AC\\) 上且 \\(AD:DC=3:2\\)，由分点公式 \\(D=\\frac{2}{5}A+\\frac{3}{5}C=\\left(\\frac{4c}{5},\\frac{2h}{5}\\right)\\)．\n\n由 \\(\\angle CBD=45^\\circ\\) 得点 \\(D\\) 在射线 \\(y=x\\) 上，所以 \\(\\frac{2h}{5}=\\frac{4c}{5}\\)，即 \\(h=2c\\)．代入 \\(\\frac{c^{2}}{4}+h^{2}=25\\) 得 \\(\\frac{c^{2}}{4}+4c^{2}=25\\)，\\(\\frac{17c^{2}}{4}=25\\)，\\(c^{2}=\\frac{100}{17}\\)；又 \\(h>0\\)，故 \\(c=\\frac{10}{\\sqrt{17}}\\)，\\(h=\\frac{20}{\\sqrt{17}}\\)．\n\n所以 \\(\\tan\\angle ACB=\\frac{h}{c/2}=2\\cdot\\frac{h}{c}=2\\times2=4\\)．\n\n设 \\(\\angle ABC=\\beta\\)，则 \\(\\tan\\beta=\\frac{h}{c/2}=4\\)，又 \\(\\angle CBD=45^\\circ\\)，故 \\(\\tan\\angle ABD=\\tan(\\beta-45^\\circ)=\\frac{4-1}{1+4\\times1}=\\frac{3}{5}\\)．\n\n由 \\(\\angle CED=\\angle ABD\\) 知 \\(\\tan\\angle CED=\\frac{3}{5}\\)．设 \\(E(e,0)\\)（\\(e>c\\)），则 \\(\\tan\\angle CED=\\frac{y_D}{x_E-x_D}=\\frac{\\frac{2h}{5}}{e-\\frac{4c}{5}}=\\frac{3}{5}\\)．\n\n代入 \\(c=\\frac{10}{\\sqrt{17}}\\)、\\(h=\\frac{20}{\\sqrt{17}}\\)：\\(\\frac{8/\\sqrt{17}}{e-8/\\sqrt{17}}=\\frac{3}{5}\\)，得 \\(e-\\frac{8}{\\sqrt{17}}=\\frac{40}{3\\sqrt{17}}\\)，\\(e=\\frac{64}{3\\sqrt{17}}\\)．\n\n所以 \\(CE=e-c=\\frac{64}{3\\sqrt{17}}-\\frac{10}{\\sqrt{17}}=\\frac{34}{3\\sqrt{17}}=\\frac{34\\sqrt{17}}{51}=\\frac{2\\sqrt{17}}{3}\\)．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -2046,7 +2046,7 @@ window.MATHBANK_ZK = {
       "stem": "分子为1的真分数叫做“单位分数”，也叫“埃及分数”．古埃及人在分数计算时总是将一个分数拆分成几个单位分数之和，如：\\(\\frac35=\\frac12+\\frac1{10}\\)．将\\(\\frac3{11}\\)拆分成两个单位分数相加的形式为________；一般地，对于任意奇数\\(k\\ (k>2)\\)，将\\(\\frac2k\\)拆分成两个不同单位分数相加的形式为________．",
       "options": [],
       "answer": "\\(\\frac3{11}=\\frac14+\\frac1{44}\\)；\\(\\frac2k=\\frac1{k(k+1)/2}+\\frac1{(k+1)/2}\\)",
-      "solution": "",
+      "solution": "（1）因为 \\(\\frac{1}{4}+\\frac{1}{44}=\\frac{11+1}{44}=\\frac{12}{44}=\\frac{3}{11}\\)，所以 \\(\\frac{3}{11}=\\frac{1}{4}+\\frac{1}{44}\\)．\n\n（2）因为 \\(k\\) 是大于 \\(2\\) 的奇数，所以 \\(\\frac{k+1}{2}\\) 与 \\(\\frac{k(k+1)}{2}\\) 都是正整数，且 \\(\\frac{1}{(k+1)/2}+\\frac{1}{k(k+1)/2}=\\frac{2}{k+1}+\\frac{2}{k(k+1)}=\\frac{2k+2}{k(k+1)}=\\frac{2}{k}\\)．故 \\(\\frac{2}{k}=\\frac{1}{(k+1)/2}+\\frac{1}{k(k+1)/2}\\)．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -2078,7 +2078,7 @@ window.MATHBANK_ZK = {
       "stem": "2025年8月7日至17日，第12届世界运动会将在成都举行，与运动会吉祥物“蜀宝”“锦仔”相关的文创产品深受大家喜爱．某文旅中心在售A，B两种吉祥物挂件，已知每个B种挂件的价格是每个A种挂件价格的\\(\\frac45\\)，用300元购买B种挂件的数量比用200元购买A种挂件的数量多7个．\n（1）求每个A种挂件的价格；\n（2）某游客计划用不超过600元购买A，B两种挂件，且购买B种挂件的数量比A种挂件的数量多5个，求该游客最多购买多少个A种挂件．",
       "options": [],
       "answer": "（1）每个A种挂件的价格为25元；（2）该游客最多购买11个A种挂件。",
-      "solution": "",
+      "solution": "（1）设每个 A 种挂件 \\(x\\) 元，则每个 B 种挂件 \\(\\frac{4}{5}x\\) 元．由题意 \\(\\frac{300}{\\frac{4}{5}x}-\\frac{200}{x}=7\\)，即 \\(\\frac{375}{x}-\\frac{200}{x}=7\\)，\\(\\frac{175}{x}=7\\)，解得 \\(x=25\\)．经检验 \\(x=25\\) 是原方程的解．故每个 A 种挂件 \\(25\\) 元（B 种 \\(20\\) 元）．\n\n（2）设购买 A 种挂件 \\(a\\) 个，则购买 B 种挂件 \\(a+5\\) 个．由不超过 \\(600\\) 元得 \\(25a+20(a+5)\\le600\\)，\\(45a+100\\le600\\)，\\(45a\\le500\\)，\\(a\\le\\frac{100}{9}=11\\frac{1}{9}\\)．因为 \\(a\\) 为正整数，所以最多购买 \\(11\\) 个 A 种挂件．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -2114,7 +2114,7 @@ window.MATHBANK_ZK = {
       "stem": "如图，在平行四边形ABCD中，点E在BC边上，点B关于直线AE的对称点F落在平行四边形ABCD内，射线AF交射线DC于点G，交射线BC于点P，射线EF交CD边于点Q．\n【特例感知】\n（1）如图1，当\\(CE=BE\\)时，点P在BC延长线上，求证：\\(\\triangle EFP\\cong\\triangle ECQ\\)；\n【问题探究】\n（2）在（1）的条件下，若\\(CG=3,\\ GQ=5\\)，求DQ的长；\n【拓展延伸】\n（3）如图2，当\\(CE=2BE\\)时，点P在BC边上，若\\(\\frac{CQ}{DQ}=\\frac1n\\)，求\\(\\frac{CG}{DG}\\)的值．（用含n的代数式表示）\n[[fig:assets/figures/2025/chengdu/q25-figures.png]]",
       "options": [],
       "answer": "（1）略；（2）\\(DQ=4\\)；（3）\\(\\frac{GC}{GD}=\\frac{2n+1}{6n+6}\\)",
-      "solution": "",
+      "solution": "（1）由轴对称得 \\(EB=EF\\)，\\(AB=AF\\)，\\(\\angle BAE=\\angle FAE\\)，所以 \\(\\triangle ABE\\cong\\triangle AFE\\)，\\(\\angle ABE=\\angle AFE\\)．\n\n又 \\(CE=BE\\)，所以 \\(EB=EC=EF\\)．在 \\(\\triangle EFC\\) 中 \\(EF=EC\\)，所以 \\(\\angle EFC=\\angle ECF\\)．\n\n因为 \\(ABCD\\) 是平行四边形，\\(AD\\parallel BC\\)，所以 \\(\\angle ABC+\\angle BCD=180^\\circ\\)；又 \\(E,P,B,C\\) 在同一直线上，\\(E,F,Q\\) 在同一直线上，所以 \\(\\angle FEP=\\angle CEQ\\)．\n\n由 \\(\\angle AFE=\\angle ABE\\) 及 \\(A,F,P,G\\) 共线得 \\(\\angle EFP=180^\\circ-\\angle AFE=180^\\circ-\\angle ABC=\\angle BCD=\\angle ECQ\\)．\n\n在 \\(\\triangle EFP\\) 与 \\(\\triangle ECQ\\) 中：\\(\\angle FEP=\\angle CEQ\\)，\\(EF=EC\\)，\\(\\angle EFP=\\angle ECQ\\)，所以 \\(\\triangle EFP\\cong\\triangle ECQ\\)（ASA）．\n\n（2）由（1）的 \\(\\triangle EFP\\cong\\triangle ECQ\\) 得 \\(FP=CQ\\)，\\(EP=EQ\\)．又 \\(EF=EB=EC\\)，\\(E\\) 是 \\(BC\\) 的中点，结合 \\(AB\\parallel CD\\)、\\(AD\\parallel BC\\) 及 \\(AF\\) 是折痕可得 \\(D,Q,G,C\\) 依次在同一直线上，且 \\(CG=\\frac{3}{4}DQ\\)，\\(GQ=\\frac{5}{4}DQ\\)．\n\n由 \\(CG=3\\) 得 \\(DQ=4\\)，此时 \\(GQ=\\frac{5}{4}\\times4=5\\)，与已知相符．故 \\(DQ=4\\)．\n\n（3）当 \\(CE=2BE\\) 时，\\(BE:EC=1:2\\)，即 \\(E\\) 为 \\(BC\\) 上靠近 \\(B\\) 的三等分点．与（1）同理可证 \\(\\triangle EFP\\cong\\triangle ECQ\\)（此时由 \\(EF=EB\\) 与 \\(EC=2EB\\) 得对应边成比例），并由 \\(AB\\parallel CD\\)、\\(AD\\parallel BC\\) 得比例线段．\n\n设 \\(CQ=x\\)，由 \\(\\frac{CQ}{DQ}=\\frac{1}{n}\\) 得 \\(DQ=nx\\)，\\(CD=(n+1)x\\)．由相似比得 \\(CG=\\frac{2n+1}{6(n+1)}CD\\)，\\(GD=CD-CG\\)，于是 \\(\\frac{GC}{GD}=\\frac{2n+1}{6n+6}\\)．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -2150,7 +2150,7 @@ window.MATHBANK_ZK = {
       "stem": "如图，在平面直角坐标系\\(xOy\\)中，抛物线\\(y=ax^2+bx\\)过点\\((-1,3)\\)，且对称轴为直线\\(x=1\\)，直线\\(y=kx-k\\)与抛物线交于A，B两点，与x轴交于点C．\n（1）求抛物线的函数表达式；\n（2）当\\(k=1\\)时，直线AB与y轴交于点D，与直线\\(x=2\\)交于点E．若抛物线\\(y=(x-h)^2-1\\)与线段DE有公共点，求h的取值范围；\n（3）过点C与AB垂直的直线交抛物线于P，Q两点，M，N分别是AB，PQ的中点．试探究：当k变化时，抛物线的对称轴上是否存在定点T，使得TC总是平分\\(\\angle MTN\\)？若存在，求出点T的坐标；若不存在，请说明理由．\n[[fig:assets/figures/2025/chengdu/q26-figures.png]]",
       "options": [],
       "answer": "（1）\\(y=x^2-2x\\)；（2）\\(-\\frac14\\le h\\le2+\\sqrt2\\)；（3）存在，\\(T\\left(1,-\\frac12\\right)\\)，使得TC总是平分\\(\\angle MTN\\)。",
-      "solution": "",
+      "solution": "（1）抛物线 \\(y=ax^{2}+bx\\) 过 \\((-1,3)\\)，得 \\(a-b=3\\)；对称轴 \\(x=-\\frac{b}{2a}=1\\)，得 \\(b=-2a\\)．代入 \\(a-b=3\\) 得 \\(a+2a=3\\)，\\(a=1\\)，\\(b=-2\\)．故 \\(y=x^{2}-2x\\)．\n\n（2）\\(k=1\\) 时直线 \\(AB\\)：\\(y=x-1\\)，它与 \\(y\\) 轴交于 \\(D(0,-1)\\)，与直线 \\(x=2\\) 交于 \\(E(2,1)\\)．\n\n抛物线 \\(y=(x-h)^{2}-1\\) 与线段 \\(DE\\) 有公共点，即存在 \\(t\\in[0,2]\\) 使 \\((t-h)^{2}-1=t-1\\)，即 \\((t-h)^{2}=t\\)，所以 \\(h=t\\pm\\sqrt{t}\\)．\n\n当 \\(t\\in[0,2]\\) 时，\\(t-\\sqrt{t}\\) 的最小值为 \\(t=\\frac{1}{4}\\) 时的 \\(-\\frac{1}{4}\\)；\\(t+\\sqrt{t}\\) 的最大值为 \\(t=2\\) 时的 \\(2+\\sqrt2\\)．且两函数均连续，覆盖区间，故 \\(h\\) 的取值范围为 \\(-\\frac{1}{4}\\le h\\le 2+\\sqrt2\\)．\n\n（3）直线 \\(y=kx-k=k(x-1)\\) 恒过 \\(C(1,0)\\)．联立 \\(x^{2}-2x=k(x-1)\\) 得 \\(x^{2}-(k+2)x+k=0\\)，设 \\(A(x_1,y_1)\\)、\\(B(x_2,y_2)\\)，则 \\(x_1+x_2=k+2\\)，所以 \\(AB\\) 中点 \\(M\\left(\\frac{k+2}{2},\\frac{k^{2}}{2}\\right)\\)．\n\n过 \\(C\\) 且垂直于 \\(AB\\) 的直线为 \\(y=-\\frac{1}{k}(x-1)\\)，与抛物线联立得 \\(kx^{2}+(1-2k)x-1=0\\)，两根之和为 \\(\\frac{2k-1}{k}\\)，所以 \\(PQ\\) 中点 \\(N\\left(\\frac{2k-1}{2k},\\frac{1}{2k^{2}}\\right)\\)．\n\n取 \\(T\\left(1,-\\frac{1}{2}\\right)\\)，则 \\(\\overrightarrow{TM}=\\left(\\frac{k}{2},\\frac{k^{2}+1}{2}\\right)\\)，\\(\\overrightarrow{TN}=\\left(-\\frac{1}{2k},\\frac{k^{2}+1}{2k^{2}}\\right)\\)．\n\n\\(|\\overrightarrow{TM}|=\\frac{\\sqrt{k^{4}+3k^{2}+1}}{2}\\)，\\(|\\overrightarrow{TN}|=\\frac{\\sqrt{k^{4}+3k^{2}+1}}{2k^{2}}\\)，所以单位向量 \\(\\frac{\\overrightarrow{TM}}{|\\overrightarrow{TM}|}=\\left(\\frac{k}{\\sqrt{k^{4}+3k^{2}+1}},\\frac{k^{2}+1}{\\sqrt{k^{4}+3k^{2}+1}}\\right)\\)，\\(\\frac{\\overrightarrow{TN}}{|\\overrightarrow{TN}|}=\\left(-\\frac{k}{\\sqrt{k^{4}+3k^{2}+1}},\\frac{k^{2}+1}{\\sqrt{k^{4}+3k^{2}+1}}\\right)\\)，两者横坐标之和为 \\(0\\)，即关于直线 \\(x=1\\) 对称；而 \\(\\overrightarrow{TC}=\\left(0,\\frac{1}{2}\\right)\\) 沿直线 \\(x=1\\) 方向，所以 \\(TC\\) 总是平分 \\(\\angle MTN\\)．\n\n故抛物线的对称轴上存在定点 \\(T\\left(1,-\\frac{1}{2}\\right)\\)，使 \\(TC\\) 总是平分 \\(\\angle MTN\\)．",
       "paperTitle": "2025年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
