@@ -88,7 +88,7 @@
     function showForm() {
       byId('accountTitle').textContent = adminMode ? '站长登录' : '进入题库';
       byId('accountLead').textContent = transfer ? '进入后将直接打开试卷下载页面。' :
-        adminMode ? '登录后可查看使用统计。' : '输入用户名即可使用中考和高考数学真题库。';
+        adminMode ? '登录后可查看使用统计。' : '输入昵称即可使用中考和高考数学真题库。';
       byId('passwordFields').hidden = !adminMode;
       pass.disabled = !adminMode;
       pass.value = '';
@@ -157,7 +157,7 @@
     const label = member.guest ? '访客' : '站长';
     return '<div class="hgs-account"><span>'+label+' · '+esc(member.name)+'</span>'+
       (member.admin?'<button type="button" data-hgs="report">使用统计</button>':'')+
-      '<button type="button" data-hgs="logout">'+(member.guest?'更换用户名':'退出登录')+'</button></div>';
+      '<button type="button" data-hgs="logout">'+(member.guest?'更换昵称':'退出登录')+'</button></div>';
   }
   function watchAccount() {
     let lastInput = Date.now(), pending = false, lastSent = 0, attempted = 0, lastVerified = Date.now();
@@ -1937,7 +1937,7 @@
     if (window[key]) return window[key];
     const src = EXAM_IS_ZK ? 'data/bank_zk.js' : 'data/bank.js';
     const s = document.createElement('script');
-    s.src = src + '?v=20261224-2140';
+    s.src = src + '?v=20261224-2148';
     if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
       await new Promise((resolve, reject) => {
         s.onload = resolve;
