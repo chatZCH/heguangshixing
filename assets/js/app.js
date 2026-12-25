@@ -297,9 +297,10 @@
     const KEY = 'hgs.bgm.off';
     let muted = false;
     try { muted = localStorage.getItem(KEY) === '1'; } catch (e) {}
-    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20261225-2115');
+    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20261225-2359');
     audio.loop = true;
-    audio.preload = 'auto';
+    // 不在页面加载时就下载：等第一次交互（输入昵称）或题库就绪后再加载，避免和题库抢带宽
+    audio.preload = 'none';
     audio.volume = 0.55;
     window.__bgmAudio = audio;
     let btn = null;
@@ -356,7 +357,7 @@
     audio.addEventListener('play', paint);
     audio.addEventListener('pause', paint);
     ensureBtn();
-    tryPlay();
+    window.__bgmWake = tryPlay;
   }
   const dateText = new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',dateStyle:'short',timeStyle:'medium',hour12:false});
   let reportPage = 0, sequence = 0;
@@ -451,8 +452,78 @@
     if (exam === 'gaokao') jobs.push(loadModule('scores'));
     return jobs;
   }
+  // 同版本复用浏览器缓存。通过流读取已解压字节，避免拿压缩后的 Content-Length 计算错误百分比。
+  // 题库下载单飞：同一题库只发一次请求；登录前可以先预取，进度条订阅已读字节。
+  const bankFetchJobs = new Map();
+  const BANK_TOTAL = { gaokao: 3118085, zhongkao: 873591 };
+  function bankFileOf(exam) {
+    return exam === 'zhongkao'
+      ? { key: 'MATHBANK_ZK', src: 'data/bank_zk.js' }
+      : { key: 'MATHBANK', src: 'data/bank.js' };
+  }
+  function startBankFetch(exam, retry) {
+    const info = bankFileOf(exam);
+    const old = bankFetchJobs.get(exam);
+    if (old && !retry) return old;
+    const job = { bytes: 0, subs: new Set(), promise: null };
+    bankFetchJobs.set(exam, job);
+    const V = '?v=20261225-2359';
+    if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
+      job.promise = new Promise((resolve, reject) => {
+        const sc = document.createElement('script');
+        sc.src = info.src + V;
+        sc.onload = () => (window[info.key] ? resolve(window[info.key]) : reject(new Error('题库未加载')));
+        sc.onerror = () => reject(new Error('题库未加载'));
+        document.head.appendChild(sc);
+      });
+      return job;
+    }
+    const controller = new AbortController();
+    let timer;
+    const resetTimeout = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => controller.abort(), 30000);
+    };
+    resetTimeout();
+    job.promise = (async () => {
+      try {
+        let opts = { cache: retry ? 'reload' : 'force-cache', signal: controller.signal };
+        try { opts.priority = 'high'; } catch (e) {}
+        const res = await fetch(info.src + V, opts);
+        if (!res.ok) throw new Error('题库请求失败');
+        let source = '';
+        if (res.body && res.body.getReader) {
+          const reader = res.body.getReader(), decoder = new TextDecoder();
+          for (;;) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            resetTimeout();
+            job.bytes += value.byteLength;
+            source += decoder.decode(value, { stream: true });
+            for (const fn of job.subs) fn(job.bytes);
+          }
+          source += decoder.decode();
+        } else {
+          source = await res.text();
+          job.bytes = 1 << 30;
+          for (const fn of job.subs) fn(job.bytes);
+        }
+        // 两份静态文件都是 window.变量 = JSON，直接解析数据，不执行下载的代码。
+        const bank = JSON.parse(source.slice(source.indexOf('{'), source.lastIndexOf('}') + 1));
+        if (!bank.meta || !Array.isArray(bank.questions) || !Array.isArray(bank.papers)) throw new Error('题库不完整');
+        window[info.key] = bank;
+        return bank;
+      } finally {
+        clearTimeout(timer);
+      }
+    })();
+    job.promise.catch(() => {});
+    return job;
+  }
+
   if (window.__EXAM && parseHash().path !== '/exam') {
     Promise.allSettled(bankModules(window.__EXAM));
+    startBankFetch(window.__EXAM);          // 题库同时预取，登录一完成就能用
   }
   /* 登录页就开始准备播放：在昵称框敲第一个字（或首次点击）即触发播放 */
   startBgm();
@@ -517,9 +588,60 @@
   if (ending) return;
   document.body.classList.remove('gate-locked');
 
+  /* ---------------------------------------------- 题目正文按需加载（bank_detail.js）
+     主包 bank.js 只带索引/答案/标签/难度，题干和选项在 bank_detail.js；
+     首页只用统计索引就能完整渲染，正文在后台拉，第一次进题目页前 await 一次。 */
+  var DETAIL_KEY = EXAM_IS_ZK ? 'MATHBANK_ZK_DETAIL' : 'MATHBANK_DETAIL';
+  var DETAIL_FILE = EXAM_IS_ZK ? 'data/bank_zk_detail.js' : 'data/bank_detail.js';
+  var detailPromise = null;
+  function applyDetail(map) {
+    if (window.__detailApplied || !map) return;
+    window.__detailApplied = true;
+    for (const q of Q) {
+      const it = map[q.id];
+      if (!it) continue;
+      if (typeof it.stem === 'string') q.stem = it.stem;
+      if (Array.isArray(it.options)) q.options = it.options;
+    }
+  }
+  function detailReady() {
+    const dk = (typeof EXAM_IS_ZK !== 'undefined' && EXAM_IS_ZK) ? 'MATHBANK_ZK_DETAIL' : 'MATHBANK_DETAIL';
+    const file = dk === 'MATHBANK_ZK_DETAIL' ? 'data/bank_zk_detail.js' : 'data/bank_detail.js';
+    if (window[dk]) { applyDetail(window[dk]); return Promise.resolve(true); }
+    if (!detailPromise) {
+      detailPromise = new Promise(resolve => {
+        const sc = document.createElement('script');
+        sc.src = file + '?v=20261225-2359';
+        sc.onload = () => {
+          if (!window[dk]) { detailPromise = null; resolve(false); return; }
+          applyDetail(window[dk]); resolve(true);
+        };
+        sc.onerror = () => { detailPromise = null; resolve(false); };
+        document.head.appendChild(sc);
+      });
+    }
+    return detailPromise;
+  }
+
   const Q = BANK.questions;
   const qById = new Map(Q.map(q => [q.id, q]));
   const pById = new Map(P.map(p => [p.id, p]));
+
+  /* 题干、选项拆在 bank_detail.js；这里先把关键词索引 kw 还原成 keywords 对象数组 */
+  {
+    const kt = BANK.kwTable || [];
+    for (const q of Q) {
+      if (Array.isArray(q.kw)) {
+        q.keywords = q.kw.map(i => ({ name: kt[i][0], chapter: kt[i][1] }));
+        delete q.kw;
+      }
+      if (!q.keywords) q.keywords = [];
+      if (q.stem === undefined) q.stem = '';
+      if (!q.options) q.options = [];
+    }
+  }
+  const BANK_DETAIL_FILE = DETAIL_FILE;
+  window.__detailReady = detailReady;
 
   /* ---------------------------------------------------- 开发者自定义标签
      内置：data/dev_tags.js → window.DEV_TAGS = { questions:{qid:[...]}, papers:{pid:[...]} }
@@ -1012,6 +1134,7 @@
       if (!window.katex) throw new Error('katex missing');
       html = window.katex.renderToString(source, { displayMode: !!display, throwOnError: false, strict: 'ignore', macros: KATEX_MACROS, trust: false });
     } catch (e) {
+      window.__mathPending = true;      // KaTeX 还在路上，模块到位后再补一次渲染
       html = '<code class="math-fallback">' + esc(tex) + '</code>';
     }
     mathCache.set(key, html);
@@ -1260,7 +1383,7 @@
   // 题干来源标注：（2022年甲卷理科第21题）与标准真题文档一致
   function paperSourceLabel(q) {
     const p = pById.get(q.paperId) || {};
-    let name = String(p.shortName || q.paperShort || '').trim();
+    let name = String(p.shortName || '').trim();
     let subject = '';
     name = name.replace(/\s*·\s*([文理])\s*$/, (m, x) => { subject = x === '理' ? '理科' : '文科'; return ''; });
     name = name.replace(/^全国(甲卷|乙卷)/, '$1').replace(/\s+/g, '');
@@ -1273,7 +1396,7 @@
   }
 
   function hasFigure(q) {
-    return q.stem.includes('[[fig:') || q.options.some(o => o.content.includes('[[fig:')) || !!q.hasSolFigure;
+    return !!q.hasFig || !!q.hasSolFigure;
   }
 
   /* ---------------------------------------------- 解析按需加载（bank_sol.js）
@@ -1287,7 +1410,7 @@
     if (!solPromise) {
       solPromise = new Promise(resolve => {
         const sc = document.createElement('script');
-        sc.src = SOL_FILE + '?v=20261225-2115';
+        sc.src = SOL_FILE + '?v=20261225-2359';
         sc.onload = () => {
           if (!window[SOL_KEY]) { solPromise = null; resolve(false); return; }
           applySolutions(window[SOL_KEY]); resolve(true);
@@ -1355,7 +1478,7 @@
 
   function questionCard(q, opts) {
     opts = opts || {};
-    const p = pById.get(q.paperId) || { year: q.year, shortName: q.paperShort || '', id: q.paperId, title: q.paperTitle || '' };
+    const p = pById.get(q.paperId) || { year: q.year, shortName: '', id: q.paperId, title: '' };
     const ch = chapterMap.get(q._ch) || CHAPTERS[CHAPTERS.length - 1];
     const compact = !!opts.compact;
     const style = '--ch-color:' + ch.color + ';--ch-soft:' + ch.soft + ';';
@@ -1445,6 +1568,7 @@
   async function openQuestionModal(id) {
     const q = qById.get(id);
     if (!q) return;
+    if (!window[DETAIL_KEY]) await detailReady();
     if (!q.solution && q.hasSolution) await solReady();
     const p = pById.get(q.paperId) || { title: '', shortName: '', year: q.year, id: q.paperId };
     const ch = chapterMap.get(q._ch) || CHAPTERS[CHAPTERS.length - 1];
@@ -1657,6 +1781,7 @@
   async function openPrintStage(mode) {
     if (!picked.length) { showToast('请先在题目卡片上点「选入试卷」'); return; }
     printSheetMode = mode === 'answer' ? 'answer' : 'paper';
+    await detailReady();
     if (printSheetMode === 'answer') await solReady();
     const sheet = printSheetMode === 'answer' ? answerSheetHTML() : paperSheetHTML();
     const label = printSheetMode === 'answer' ? '参考答案与解析' : '试卷';
@@ -1919,6 +2044,7 @@
   async function runSheetExport(mode = printSheetMode, direct = false) {
     if (exportBusy) return;
     if (!picked.length) { showToast('请先在题目卡片上点「选入试卷」'); return; }
+    await detailReady();
     if (mode === 'answer') await solReady();
     const sheet = mode === 'answer' ? answerSheetHTML() : paperSheetHTML();
     const base = pdfFileBase(composeTitle() || '数学自组试卷', '数学自组试卷');
@@ -1945,6 +2071,7 @@
     const qs = (questionsByPaper.get(pid) || []).slice().sort((a, b) => a.no - b.no);
     if (!p || !qs.length) { showToast('这套试卷暂时没有可下载的题目'); return; }
     const base = pdfFileBase(p.title || (p.year + ' 年' + (p.shortName || '数学') + '试卷'), '数学试卷');
+    await detailReady();
     await solReady();
     await runPdfExport({
       direct,
@@ -2022,7 +2149,7 @@
     Q.forEach(q => {
       const p = pById.get(q.paperId) || { title: '', shortName: '', year: q.year };
       const kw = q.keywords.map(k => k.name).join(' ');
-      const title = p.title + ' ' + p.shortName + ' ' + p.year + ' ' + (q.tags || []).join(' ');
+      const title = p.title + ' ' + p.shortName + ' ' + p.year + ' ' + (p.tags || []).join(' ') + (EXAM_IS_ZK ? ' 四川' : '');
       const stemTxt = stripSearchTokens(q.stem);
       const opts = q.options.map(o => o.label + ' ' + stripSearchTokens(o.content)).join(' ');
       const body = stemTxt + ' ' + opts;
@@ -2141,58 +2268,34 @@
     });
   }
 
-  // 同版本复用浏览器缓存。通过流读取已解压字节，避免拿压缩后的 Content-Length 计算错误百分比。
   async function injectGateBank(progress, retry, onBytes) {
     const key = EXAM_IS_ZK ? 'MATHBANK_ZK' : 'MATHBANK';
     if (window[key]) return window[key];
-    const src = EXAM_IS_ZK ? 'data/bank_zk.js' : 'data/bank.js';
-    const s = document.createElement('script');
-    s.src = src + '?v=20261225-2115';
-    if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
-      await new Promise((resolve, reject) => {
-        s.onload = resolve;
-        s.onerror = reject;
-        document.head.appendChild(s);
-      });
-      if (!window[key]) throw new Error('题库未加载');
-      return window[key];
+    const job = startBankFetch(EXAM, retry);
+    if (onBytes) {
+      job.subs.add(onBytes);
+      if (job.bytes) onBytes(job.bytes);
     }
-    const controller = new AbortController();
-    let timer;
-    function resetTimeout() {
-      clearTimeout(timer);
-      timer = setTimeout(() => controller.abort(), 30000);
-    }
-    resetTimeout();
     try {
-      const res = await fetch(s.src, { cache: retry ? 'reload' : 'force-cache', signal: controller.signal });
-      if (!res.ok) throw new Error('题库请求失败');
-      let source = '';
-      if (res.body && res.body.getReader) {
-        const reader = res.body.getReader(), decoder = new TextDecoder();
-        let bytes = 0;
-        for (;;) {
-          const { value, done } = await reader.read();
-          if (done) break;
-          resetTimeout();
-          bytes += value.byteLength;
-          source += decoder.decode(value, { stream: true });
-          progress.textContent = '已读取 ' + fmt(Math.ceil(bytes / 1024)) + ' KB';
-          if (onBytes) onBytes(bytes);
-        }
-        source += decoder.decode();
-      } else {
-        source = await res.text();
-        if (onBytes) { try { onBytes(new TextEncoder().encode(source).length); } catch (e) { onBytes(source.length); } }
-      }
-      // 两份静态文件都是 window.变量 = JSON，直接解析数据，不执行下载的代码。
-      const bank = JSON.parse(source.slice(source.indexOf('{'), source.lastIndexOf('}') + 1));
-      if (!bank.meta || !Array.isArray(bank.questions) || !Array.isArray(bank.papers)) throw new Error('题库不完整');
-      window[key] = bank;
-      return bank;
+      return await job.promise;
     } finally {
-      clearTimeout(timer);
+      if (onBytes) job.subs.delete(onBytes);
     }
+  }
+
+  var bankModulesJob = null;
+  function afterBankModulesReady() {
+    if (bankModulesJob) return;
+    bankModulesJob = Promise.allSettled(bankModules(EXAM)).then(() => {
+      if (!window.katex || !window.__mathPending) return;
+      window.__mathPending = false;
+      try { mathCache.clear(); richCache.clear(); normCache.clear(); } catch (e) {}
+      const ae = document.activeElement;
+      const typing = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA');
+      if (!typing && !exportBusy && !document.body.classList.contains('pdf-transfer')) {
+        try { handleRoute(); } catch (e) {}
+      }
+    });
   }
 
   async function startBank() {
@@ -2210,7 +2313,7 @@
     const barEl = progress.querySelector('.bank-bar');
     const pctEl = progress.querySelector('#bankPct');
     // 首次进入时的加载进度：题库文件解压后的总字节数（更新 data/bank.js / data/bank_zk.js 后需同步修改）
-    const totalBytes = (EXAM_IS_ZK ? 873591 : 3118085);
+    const totalBytes = (EXAM_IS_ZK ? 405762 : 927449);
     function setPct(pct) {
       pct = Math.max(0, Math.min(100, Math.round(pct)));
       if (barFill) barFill.style.width = pct + '%';
@@ -2258,14 +2361,22 @@
       retry.hidden = true;
       bytes.textContent = '';
       setPct(0);
-      const results = await Promise.allSettled([injectGateBank(bytes, retrying, function (got) {
-        if (totalBytes > 0) setPct(Math.min(99, got / totalBytes * 100));
-      }), ...bankModules(EXAM)]);
-      if (results.every(job => job.status === 'fulfilled')) {
+      let bank = null;
+      try {
+        // 只等题库本身：公式(KaTeX)、标签、分值模块随后补齐，不挡首屏
+        bank = await injectGateBank(bytes, retrying, function (got) {
+          if (totalBytes > 0) setPct(Math.min(99, got / totalBytes * 100));
+        });
+      } catch (e) {
+        bank = null;
+      }
+      if (bank) {
         setPct(100);
         window.removeEventListener('hashchange', showCatalog);
-        await new Promise(resolve => setTimeout(resolve, 320));
-        return results[0].value;
+        try { if (window.__bgmWake) window.__bgmWake(); } catch (e) {}
+        afterBankModulesReady();
+        detailReady();           // 正文后台拉取，进题目页时多半已就绪
+        return bank;
       }
       failed = retrying = true;
       notice.textContent = '加载未完成，请检查网络后重试。';
@@ -2951,8 +3062,8 @@
     const content = '<section class="section-tight"><div class="container"><div class="about-grid"><div>' +
       '<div class="about-card" id="source"><h2>题目与题图从哪里来</h2><p>本站的题目正文、参考答案、解析与题图，整理自 DxAThing 维护的开源 LaTeX 项目 <a href="https://github.com/DxAThing/Gaokao-Math-Problems-Compilation" target="_blank" rel="noopener" style="color:var(--orange-dark);text-decoration:underline"><em>Gaokao-Math-Problems-Compilation</em> ↗</a>。该项目对 1952—2026 年的高考数学真题做了 LaTeX 重排、题图 TikZ 重绘与解析整理，并说明其大部分试题源头来自 deekur 的 <em>gaokaomath</em> 仓库。</p><p>2017 年另有 12 套省卷（北京文/理、天津文、山东理、全国 I/II/III 文理、江苏、浙江）来自解析版文档，经结构化后入库；这些卷的公式与图形保留原文档位图（PNG）在题面原位显示，未做 OCR 改写。</p><p>2016 年 20 套试卷也来自解析版文档，公式按原稿使用位图或数学排版。部分题目仅有参考答案。上海春考卷的附加题 1—7 在站内接续编号为 30—36，题干保留附加题原号。</p>' +
       '<div class="about-stat-grid"><div class="about-stat"><b>' + fmt(META.paperCount) + '</b><span>收录试卷（' + YEAR_RANGE + '）</span></div><div class="about-stat"><b>' + fmt(Q.length) + '</b><span>道题目</span></div><div class="about-stat"><b>' + META.provinceCount + '</b><span>个省级行政区（按适用试卷归并）</span></div><div class="about-stat"><b>' + fmt(new Set(Q.flatMap(q => q.keywords.map(k => k.name))).size) + '</b><span>个细粒度题型标签</span></div></div>' +
-      '<h3>本站做了哪些修改</h3><ul><li>把 LaTeX 源文件解析成 JSON 数据结构，并按年份、卷别、适用省份重新归档；</li><li>为每道题自动标注 1—8 个细粒度题型标签，并为每道题估算 1—5 星难度；</li><li>将题图转为网页可直接加载的 PNG（共 ' + new Set(Q.flatMap(q => (q.stem.match(/\[\[fig:[^\]]+\]\]/g) || []))).size + '+ 处引用），其中 3 张原仓库只提供 TikZ 源文件的图由本站用 XeLaTeX 预渲染补全；</li><li>增加了检索、按知识点/试卷浏览、选入组卷、精准绘图板等前端功能。</li></ul>' +
-      '<div class="note-warn"><b>关于完整性：</b>原整理项目声明“全书试题均配有答案与解析”，但在当前 ' + YEAR_RANGE + ' 源文件中，有 ' + fmt(Q.filter(q => !q.hasSolution).length) + ' 道题未附解析（多数是客观题或个别年份的整卷），有 ' + fmt(Q.filter(q => !q.answer && !q.solution).length) + ' 道解答题连答案也未单独列出。页面会如实显示“原资料未附解析”，不拿推测冒充分析。</div></div>' +
+      '<h3>本站做了哪些修改</h3><ul><li>把 LaTeX 源文件解析成 JSON 数据结构，并按年份、卷别、适用省份重新归档；</li><li>为每道题自动标注 1—8 个细粒度题型标签，并为每道题估算 1—5 星难度；</li><li>将题图转为网页可直接加载的 PNG（共 ' + fmt(META.figRefs || 0) + ' 处引用），其中 3 张原仓库只提供 TikZ 源文件的图由本站用 XeLaTeX 预渲染补全；</li><li>增加了检索、按知识点/试卷浏览、选入组卷、精准绘图板等前端功能。</li></ul>' +
+      '<div class="note-warn"><b>关于完整性：</b>原整理项目声明“全书试题均配有答案与解析”，但在当前 ' + YEAR_RANGE + ' 源文件中，有 ' + fmt(Q.filter(q => !q.hasSolution).length) + ' 道题未附解析（多数是客观题或个别年份的整卷），有 ' + fmt(Q.filter(q => !q.answer && !q.hasSolution).length) + ' 道题连答案也未单独列出。页面会如实显示“原资料未附解析”，不拿推测冒充分析。</div></div>' +
 
       '<div class="about-card" id="star"><h2>难度星级怎么来的</h2><p>高考没有公开的“官方题目难度系数”。本站的 ⭐ 是<strong>站内估算的参考值</strong>，不是实测得分率，也不代表命题方观点。</p><p>估算时综合了这些信号：题型（单选/多选/填空/解答）、题号位置、题干小问数量、解析文本长度、知识模块（如「导数大题」「直线与圆锥曲线综合」「外接球、内切球」会加权）、以及是否选做题。最后按全库相对排序分成 5 档：</p><ul><li>⭐ 很容易：约前 13% 的基础题，一般一步计算或直接套用一个概念；</li><li>⭐⭐ 较容易：约 27%，需要两步左右推理；</li><li>⭐⭐⭐ 中等：约 32%，需要组合两三个知识点；</li><li>⭐⭐⭐⭐ 较难：约 20%，多见于小题压轴或解答题后段；</li><li>⭐⭐⭐⭐⭐ 极其困难：约 8%，多为导数压轴、圆锥曲线综合或新定义题。</li></ul><p>因此同一道题在不同人眼里的体感难度可能差一星，这是正常的。你可以把它当作刷题顺序的粗略路标，而不是绝对标尺。</p></div>' +
 
@@ -3098,6 +3209,17 @@
     currentPath = path;
     view.classList.toggle('is-exam-gate', path === '/exam');
     updateNav(path);
+    /* 题目正文未就绪时，除首页/试卷列表/说明外都先等一下（几十到几百 KB，通常已在后台到位） */
+    if (!window[DETAIL_KEY] && !(path === '/' || path === '/papers' || path === '/exam' || path === '/about')) {
+      let alive = true;
+      view.innerHTML = '<div class="view-enter"><section class="hero bank-start"><div class="container hero-inner"><div class="hero-copy"><p class="hero-sub" id="detailWait">正在载入题目正文…</p></div></div></section></div>';
+      detailReady().then(ok => {
+        if (!alive) return;
+        if (ok) handleRoute();
+        else { const el = byId('detailWait'); if (el) el.textContent = '题目正文加载失败，请检查网络后刷新重试。'; }
+      });
+      return;
+    }
     let html = '', init = null, title = SITE_TITLE;
     if (path === '/') { html = renderHome(params); init = () => initPapers(params, '/'); title = SITE_TITLE; }
     else if (path === '/exam') { html = examGateHTML(); init = bindExamGate; title = '选择题库 · 鹤光拾星'; }
