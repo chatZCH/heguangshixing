@@ -329,6 +329,7 @@ body.gate-locked .bank-start { background-image: radial-gradient(ellipse at top,
 .hero-formula-hint { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 13px; color: rgba(245, 238, 223, .68); margin: -4px 0 14px; }
 .hero-formula-hint .hint-label { font-family: var(--font-num); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); opacity: .95; }
 .hero-formula-hint .katex { font-size: 1.14em; color: rgba(255, 250, 240, .92); }
+.hero-formula-hint .hint-word { color: rgba(255, 250, 240, .92); letter-spacing: .02em; }
 .hero-formula-hint i { font-style: normal; opacity: .32; }
 
 .hero-stats { display: grid; grid-template-columns: repeat(4, auto); gap: 0; width: fit-content; max-width: 100%; }

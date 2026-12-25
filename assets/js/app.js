@@ -1906,7 +1906,7 @@
     if (window[key]) return window[key];
     const src = EXAM_IS_ZK ? 'data/bank_zk.js' : 'data/bank.js';
     const s = document.createElement('script');
-    s.src = src + '?v=20261225-1038';
+    s.src = src + '?v=20261225-1105';
     if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
       await new Promise((resolve, reject) => {
         s.onload = resolve;
@@ -2088,10 +2088,13 @@
         '<a class="btn btn-primary" href="#/about">查看题库说明</a></div></section>' +
         renderPapers(params, '/');
     }
+    const formulaWords = EXAM_IS_ZK ? ['圆', '全等三角形', '平行四边形'] : ['基本不等式', '导数', '圆锥曲线'];
+    const formulaHint = '<div class="hero-formula-hint"><span class="hint-label">公式示例</span>' +
+      formulaWords.map(w => '<span class="hint-word">' + esc(w) + '</span>').join('<i>·</i>') + '</div>';
     const html = '<section class="hero"><div class="container hero-inner">' +
       '<div class="hero-copy">' + accountLinks() +
       homeIntro(META.paperCount, Q.length) +
-      '<div class="hero-formula-hint"><span class="hint-label">公式示例</span>' + mathText('x^2-4x+3=0') + '<i>·</i>' + mathText('\\sin x') + '<span>的周期</span><i>·</i>' + mathText('\\dfrac{x^2}{4}+\\dfrac{y^2}{3}=1') + '</div>' +
+      formulaHint +
       homeHotLinks() +
       '<div class="hero-stats">' +
       '<div class="hero-stat"><b>' + fmt(Q.length) + '</b><span>道真题</span></div>' +
