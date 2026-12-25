@@ -399,7 +399,7 @@
   }
   const EXAM = window.__EXAM;
   const EXAM_IS_ZK = EXAM === 'zhongkao';
-  const HOT_TERMS_GK = ['导数大题', '离心率问题', '解三角形大题', '二项式系数与项的系数', '空间角：异面直线角、线面角、二面角', '错位相减求和', '极值点偏移问题', '基本不等式求最值'];
+  const HOT_TERMS_GK = ['导数大题', '指对同构法', '离心率问题', '解三角形大题', '二项式系数与项的系数', '空间角：异面直线角、线面角、二面角', '错位相减求和', '极值点偏移问题', '基本不等式求最值'];
   const HOT_TERMS_ZK = ['二次函数图象与性质', '切线的性质与判定', '相似三角形的判定与性质', '全等三角形的判定', '垂径定理', '解直角三角形应用', '一元二次方程根的判别式', '概率与树状图法'];
   const HOT_TERMS = EXAM_IS_ZK ? HOT_TERMS_ZK : HOT_TERMS_GK;
   /* 站点文案随题库切换；高考保持原文案不变 */
@@ -645,7 +645,9 @@
     { id: '常见高考大题题型', en: 'Exam Problem Types', color: '#d0523a', soft: '#fbe3dc', glyph: '✦', desc: '按解答题题型归类的十大类：解三角形、三角函数、数列、立体几何、概率统计、解析几何、导数、函数、新定义与建模。', short: '大题',
       book: '跨教材综合', bookCh: '贯通五册教材的六大解答题题型与创新、建模问题' },
     { id: '选做与拓展', en: 'Extended Topics', color: '#7a6a5c', soft: '#eee8e1', glyph: '✧', desc: '极坐标与参数方程、不等式选讲、程序框图、矩阵与行列式、数学文化。', short: '拓展',
-      book: '跨教材综合', bookCh: '旧课标选考内容，现行教材已不设' }
+      book: '跨教材综合', bookCh: '旧课标选考内容，现行教材已不设' },
+    { id: '解题方法', en: 'Problem-Solving Methods', color: '#2f6f6a', soft: '#dcefed', glyph: '✎', desc: '按解题方法归类的高频技法：指对同构、必要性探路、隐零点代换、切线放缩、极点极线、齐次化、点差法、数学归纳、洛必达法则等。', short: '方法',
+      book: '跨教材综合', bookCh: '贯通各模块的解题方法专题（同题可同时带方法标签与知识点标签）' }
   ];
   /* 人教A版（2019）教材册次，用于把 12 大模块按教材归类展示 */
   const BOOKS_GK = [
@@ -752,6 +754,12 @@
     q._ch = EXAM_IS_ZK ? zkDisplayChapter(primary) : (chapterMap.has(primary.chapter) ? primary.chapter : '选做与拓展');
   });
 
+  /* 浏览某模块「全部题目」时用的题目集合：方法模块按「带方法标签的题」统计（一题可属多个方法） */
+  function chapterBrowseQs(chapter) {
+    if (chapter === '解题方法') return [...(chapterAllQs.get(chapter) || new Set())];
+    return chapterPrimaryQs.get(chapter) || [];
+  }
+
   function paperRank(p) {
     const s = p.shortName;
     if (/全国 I 卷/.test(s)) return 1;
@@ -801,14 +809,19 @@
 
   const chapterStats = new Map(CHAPTERS.map(c => {
     const qs = chapterPrimaryQs.get(c.id);
+    const all = chapterAllQs.get(c.id) || new Set();
+    const useAll = c.id === '解题方法';
+    const list = useAll ? [...all] : qs;
     return [c.id, {
-      count: qs.length,
-      avg: qs.length ? qs.reduce((s, q) => s + q.stars, 0) / qs.length : 0,
+      count: list.length,
+      avg: list.length ? list.reduce((s, q) => s + q.stars, 0) / list.length : 0,
       topics: topicsByChapter.get(c.id) || []
     }];
   }));
 
   const totalStarsAvg = Q.length ? Q.reduce((s, q) => s + q.stars, 0) / Q.length : null;
+  /* 「解题方法」模块：带方法标签的题目数（一题可属多个方法，故按题去重） */
+  const methodTagCount = (chapterAllQs.get('解题方法') || new Set()).size;
 
   /* ---------------------------------------------------------- 最近与组卷 */
   function readArray(key) {
@@ -1998,7 +2011,7 @@
     if (window[key]) return window[key];
     const src = EXAM_IS_ZK ? 'data/bank_zk.js' : 'data/bank.js';
     const s = document.createElement('script');
-    s.src = src + '?v=20261225-1350';
+    s.src = src + '?v=20261225-1445';
     if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
       await new Promise((resolve, reject) => {
         s.onload = resolve;
@@ -2140,14 +2153,15 @@
   /* ====================================================================== 首页 */
   function renderConstellation() {
     const W = 480, H = 430, cx = 240, cy = 215, R = 152;
+    const step = 360 / Math.max(1, CHAPTERS.length);
     const nodes = CHAPTERS.map((c, i) => {
-      const ang = (-90 + i * 30) * Math.PI / 180;
+      const ang = (-90 + i * step) * Math.PI / 180;
       const x = cx + R * Math.cos(ang);
       const y = cy + R * Math.sin(ang);
       return { c, x, y, i };
     });
     const maxCount = Math.max(...CHAPTERS.map(c => (chapterStats.get(c.id) || {}).count || 0));
-    let svg = '<svg class="constellation" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (EXAM_IS_ZK ? '初中知识模块星图' : '十二大知识模块星图') + '">';
+    let svg = '<svg class="constellation" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (EXAM_IS_ZK ? '初中知识模块星图' : CHAPTERS.length + '大知识模块星图') + '">';
     svg += '<defs><radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f3c46c" stop-opacity=".28"/><stop offset="100%" stop-color="#f3c46c" stop-opacity="0"/></radialGradient></defs>';
     svg += '<circle cx="' + cx + '" cy="' + cy + '" r="176" fill="url(#cg)"/>';
     svg += '<circle class="orbit" cx="' + cx + '" cy="' + cy + '" r="' + R + '"/>';
@@ -2172,7 +2186,7 @@
       const r = 7.5 + 5 * (maxCount ? st.count / maxCount : 0);
       const href = '#/knowledge?chapter=' + encodeURIComponent(n.c.id);
       // 标签沿半径方向放在节点外侧，按方位决定左右对齐与上下顺序，避免压住节点
-      const ang = (-90 + n.i * 30) * Math.PI / 180;
+      const ang = (-90 + n.i * step) * Math.PI / 180;
       const ux = Math.cos(ang), uy = Math.sin(ang);
       const dist = r + 14;
       const ax = n.x + ux * dist, ay = n.y + uy * dist;
@@ -2324,7 +2338,7 @@
     const typeFilter = params.get('type') || 'all';
     const sort = params.get('sort') || 'year-desc';
     let main = '';
-    const baseQs = topic === '__all' ? (chapterPrimaryQs.get(chapter) || []) : Q.filter(q => q.keywords.some(k => k.name === topic));
+    const baseQs = topic === '__all' ? chapterBrowseQs(chapter) : Q.filter(q => q.keywords.some(k => k.name === topic));
     const filtered = filterQuestions(baseQs, yearFilter, typeFilter, sort);
     const avg = baseQs.length ? baseQs.reduce((s, q) => s + q.stars, 0) / baseQs.length : 0;
     const yearOpts = ['<option value="all">全部年份</option>'].concat(years.slice().reverse().map(y => '<option value="' + y + '"' + (String(yearFilter) === String(y) ? ' selected' : '') + '>' + y + ' 年</option>')).join('');
@@ -2334,7 +2348,7 @@
     const visible = filtered.slice(0, limit);
     const solved = baseQs.filter(q => q.solution).length;
     if (topic === '__all') {
-      main += '<div class="k-hero"><h2>' + esc(chapter) + ' · 全部题目</h2><p>按主知识点归类，跨模块综合题只计一次。</p>' +
+      main += '<div class="k-hero"><h2>' + esc(chapter) + ' · 全部题目</h2><p>' + (chapter === '解题方法' ? '按解题方法归类，同一道题可以同时属于多个方法。' : '按主知识点归类，跨模块综合题只计一次。') + '</p>' +
         '<div class="k-hero-stats"><span>共 ' + fmt(baseQs.length) + ' 题</span><span>平均难度 ' + avg.toFixed(1) +
         ' 星</span><span>' + fmt(solved) + ' 题附解析</span></div></div>';
     } else {
@@ -2418,8 +2432,8 @@
 
   function renderBookDirectory(state, params) {
     const intro = '<div class="k-hero" style="--ch:#dfa84f;--ch-soft:#f6ecd8">' +
-      '<div class="k-hero-top"><span class="k-glyph">✦</span><h2>十二大模块，按人教A版教材分类</h2></div>' +
-      '<p>按人教A版（2019）教材分类，跨册模块可重复归类。</p><div class="k-hero-stats">' +
+      '<div class="k-hero-top"><span class="k-glyph">✦</span><h2>十二大知识模块 + 解题方法，按人教A版教材分类</h2></div>' +
+      '<p>按人教A版（2019）教材分类，跨册模块可重复归类；「解题方法」为站点新增，按解法归类（同题可带多个方法）。</p><div class="k-hero-stats">' +
       '<div><b>' + CHAPTERS.length + '</b><span>知识模块</span></div><span class="vline"></span>' +
       '<div><b>' + BOOKS.length + '</b><span>教材册次</span></div><span class="vline"></span>' +
       '<div><b>' + topicList.length + '</b><span>细分知识点</span></div><span class="vline"></span>' +
@@ -2490,7 +2504,7 @@
         const no = document.querySelector('[data-action="k-more"]');
         const shown = parseInt(no.dataset.shown, 10) + 12;
         const total = parseInt(no.dataset.total, 10);
-        const baseQs = dataEl.dataset.topic === '__all' ? (chapterPrimaryQs.get(dataEl.dataset.chapter) || []) : Q.filter(q => q.keywords.some(k => k.name === dataEl.dataset.topic));
+        const baseQs = dataEl.dataset.topic === '__all' ? chapterBrowseQs(dataEl.dataset.chapter) : Q.filter(q => q.keywords.some(k => k.name === dataEl.dataset.topic));
         const arr = filterQuestions(baseQs, dataEl.dataset.baseYear, dataEl.dataset.baseType, dataEl.dataset.baseSort);
         wrap.innerHTML = questionList(arr.slice(0, shown));
         if (shown >= total) no.parentElement.remove();
@@ -2794,7 +2808,7 @@
 
       '<div class="about-card" id="star"><h2>难度星级怎么来的</h2><p>高考没有公开的“官方题目难度系数”。本站的 ⭐ 是<strong>站内估算的参考值</strong>，不是实测得分率，也不代表命题方观点。</p><p>估算时综合了这些信号：题型（单选/多选/填空/解答）、题号位置、题干小问数量、解析文本长度、知识模块（如「导数大题」「直线与圆锥曲线综合」「外接球、内切球」会加权）、以及是否选做题。最后按全库相对排序分成 5 档：</p><ul><li>⭐ 很容易：约前 13% 的基础题，一般一步计算或直接套用一个概念；</li><li>⭐⭐ 较容易：约 27%，需要两步左右推理；</li><li>⭐⭐⭐ 中等：约 32%，需要组合两三个知识点；</li><li>⭐⭐⭐⭐ 较难：约 20%，多见于小题压轴或解答题后段；</li><li>⭐⭐⭐⭐⭐ 极其困难：约 8%，多为导数压轴、圆锥曲线综合或新定义题。</li></ul><p>因此同一道题在不同人眼里的体感难度可能差一星，这是正常的。你可以把它当作刷题顺序的粗略路标，而不是绝对标尺。</p></div>' +
 
-      '<div class="about-card" id="keywords"><h2>题型标签与知识点怎么标</h2><p>每道题的标签由程序按 12 个模块、132 个细标签自动标注，其中 114 个标签来自高考题型清单，另有 18 个为站点补充的细化标签（如「指对幂运算」「综合应用」）。标注时以题干与选项为主要证据，解答过程只在该题所属模块已被题干激活时作为补充证据，避免解析里顺手用了某个方法就把整题误标过去。每道题可同时带 1—8 个标签。</p><p>题目的<strong>主标签</strong>取命中权重最高者，用于十二大模块的计数；其余标签作为跨模块关联，因此各标签题数之和会大于总题数。解答题会根据题型额外给出「常见高考大题题型」标签（如「解三角形大题」「导数大题」），选择/填空中的创新情境会给出「新定义/创新题」。</p><p>自动标注难免有偏差：如果你发现明显不贴切的标注，可以把它当作重新判断题目本质的练习，也欢迎在本地修改 <code>tools/taxonomy.py</code> 的规则，再运行 <code>python tools/build_bank.py</code> 重建数据。可用 <code>python tools/taxonomy.py audit --tag 标签名 --n 10</code> 逐条抽查。</p></div>' +
+      '<div class="about-card" id="keywords"><h2>题型标签与知识点怎么标</h2><p>每道题的标签由程序按 12 个知识模块、132 个细标签自动标注，其中 114 个标签来自高考题型清单，另有 18 个为站点补充的细化标签（如「指对幂运算」「综合应用」）。标注时以题干与选项为主要证据，解答过程只在该题所属模块已被题干激活时作为补充证据，避免解析里顺手用了某个方法就把整题误标过去。每道题可同时带 1—8 个标签。</p><p>题目的<strong>主标签</strong>取命中权重最高者，用于十二大模块的计数；其余标签作为跨模块关联，因此各标签题数之和会大于总题数。解答题会根据题型额外给出「常见高考大题题型」标签（如「解三角形大题」「导数大题」），选择/填空中的创新情境会给出「新定义/创新题」。</p><p>另外，面向高中常用解法新增了第 13 个模块<strong>「解题方法」</strong>（43 个方法标签）：指对同构法、必要性探路、泰勒展开式放缩、隐零点代换法、切线放缩法、拐点偏移、琴生不等式、拉格朗日中值定理、仿射变换、极点极线法、蝴蝶定理法、定比点差法、齐次化/手电筒模型、点差法、参数方程法、极坐标法、裂项放缩法、迭代法、极化恒等式、非对称结构处理法、分离参数法(分离参变量)、虚设零点法、对数分离法、三角放缩、零点差专题、三次导函数应用、叉积法求面积、对称被破韦达相除、对偶特征对称代换、线上动点不忘三角、距离面积化斜为直、切线定角等根破招、通项比较法、延迟放缩、倒序相加/乘、取对数转化、数学归纳法、极端原则、模式识别择优定法、设而不求整体代换、端点效应、极值点偏移、洛必达法则。它们与知识点标签并列显示（挂在该题标签末尾），不参与主标签计数；当前共 <b>' + methodTagCount + '</b> 道题命中，可由 <code>tools/method_tags.py</code> 的规则重新生成。</p><p>自动标注难免有偏差：如果你发现明显不贴切的标注，可以把它当作重新判断题目本质的练习，也欢迎在本地修改 <code>tools/taxonomy.py</code> 的规则，再运行 <code>python tools/build_bank.py</code> 重建数据。可用 <code>python tools/taxonomy.py audit --tag 标签名 --n 10</code> 逐条抽查。</p></div>' +
 
       '<div class="about-card" id="license"><h2>许可与署名</h2><p>原 LaTeX 项目除另有注明外采用 <strong>CC BY-SA 4.0</strong> 许可。本站的数据加工部分（结构化、关键词、星级、页面呈现）同样按 CC BY-SA 4.0 共享；转载或再分发时请保留署名、注明修改，并以相同方式共享。</p><p><span class="license-badge">CC BY-SA 4.0</span><span class="license-badge">署名 · 注明修改 · 相同方式共享</span></p>' +
       '<div class="citation"><strong>MLA 格式引用（原数据项目）</strong>DxAThing, editor. <em>Gaokao-Math-Problems-Compilation: Open-Source LaTeX &amp; TikZ Corpus for China Gaokao Math Exams (1952–2026)</em>. GitHub, 2026, github.com/DxAThing/Gaokao-Math-Problems-Compilation.<br><br>deekur. <em>gaokaomath: 历年高考数学真题, 1952–2026</em>. GitHub, 2026, github.com/deekur/gaokaomath.</div>' +
