@@ -2610,10 +2610,16 @@ body.pdf-transfer .pdf-result-panel { box-shadow: 0 8px 32px rgba(4, 10, 22, .12
 .wechat-copy-status:empty { margin: 0; }
 
 /* 登录和站长统计 */
-body.hgs-locked { padding:0!important; background:#0f192c; }
+body.hgs-locked { padding:0!important; background:#060c18; }
 body.hgs-locked > :not(#accountGate) { display:none!important; }
 .hgs-login { min-height:100vh; min-height:100dvh; display:grid; place-items:center; padding:24px 16px;
-  background:radial-gradient(ellipse at top,#253d63 0,transparent 70%),#0f192c; }
+  background-color:#060c18;
+  background-image:linear-gradient(180deg,rgba(3,8,16,.5) 0%,rgba(3,8,16,.22) 42%,rgba(3,8,16,.42) 100%),url("../wechat-galaxy-20261225.jpg");
+  background-size:cover; background-position:center 46%; background-repeat:no-repeat; }
+/* 竖屏手机：放大取景，让星系斜带从登录卡片两侧露出 */
+@media (max-width:760px) and (orientation:portrait) {
+  .hgs-login { background-size:auto 138%; background-position:center 34%; }
+}
 .hgs-login[hidden], .hgs-card [hidden] { display:none!important; }
 .hgs-card { width:min(100%,420px); background:#fffef9; color:#171f32; border:0; border-radius:20px;
   padding:clamp(20px,5vw,36px); box-shadow:0 18px 70px #02081942; font-size:15px; line-height:1.6; }
