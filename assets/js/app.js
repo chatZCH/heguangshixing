@@ -218,10 +218,12 @@
      则用户第一次输入昵称 / 点击 / 触摸时立即开始。登录后不重建音频。 */
   function startBgm() {
     if (window.__bgmAudio) return;
-    const KEY = 'hgs.bgm.muted';
+    /* 默认「音乐开」：只有用户主动点过「音乐关」才保持关闭。
+       旧键 hgs.bgm.muted 不再读取（避免历史测试留下的关闭标记把默认状态带偏）。 */
+    const KEY = 'hgs.bgm.off';
     let muted = false;
     try { muted = localStorage.getItem(KEY) === '1'; } catch (e) {}
-    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20261225-1725');
+    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20261225-1735');
     audio.loop = true;
     audio.preload = 'auto';
     audio.volume = 0.55;
@@ -229,15 +231,16 @@
     let btn = null;
     function paint() {
       if (!btn) return;
-      const playing = !audio.paused;
-      btn.classList.toggle('is-playing', playing && !muted);
-      btn.setAttribute('aria-pressed', playing && !muted ? 'true' : 'false');
-      btn.setAttribute('aria-label', playing && !muted ? '暂停背景音乐' : '播放背景音乐');
-      btn.title = playing && !muted ? '暂停背景音乐' : '播放背景音乐';
-      btn.innerHTML = (playing && !muted
+      /* 按钮显示的是「用户想要的状态」：默认开；等待手势起播时也算开 */
+      const on = !muted;
+      btn.classList.toggle('is-playing', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? '暂停背景音乐' : '播放背景音乐');
+      btn.title = on ? '暂停背景音乐' : '播放背景音乐';
+      btn.innerHTML = (on
         ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>'
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg>') +
-        '<span>' + (playing && !muted ? '音乐开' : '音乐关') + '</span>';
+        '<span>' + (on ? '音乐开' : '音乐关') + '</span>';
     }
     function tryPlay() {
       if (muted) { paint(); return; }
@@ -253,7 +256,7 @@
       btn.type = 'button';
       btn.className = 'bgm-toggle';
       btn.addEventListener('click', () => {
-        if (!audio.paused && !muted) {
+        if (!muted) {
           muted = true;
           audio.pause();
           try { localStorage.setItem(KEY, '1'); } catch (e) {}
@@ -2027,7 +2030,7 @@
     if (window[key]) return window[key];
     const src = EXAM_IS_ZK ? 'data/bank_zk.js' : 'data/bank.js';
     const s = document.createElement('script');
-    s.src = src + '?v=20261225-1725';
+    s.src = src + '?v=20261225-1735';
     if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
       await new Promise((resolve, reject) => {
         s.onload = resolve;
