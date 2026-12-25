@@ -1901,12 +1901,12 @@
   }
 
   // 同版本复用浏览器缓存。通过流读取已解压字节，避免拿压缩后的 Content-Length 计算错误百分比。
-  async function injectGateBank(progress, retry) {
+  async function injectGateBank(progress, retry, onBytes) {
     const key = EXAM_IS_ZK ? 'MATHBANK_ZK' : 'MATHBANK';
     if (window[key]) return window[key];
     const src = EXAM_IS_ZK ? 'data/bank_zk.js' : 'data/bank.js';
     const s = document.createElement('script');
-    s.src = src + '?v=20261225-1120';
+    s.src = src + '?v=20261225-1115';
     if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
       await new Promise((resolve, reject) => {
         s.onload = resolve;
@@ -1937,10 +1937,12 @@
           bytes += value.byteLength;
           source += decoder.decode(value, { stream: true });
           progress.textContent = '已读取 ' + fmt(Math.ceil(bytes / 1024)) + ' KB';
+          if (onBytes) onBytes(bytes);
         }
         source += decoder.decode();
       } else {
         source = await res.text();
+        if (onBytes) { try { onBytes(new TextEncoder().encode(source).length); } catch (e) { onBytes(source.length); } }
       }
       // 两份静态文件都是 window.变量 = JSON，直接解析数据，不执行下载的代码。
       const bank = JSON.parse(source.slice(source.indexOf('{'), source.lastIndexOf('}') + 1));
@@ -1957,11 +1959,23 @@
     const label = transfer ? '正在准备试卷下载' : '正在读取' + gateMeta(EXAM).name + '题库';
     const progress = document.createElement('div');
     progress.className = 'bank-progress';
-    progress.innerHTML = '<span id="bankStatus" role="status"></span> <span id="bankBytes"></span> ' +
+    progress.innerHTML = '<div class="bank-bar-row"><div class="bank-bar" role="progressbar" aria-label="题库加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bankBarFill"></i></div><span id="bankPct" aria-hidden="true">0%</span></div>' +
+      '<span id="bankStatus" role="status"></span> <span id="bankBytes"></span> ' +
       '<button type="button" class="btn btn-primary" id="bankRetry" hidden>重新加载</button>';
     const notice = progress.querySelector('#bankStatus');
     const bytes = progress.querySelector('#bankBytes');
     const retry = progress.querySelector('#bankRetry');
+    const barFill = progress.querySelector('#bankBarFill');
+    const barEl = progress.querySelector('.bank-bar');
+    const pctEl = progress.querySelector('#bankPct');
+    // 首次进入时的加载进度：题库文件解压后的总字节数（更新 data/bank.js / data/bank_zk.js 后需同步修改）
+    const totalBytes = (EXAM_IS_ZK ? 1297389 : 5206142);
+    function setPct(pct) {
+      pct = Math.max(0, Math.min(100, Math.round(pct)));
+      if (barFill) barFill.style.width = pct + '%';
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (barEl) barEl.setAttribute('aria-valuenow', String(pct));
+    }
     let failed = false, retrying = false;
     function showCatalog() {
       const {path, params, frag} = parseHash();
@@ -2002,9 +2016,14 @@
     for (;;) {
       retry.hidden = true;
       bytes.textContent = '';
-      const results = await Promise.allSettled([injectGateBank(bytes, retrying), ...bankModules(EXAM)]);
+      setPct(0);
+      const results = await Promise.allSettled([injectGateBank(bytes, retrying, function (got) {
+        if (totalBytes > 0) setPct(Math.min(99, got / totalBytes * 100));
+      }), ...bankModules(EXAM)]);
       if (results.every(job => job.status === 'fulfilled')) {
+        setPct(100);
         window.removeEventListener('hashchange', showCatalog);
+        await new Promise(resolve => setTimeout(resolve, 320));
         return results[0].value;
       }
       failed = retrying = true;

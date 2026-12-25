@@ -289,6 +289,10 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .bank-start .hero-hot { margin-top: 20px; }
 #bankRetry[hidden] { display: none; }
 #bankBytes { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bank-bar-row { display: flex; align-items: center; gap: 10px; max-width: 520px; margin: 14px 0 6px; }
+.bank-bar { position: relative; flex: 1 1 auto; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.bank-bar > i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--gold), var(--gold-2)); transition: width .18s ease-out; }
+#bankPct { flex: 0 0 auto; min-width: 42px; text-align: right; font-family: var(--font-num); font-size: 13.5px; color: var(--gold-2); font-variant-numeric: tabular-nums; }
 body.gate-locked .bank-start { background-image: radial-gradient(ellipse at top, #1e395b, #080e19 72%); }
 .hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 40px; align-items: center; }
 .hero-copy { max-width: 650px; }
