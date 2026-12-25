@@ -6607,7 +6607,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/nanchong/questions/q01.png]]",
       "options": [],
       "answer": "C",
-      "solution": "",
+      "solution": "逐项判断：A 中 \\(2a+a=3a\\ne 3\\)，错误；B 中 \\(2a-a=a\\ne 2\\)，错误；C 中 \\(2a\\cdot a=2a^{2}\\)，正确；D 中 \\(2a\\div a=2\\ne 2a\\)，错误．故选 C．",
       "paperTitle": "2025年四川省南充中考数学试卷",
       "paperShort": "南充中考",
       "tags": [
@@ -6639,7 +6639,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/nanchong/questions/q02.png]]",
       "options": [],
       "answer": "D",
-      "solution": "",
+      "solution": "三角板是直角三角形，斜边落在直线 \\(l\\) 上，故它的三个内角为 \\(90^{\\circ}\\)、\\(60^{\\circ}\\)、\\(30^{\\circ}\\)．图中 \\(\\angle\\alpha\\) 与含 \\(30^{\\circ}\\) 的那个内角互为邻补角，所以 \\(\\alpha=180^{\\circ}-30^{\\circ}=150^{\\circ}\\)．故选 D．",
       "paperTitle": "2025年四川省南充中考数学试卷",
       "paperShort": "南充中考",
       "tags": [
@@ -6671,7 +6671,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/nanchong/questions/q03.png]]",
       "options": [],
       "answer": "B",
-      "solution": "",
+      "solution": "由题意，导弹平均速度为 \\(25\\times 340=8500\\) 米/秒．\\(8500=8.5\\times 10^{3}\\)，故选 B．",
       "paperTitle": "2025年四川省南充中考数学试卷",
       "paperShort": "南充中考",
       "tags": [
@@ -6703,7 +6703,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/nanchong/questions/q04.png]]",
       "options": [],
       "answer": "C",
-      "solution": "",
+      "solution": "表中人数最多的是 \\(11\\) 个这一组（\\(8\\) 人），故这 \\(20\\) 名男生引体向上个数的众数是 \\(11\\)．（人数合计 \\(2+5+8+3+2=20\\)，与题设相符．）故选 C．",
       "paperTitle": "2025年四川省南充中考数学试卷",
       "paperShort": "南充中考",
       "tags": [
@@ -6739,7 +6739,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/nanchong/questions/q05.png]]",
       "options": [],
       "answer": "A",
-      "solution": "",
+      "solution": "设物体共有 \\(N\\) 个．每 \\(3\\) 个一数，数了 \\(x\\) 次余 \\(2\\) 个，故 \\(N=3x+2\\)；每 \\(5\\) 个一数，数了 \\(y\\) 次余 \\(3\\) 个，故 \\(N=5y+3\\)．同一批物体个数相等，得 \\(3x+2=5y+3\\)．故选 A．",
       "paperTitle": "2025年四川省南充中考数学试卷",
       "paperShort": "南充中考",
       "tags": [
@@ -6771,7 +6771,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/nanchong/questions/q06.png]]",
       "options": [],
       "answer": "D",
-      "solution": "",
+      "solution": "圆的直径为 \\(1\\)，周长为 \\(\\pi\\)．圆沿数轴向右滚动一周，点 \\(A\\) 前进的距离等于周长 \\(\\pi\\)．点 \\(A'\\) 对应的数是 \\(2\\)，所以 \\(A\\) 对应的数是 \\(2-\\pi\\)．故选 D．",
       "paperTitle": "2025年四川省南充中考数学试卷",
       "paperShort": "南充中考",
       "tags": [
@@ -6803,7 +6803,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/nanchong/questions/q07.png]]",
       "options": [],
       "answer": "B",
-      "solution": "",
+      "solution": "正六边形边长为 \\(2\\)，则其相对两顶点间距离（即外接圆直径）为 \\(4\\)，上下两边之间的距离为 \\(2\\times 2\\sin 60^{\\circ}=2\\sqrt{3}\\)．矩形恰好夹住正六边形的左右两个顶点和上下两边，故矩形的长、宽分别为 \\(4\\) 和 \\(2\\sqrt{3}\\)，面积 \\(S=4\\times 2\\sqrt{3}=8\\sqrt{3}\\)．故选 B．",
       "paperTitle": "2025年四川省南充中考数学试卷",
       "paperShort": "南充中考",
       "tags": [
@@ -6835,7 +6835,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/nanchong/questions/q08.png]]",
       "options": [],
       "answer": "D",
-      "solution": "",
+      "solution": "由 \\(\\dfrac{a}{bc}=\\dfrac{b}{ac}=\\dfrac{c}{ab}=2\\) 得 \\(a=2bc\\)，\\(b=2ac\\)，\\(c=2ab\\)．三式相乘：\\(abc=8a^{2}b^{2}c^{2}\\)，因 \\(abc\\ne 0\\)，故 \\(abc=\\dfrac18\\)．又 \\(a^{2}=a\\cdot 2bc=2abc=\\dfrac14\\)，同理 \\(b^{2}=c^{2}=\\dfrac14\\)．所以 \\(\\dfrac{a^{2}+b^{2}+c^{2}}{abc}=\\dfrac{\\frac34}{\\frac18}=6\\)．故选 D．",
       "paperTitle": "2025年四川省南充中考数学试卷",
       "paperShort": "南充中考",
       "tags": [
@@ -6867,7 +6867,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/nanchong/questions/q09.png]]",
       "options": [],
       "answer": "C",
-      "solution": "",
+      "solution": "设 \\(\\odot O\\) 的半径为 \\(r\\)．由 \\(AD\\perp AB\\) 知 \\(AD\\) 与 \\(\\odot O\\) 相切于 \\(A\\)．因 \\(AE\\perp OD\\) 于 \\(E\\)，而 \\(A\\)、\\(E\\)、\\(F\\) 三点共线且 \\(A\\)、\\(F\\) 在圆上，故 \\(OE\\) 垂直平分弦 \\(AF\\)，即 \\(E\\) 为 \\(AF\\) 中点，且 \\(\\angle AOF=2\\angle AOD\\)．设 \\(\\angle AOD=\\theta\\)，则 \\(\\angle BOC=180^{\\circ}-\\theta\\)．因 \\(F\\) 是弧 \\(BC\\) 的中点，\\(\\angle COF=\\dfrac{180^{\\circ}-\\theta}{2}\\)，于是 \\(\\angle AOF=\\theta+\\dfrac{180^{\\circ}-\\theta}{2}\\)．由 \\(2\\theta=\\theta+\\dfrac{180^{\\circ}-\\theta}{2}\\) 解得 \\(\\theta=60^{\\circ}\\)．在 \\(\\mathrm{Rt}\\triangle OAD\\) 中 \\(OD=\\dfrac{OA}{\\cos 60^{\\circ}}=2r\\)，故 \\(CD=OD-OC=2r-r=r=4\\)，即 \\(r=4\\)．以 \\(O\\) 为原点、\\(AB\\) 所在直线为 \\(x\\) 轴建系：\\(A(4,0)\\)，\\(B(-4,0)\\)，\\(OD\\) 与 \\(x\\) 轴正方向成 \\(60^{\\circ}\\)，\\(OE=OA\\cos 60^{\\circ}=2\\)，得 \\(E(1,\\sqrt3)\\)；\\(\\angle AOF=120^{\\circ}\\)，得 \\(F(-2,2\\sqrt3)\\)．作 \\(E\\) 关于 \\(x\\) 轴的对称点 \\(E'(1,-\\sqrt3)\\)，则对 \\(AB\\) 上任一点 \\(P\\) 有 \\(PE=PE'\\)，故 \\(PE+PF=PE'+PF\\ge E'F=\\sqrt{(1+2)^{2}+(-\\sqrt3-2\\sqrt3)^{2}}=\\sqrt{9+27}=6\\)．当 \\(P\\) 为 \\(E'F\\) 与 \\(AB\\) 的交点（即原点 \\(O\\)）时取等号，故最小值为 \\(6\\)．故选 C．",
       "paperTitle": "2025年四川省南充中考数学试卷",
       "paperShort": "南充中考",
       "tags": [
@@ -6903,7 +6903,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/nanchong/questions/q10.png]]",
       "options": [],
       "answer": "A",
-      "solution": "",
+      "solution": "图象关于 \\(y\\) 轴对称，故为偶函数，只需先看 \\(x\\ge 0\\)：\\(0\\le x\\le 2\\) 时 \\(y=x^{2}-2x=(x-1)^{2}-1\\)；\\(x>2\\) 时 \\(y=2x-4\\) 是从 \\((2,0)\\) 出发的射线．设直线 \\(l:y=x+b\\)．右边：射线段 \\(2x-4=x+b\\) 得 \\(x=b+4>2\\)，即 \\(b>-2\\) 时恰有 \\(1\\) 个交点；抛物线段 \\(x^{2}-2x=x+b\\) 即 \\(x^{2}-3x-b=0\\)，两根 \\(x=\\dfrac{3\\pm\\sqrt{9+4b}}{2}\\)，当 \\(-\\dfrac14<b<0\\) 时小根在 \\((0,1)\\)、大根大于 \\(2\\)（舍），得 \\(1\\) 个交点．左边由对称性：射线段 \\(-2x-4=x+b\\) 得 \\(x=-\\dfrac{b+4}{3}<-2\\)，需 \\(b>2\\)，本范围不相交；抛物线段 \\(x^{2}+2x=x+b\\) 即 \\(x^{2}+x-b=0\\)，两根 \\(x=\\dfrac{-1\\pm\\sqrt{1+4b}}{2}\\)，当 \\(-\\dfrac14<b<0\\) 时都在 \\((-1,0)\\)，得 \\(2\\) 个交点．合计 \\(1+1+2=4\\) 个．端点验算：\\(b=-\\dfrac14\\) 时左弧相切，共 \\(3\\) 个交点；\\(b=0\\) 时交于 \\(x=-1,0,4\\)，共 \\(3\\) 个；\\(b>0\\) 或 \\(b<-\\dfrac14\\) 时都不足 \\(4\\) 个．故 \\(-\\dfrac14<b<0\\)，选 A．",
       "paperTitle": "2025年四川省南充中考数学试卷",
       "paperShort": "南充中考",
       "tags": [
@@ -6935,7 +6935,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/nanchong/questions/q11.png]]",
       "options": [],
       "answer": "\\(-3a\\)",
-      "solution": "",
+      "solution": "原式 \\(=a^{2}-3a-a^{2}=-3a\\)．",
       "paperTitle": "2025年四川省南充中考数学试卷",
       "paperShort": "南充中考",
       "tags": [
@@ -6967,7 +6967,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/nanchong/questions/q12.png]]",
       "options": [],
       "answer": "\\(\\frac{1}{3}\\)",
-      "solution": "",
+      "solution": "袋中共 \\(4+2=6\\) 个球，白球 \\(2\\) 个，摸到白球的概率为 \\(\\dfrac{2}{6}=\\dfrac13\\)．",
       "paperTitle": "2025年四川省南充中考数学试卷",
       "paperShort": "南充中考",
       "tags": [
@@ -6999,7 +6999,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/nanchong/questions/q13.png]]",
       "options": [],
       "answer": "\\(m\\le 3\\)",
-      "solution": "",
+      "solution": "由 \\(x-3>-1\\) 得 \\(x>2\\)；由 \\(-x<-m+1\\) 得 \\(x>m-1\\)．不等式组的解集是 \\(x>2\\)，故需 \\(m-1\\le 2\\)，即 \\(m\\le 3\\)．",
       "paperTitle": "2025年四川省南充中考数学试卷",
       "paperShort": "南充中考",
       "tags": [
@@ -7031,7 +7031,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/nanchong/questions/q14.png]]",
       "options": [],
       "answer": "\\(\\sqrt{3}\\)",
-      "solution": "",
+      "solution": "由作图知 \\(OD=OC=1\\)，\\(CD=OC=1\\)，故 \\(\\triangle OCD\\) 是等边三角形，\\(\\angle OCD=60^{\\circ}\\)．在 \\(\\mathrm{Rt}\\triangle OCE\\) 中，\\(\\angle COE=90^{\\circ}\\)，\\(\\angle OCE=60^{\\circ}\\)，\\(OC=1\\)，所以 \\(OE=OC\\cdot\\tan 60^{\\circ}=\\sqrt3\\)．",
       "paperTitle": "2025年四川省南充中考数学试卷",
       "paperShort": "南充中考",
       "tags": [
@@ -7067,7 +7067,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/nanchong/questions/q15.png]]",
       "options": [],
       "answer": "\\(-\\frac{5}{2}\\)",
-      "solution": "",
+      "solution": "两直线交点在 \\(y\\) 轴上，即 \\(x=0\\) 时两式相等：\\(m=n(-2)=-2n\\)，故 \\(\\dfrac{m}{n}=-2\\)．于是 \\(\\dfrac{n}{m}+\\dfrac{m}{n}=-\\dfrac12-2=-\\dfrac52\\)．",
       "paperTitle": "2025年四川省南充中考数学试卷",
       "paperShort": "南充中考",
       "tags": [
@@ -7099,7 +7099,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2025/nanchong/questions/q16.png]]",
       "options": [],
       "answer": "①③④",
-      "solution": "",
+      "solution": "设正方形边长为 \\(2\\)，以 \\(B\\) 为原点、\\(BC\\) 为 \\(x\\) 轴、\\(BA\\) 为 \\(y\\) 轴建系：\\(A(0,2)\\)，\\(C(2,0)\\)，\\(D(2,2)\\)．\\(\\angle ACB\\) 的两边方向分别为 \\(135^{\\circ}\\) 与 \\(180^{\\circ}\\)，其平分线方向为 \\(157.5^{\\circ}\\)，与 \\(AB\\)（\\(x=0\\)）交于 \\(E(0,\\,2-2\\sqrt2+2)\\) 即 \\(E(0,2(\\sqrt2-1))\\)．由旋转把 \\(C(2,0)\\) 转到 \\(A(0,2)\\)，把 \\(E\\) 绕 \\(B\\) 逆时针转 \\(90^{\\circ}\\) 得 \\(F(-2(\\sqrt2-1),0)\\)．① \\(\\overrightarrow{CM}=(-1-\\sqrt2,1)\\)，\\(\\overrightarrow{AF}=(-2(\\sqrt2-1),-2)\\)，数量积 \\((-1-\\sqrt2)(2-2\\sqrt2)+1\\times(-2)=2-2=0\\)，故 \\(CM\\perp AF\\)，①正确；② \\(CF=2+2(\\sqrt2-1)=2\\sqrt2\\)，而 \\(AF=\\sqrt{4(\\sqrt2-1)^{2}+4}=\\sqrt{16-8\\sqrt2}\\ne 2\\sqrt2\\)，②错误；③ \\(M=(1-\\sqrt2,1)\\)，\\(\\overrightarrow{MC}=(1+\\sqrt2,-1)\\)，\\(\\overrightarrow{MD}=(1+\\sqrt2,1)\\)，\\(\\cos\\angle CMD=\\dfrac{(1+\\sqrt2)^{2}-1}{(1+\\sqrt2)^{2}+1}=\\dfrac{2+2\\sqrt2}{4+2\\sqrt2}=\\dfrac{\\sqrt2}{2}\\)，故 \\(\\angle CMD=45^{\\circ}\\)，③正确；④ 直线 \\(DM\\) 与 \\(AC:x+y=2\\) 联立得 \\(N(2-\\sqrt2,\\sqrt2)\\)，则 \\(AN=\\sqrt{(2-\\sqrt2)^{2}+(\\sqrt2-2)^{2}}=2\\sqrt2-2\\)，\\(CN=\\sqrt{2+2}=2\\)，\\(\\dfrac{AN}{CN}=\\sqrt2-1\\)，④正确．故填 ①③④．",
       "paperTitle": "2025年四川省南充中考数学试卷",
       "paperShort": "南充中考",
       "tags": [
