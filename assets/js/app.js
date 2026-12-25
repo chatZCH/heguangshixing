@@ -223,7 +223,7 @@
     const KEY = 'hgs.bgm.off';
     let muted = false;
     try { muted = localStorage.getItem(KEY) === '1'; } catch (e) {}
-    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20261225-1735');
+    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20261225-1805');
     audio.loop = true;
     audio.preload = 'auto';
     audio.volume = 0.55;
@@ -2030,7 +2030,7 @@
     if (window[key]) return window[key];
     const src = EXAM_IS_ZK ? 'data/bank_zk.js' : 'data/bank.js';
     const s = document.createElement('script');
-    s.src = src + '?v=20261225-1735';
+    s.src = src + '?v=20261225-1805';
     if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
       await new Promise((resolve, reject) => {
         s.onload = resolve;
@@ -2436,7 +2436,11 @@
         return '<div class="zk-term"><h4>' + (term === '综合' ? '中考综合' : term + '册') + '</h4><div class="zk-unit-grid">' +
           units.map(u => renderKnowledgeBlock(u.id, state, params)).join('') + '</div></div>';
       }).join('');
-      return '<section class="zk-grade-group" id="k-grade-' + g.grade + '" data-grade="' + g.grade + '"><h3>' + g.label + '</h3>' + terms + '</section>';
+      const gUnits = ZK_GRADE_UNITS.filter(u => u.grade === g.grade && u.topics.some(name => topicStats.has(name)));
+      const gTopics = gUnits.reduce((n, u) => n + u.topics.filter(name => topicStats.has(name)).length, 0);
+      const termSub = gUnits.length ? gUnits.length + ' 个教材单元 · ' + gTopics + ' 个知识点' : '';
+      return '<section class="zk-grade-group" id="k-grade-' + g.grade + '" data-grade="' + g.grade + '"><h3>' + g.label + '</h3>' +
+        (termSub ? '<p class="zk-grade-sub">' + termSub + '</p>' : '') + terms + '</section>';
     });
     // 首页星图和旧链接仍可按初中知识领域浏览。
     const domains = [...knowledgeBlocks.keys()].filter(key => state.opened.includes(key) && knowledgeBlocks.get(key).chapter);

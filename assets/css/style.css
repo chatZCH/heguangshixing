@@ -2669,3 +2669,86 @@ body.hgs-locked > #bgmToggle { display:inline-flex!important; }
   .hgs-scroll td:nth-child(4)::before { content:"首次使用　"; }
   .hgs-scroll td:nth-child(5)::before { content:"最近活跃　"; }
 }
+
+
+/* ===== 小标题排版（参考「听你五个」题库页）：大号粗标题 + 灰色 › + 灰色小字副标题 ===== */
+.paper-archive .section-head h2,
+.section-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.paper-archive .section-head h2::after,
+.section-head h2::after {
+  content: "\203A";
+  flex: none;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: .74em;
+  line-height: 1;
+  color: var(--muted);
+  transform: translateY(-.06em);
+}
+.paper-archive .section-head p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  letter-spacing: .01em;
+  margin: 0;
+}
+
+/* 知识页册次标题：标题行 + 下方小字副标题 */
+.knowledge-panel .k-book-head.big {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+.knowledge-panel .k-book-head.big h3 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.knowledge-panel .k-book-head.big h3::after {
+  content: "\203A";
+  flex: none;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: .78em;
+  line-height: 1;
+  color: var(--muted);
+  transform: translateY(-.04em);
+}
+.knowledge-panel .k-book-desc {
+  color: var(--muted);
+  letter-spacing: .01em;
+}
+
+/* 中考年级标题：标题行 + 册次小字副标题 */
+.zk-grade-group > h3 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.zk-grade-group > h3::after {
+  content: "\203A";
+  flex: none;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: .78em;
+  line-height: 1;
+  color: var(--muted);
+  transform: translateY(-.04em);
+}
+.zk-grade-sub {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  letter-spacing: .01em;
+}
