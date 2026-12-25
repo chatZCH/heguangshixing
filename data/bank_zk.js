@@ -19077,7 +19077,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q1-stem.png]]",
       "options": [],
       "answer": "A",
-      "solution": "",
+      "solution": "四个数中 \\(3>0>\\dfrac19>-7\\)，最大的数是 \\(3\\)．故选 A．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19109,7 +19109,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q2-stem.png]]",
       "options": [],
       "answer": "D",
-      "solution": "",
+      "solution": "\\(3000\\) 亿 \\(=3000\\times 10^{8}=3\\times 10^{11}\\)．故选 D．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19141,7 +19141,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q3-stem.png]]",
       "options": [],
       "answer": "C",
-      "solution": "",
+      "solution": "A：\\((-3x)^{2}=9x^{2}\\ne -9x^{2}\\)，错；B：\\(7x+5x=12x\\ne 12x^{2}\\)，错；C：\\((x-3)^{2}=x^{2}-6x+9\\)，对；D：\\((x-2y)(x+2y)=x^{2}-4y^{2}\\ne x^{2}+4y^{2}\\)，错．故选 C．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19173,7 +19173,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q4-stem.png]]",
       "options": [],
       "answer": "C",
-      "solution": "",
+      "solution": "把 \\(33,27,34,40,26\\) 从小到大排：\\(26,27,33,34,40\\)，中间的数是 \\(33\\)，即中位数为 \\(33\\)．故选 C．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19205,7 +19205,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q5-stem.png]]",
       "options": [],
       "answer": "B",
-      "solution": "",
+      "solution": "平行四边形对角线互相平分，故 \\(OA=OC\\) 一定成立；对角线不一定相等（A 错）、不一定垂直（C 错），\\(\\angle ADC\\) 与 \\(\\angle BCD\\) 互补而不一定相等（D 错）．故选 B．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19237,7 +19237,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q6-stem.png]]",
       "options": [],
       "answer": "B",
-      "solution": "",
+      "solution": "6 张卡片中水果类有 \\(2\\) 张，抽中水果类卡片的概率为 \\(\\dfrac{2}{6}=\\dfrac13\\)．故选 B．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19269,7 +19269,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q7-stem.png]]",
       "options": [],
       "answer": "A",
-      "solution": "",
+      "solution": "设木长 \\(x\\) 尺．绳量木余 \\(4.5\\) 尺，故绳长为 \\(x+4.5\\)；绳对折量木，木还余 \\(1\\) 尺，即半绳长为 \\(x-1\\)，所以 \\(\\dfrac12(x+4.5)=x-1\\)．故选 A．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19301,7 +19301,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q8-stem.png]]",
       "options": [],
       "answer": "C",
-      "solution": "",
+      "solution": "把 \\(A(-3,0)\\) 代入 \\(y=ax^{2}+x-6\\)：\\(9a-3-6=0\\)，得 \\(a=1\\)，故 \\(y=x^{2}+x-6\\)．对称轴 \\(x=-\\dfrac12\\)（A 错）；顶点 \\(\\left(-\\dfrac12,-\\dfrac{25}{4}\\right)\\)（B 错）；令 \\(y=0\\) 得 \\(x=-3\\) 或 \\(2\\)，故 \\(B(2,0)\\)，\\(AB=2-(-3)=5\\)（C 对）；开口向上，在 \\(x<-\\dfrac12\\) 上 \\(y\\) 随 \\(x\\) 增大而减小，故 \\(x<-1\\) 时也递减（D 错）．故选 C．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19333,7 +19333,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q9-stem.png]]",
       "options": [],
       "answer": "\\(m(m-3)\\)",
-      "solution": "",
+      "solution": "提取公因式 \\(m\\)：\\(m^{2}-3m=m(m-3)\\)．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19365,7 +19365,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q10-stem.png]]",
       "options": [],
       "answer": "＞",
-      "solution": "",
+      "solution": "\\(k=6>0\\)，在各象限内 \\(y\\) 随 \\(x\\) 增大而减小；\\(-3<-1<0\\) 且两点同在第三象限，故 \\(y_1>y_2\\)．填 \\(>\\)．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19397,7 +19397,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q11-stem.png]]",
       "options": [],
       "answer": "3",
-      "solution": "",
+      "solution": "由 \\(\\triangle ABC\\cong\\triangle DEF\\) 得 \\(EF=BC=8\\)．\\(B,E,C,F\\) 依次共线，\\(CF=EF-EC=8-5=3\\)．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19429,7 +19429,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q12-stem.png]]",
       "options": [],
       "answer": "（−5，−1）",
-      "solution": "",
+      "solution": "关于 \\(y\\) 轴对称，纵坐标不变、横坐标变相反数：\\(P(5,-1)\\to(-5,-1)\\)．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19461,7 +19461,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q13-stem.png]]",
       "options": [],
       "answer": "\\(\\frac{2}{3}\\)",
-      "solution": "",
+      "solution": "由作图步骤知 \\(\\angle BDE=\\angle BAC\\)，故 \\(DE\\parallel AC\\)，\\(\\triangle BDE\\sim\\triangle BAC\\)．\\(\\triangle BDE\\) 与四边形 \\(ACED\\) 的面积比为 \\(4:21\\)，所以 \\(\\triangle BDE\\) 与 \\(\\triangle BAC\\) 的面积比为 \\(4:25\\)，相似比为 \\(2:5\\)，得 \\(\\dfrac{BE}{BC}=\\dfrac25\\)，于是 \\(\\dfrac{BE}{CE}=\\dfrac{2}{5-2}=\\dfrac23\\)．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19493,7 +19493,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q14-stem.png]]",
       "options": [],
       "answer": "[[fig:assets/figures/2023/chengdu/questions/q14-answer.png]]",
-      "solution": "",
+      "solution": "（1）原式 \\(=2+2\\times\\dfrac{\\sqrt2}{2}-1+(2-\\sqrt2)=2+\\sqrt2-1+2-\\sqrt2=3\\)．（2）解 ①：\\(2x+4-x\\le 5\\)，得 \\(x\\le 1\\)；解 ②：\\(4x+1>3x-3\\)，得 \\(x>-4\\)．所以不等式组的解集为 \\(-4<x\\le 1\\)．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19525,7 +19525,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q15-stem.png]]",
       "options": [],
       "answer": "[[fig:assets/figures/2023/chengdu/questions/q15-answer.png]]",
-      "solution": "",
+      "solution": "（1）由条形图「清洁卫生」60 人与扇形图 20% 得总人数 \\(60\\div 20\\%=300\\)（人）；「文明宣传」\\(=300-60-120-30=90\\)（人），补全条形图时该柱高 90．（2）「敬老服务」占比 \\(\\dfrac{120}{300}=40\\%\\)，圆心角 \\(360^{\\circ}\\times 40\\%=144^{\\circ}\\)．（3）参加服务的师生约 \\(1500\\times 80\\%=1200\\)（人），其中「文明宣传」占 \\(\\dfrac{90}{300}=30\\%\\)，故约 \\(1200\\times 30\\%=360\\)（人）．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19557,7 +19557,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q16-stem.png]]",
       "options": [],
       "answer": "[[fig:assets/figures/2023/chengdu/questions/q16-answer.png]]",
-      "solution": "",
+      "solution": "过 \\(A\\) 作 \\(AH\\perp BC\\) 于 \\(H\\)．由 \\(AB=5\\) 且它与水平方向成 \\(16^{\\circ}\\) 得 \\(AH=5\\cos16^{\\circ}\\approx5\\times0.96=4.8\\)，\\(BH=5\\sin16^{\\circ}\\approx5\\times0.28=1.4\\)．因 \\(BC=4\\)，故 \\(A\\) 离地高度 \\(HC=BC-BH\\approx4-1.4=2.6\\)（米）．过 \\(A\\) 作 \\(AK\\perp CE\\) 于 \\(K\\)（\\(AK\\) 竖直），则 \\(AK=HC\\approx2.6\\)，\\(CK=AH\\approx4.8\\)．太阳光线 \\(AD\\) 与地面成 \\(45^{\\circ}\\)，在 \\(\\mathrm{Rt}\\triangle AKD\\) 中 \\(KD=AK\\approx2.6\\)，\\(D\\) 在 \\(C\\) 与 \\(K\\) 之间，所以 \\(CD=CK-KD\\approx4.8-2.6=2.2\\)（米）．即阴影 \\(CD\\) 的长约为 \\(2.2\\) 米．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19589,7 +19589,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q17-stem.png]]",
       "options": [],
       "answer": "[[fig:assets/figures/2023/chengdu/questions/q17-answer.png]]",
-      "solution": "",
+      "solution": "（1）\\(\\because AC\\) 是 \\(\\odot O\\) 的直径，\\(\\therefore\\angle ADC=90^{\\circ}\\)，即 \\(AD\\perp BC\\)．\\(\\because CE\\parallel AB\\)，\\(\\therefore\\angle ACE=\\angle BAC\\)．又 \\(A,C,D,E\\) 四点都在 \\(\\odot O\\) 上，\\(\\angle ADE\\) 与 \\(\\angle ACE\\) 都对着弧 \\(AE\\)，\\(\\therefore\\angle ACE=\\angle ADE\\)．已知 \\(\\angle B=\\angle ADE\\)，\\(\\therefore\\angle BAC=\\angle B\\)，\\(\\therefore AC=BC\\)．（2）由（1）\\(\\angle BAC=\\angle B\\)．设 \\(BD=x\\)，在 \\(\\mathrm{Rt}\\triangle ABD\\) 中 \\(\\tan B=\\dfrac{AD}{BD}=2\\)，故 \\(AD=2x\\)．\\(BC=BD+DC=x+3\\)，又 \\(AC=BC=x+3\\)．在 \\(\\mathrm{Rt}\\triangle ADC\\) 中 \\(AC^{2}=AD^{2}+DC^{2}\\)：\\((x+3)^{2}=4x^{2}+9\\)，整理 \\(3x^{2}-6x=0\\)，解得 \\(x=2\\)（\\(x=0\\) 舍）．故 \\(BD=2\\)，\\(AD=4\\)，\\(AB=\\sqrt{AD^{2}+BD^{2}}=\\sqrt{16+4}=2\\sqrt5\\)．取 \\(D\\) 为原点、\\(DC\\) 为 \\(x\\) 轴正向：\\(D(0,0)\\)，\\(C(3,0)\\)，\\(B(-2,0)\\)，\\(A(0,4)\\)．\\(\\triangle ADC\\) 中 \\(\\angle ADC=90^{\\circ}\\)，故 \\(AC\\) 为直径，圆心 \\((1.5,2)\\)，半径 \\(2.5\\)．\\(CE\\parallel AB\\)，\\(AB\\) 的方向为 \\((-2,-4)\\)，即斜率为 \\(2\\)，设 \\(E(3+t,2t)\\) 代入圆：\\((1.5+t)^{2}+(2t-2)^{2}=6.25\\)，得 \\(5t^{2}-5t=0\\)，\\(t=0\\) 为点 \\(C\\)，故 \\(t=1\\)，\\(E(4,2)\\)．于是 \\(DE=\\sqrt{4^{2}+2^{2}}=2\\sqrt5\\)．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19621,7 +19621,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q18-stem.png]]",
       "options": [],
       "answer": "[[fig:assets/figures/2023/chengdu/questions/q18-answer.png]]",
-      "solution": "",
+      "solution": "（1）\\(y=-x+5\\) 与 \\(y\\) 轴交于 \\(A(0,5)\\)．把 \\(B(a,4)\\) 代入 \\(y=-x+5\\)：\\(4=-a+5\\)，\\(a=1\\)，故 \\(B(1,4)\\)，\\(k=1\\times 4=4\\)，反比例函数为 \\(y=\\dfrac4x\\)．（2）\\(AB\\) 的方向为 \\((1,-1)\\)，故过 \\(B\\) 垂直于 \\(AB\\) 的直线 \\(l\\) 斜率为 \\(1\\)：\\(y=x+3\\)．设 \\(C(t,t+3)\\)．\\(AB=\\sqrt2\\)，\\(C\\) 到直线 \\(AB\\)（即 \\(x+y-5=0\\)）的距离 \\(d=\\dfrac{|t+t+3-5|}{\\sqrt2}=\\dfrac{|2t-2|}{\\sqrt2}\\)，由 \\(S_{\\triangle ABC}=\\dfrac12\\cdot\\sqrt2\\cdot d=5\\) 得 \\(|t-1|=5\\)，\\(t=6\\) 或 \\(t=-4\\)．故 \\(C(6,9)\\) 或 \\(C(-4,-1)\\)．（3）设 \\(P(p,p+3)\\) 在直线 \\(l\\) 上．以 \\(P\\) 为位似中心、相似比为 \\(m\\)（\\(m>0\\)）作 \\(\\triangle PDE\\sim\\triangle PAB\\)，则 \\(D\\) 在直线 \\(PA\\) 上、\\(E\\) 在直线 \\(PB\\) 上，且 \\(PD=m\\cdot PA\\)，\\(PE=m\\cdot PB\\)．若 \\(D,E\\) 与 \\(A,B\\) 在 \\(P\\) 的同侧（内位似），则 \\(D\\big(p-mp,\\ p+3+m(2-p)\\big)\\)，\\(E\\big(p+m(1-p),\\ p+3+m(1-p)\\big)\\)；若在异侧（外位似），则 \\(D\\big(p+mp,\\ p+3-m(2-p)\\big)\\)，\\(E\\big(p-m(1-p),\\ p+3-m(1-p)\\big)\\)．要求 \\(D,E\\) 都在 \\(y=\\dfrac4x\\) 上，即 \\(x_Dy_D=4\\) 且 \\(x_Ey_E=4\\)．内位似情形无解；外位似情形解得 \\(p=-\\dfrac14\\)，\\(m=3\\)，此时 \\(y_P=p+3=\\dfrac{11}{4}\\)，且 \\(D(-1,-4)\\)、\\(E(-4,-1)\\) 都在 \\(y=\\dfrac4x\\) 的图象上（另有 \\(p=1\\) 使 \\(P\\) 与 \\(B\\) 重合，舍去）．故点 \\(P\\) 的坐标为 \\(\\left(-\\dfrac14,\\dfrac{11}{4}\\right)\\)，\\(m\\) 的值为 \\(3\\)．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19653,7 +19653,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q19-stem.png]]",
       "options": [],
       "answer": "\\(\\frac{2}{3}\\)",
-      "solution": "",
+      "solution": "由 \\(3ab-3b^{2}-2=0\\) 得 \\(3b(a-b)=2\\)，即 \\(a-b=\\dfrac{2}{3b}\\)．原式 \\(=\\dfrac{a^{2}-2ab+b^{2}}{a^{2}}\\cdot\\dfrac{a^{2}b}{a-b}=\\dfrac{(a-b)^{2}}{a^{2}}\\cdot\\dfrac{a^{2}b}{a-b}=b(a-b)\\)，代入得 \\(b\\cdot\\dfrac{2}{3b}=\\dfrac23\\)．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19685,7 +19685,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q20-stem.png]]",
       "options": [],
       "answer": "6",
-      "solution": "",
+      "solution": "俯视图 \\(2\\times 2\\) 共 4 个位置；主视图左列高 2、右列高 1．左列两个位置每个最多放 2 个（且至少一个为 2），最多 \\(2+2=4\\) 个；右列两个位置每个最多放 1 个，最多 \\(1+1=2\\) 个；合计最多 \\(4+2=6\\) 个．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19717,7 +19717,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q21-stem.png]]",
       "options": [],
       "answer": "184",
-      "solution": "",
+      "solution": "\\(OA=OB=10\\)，\\(O\\) 到 \\(AB\\) 的距离为 \\(5\\)，故 \\(\\cos\\dfrac{\\angle AOB}{2}=\\dfrac{5}{10}=\\dfrac12\\)，\\(\\angle AOB=120^{\\circ}\\)．扇形面积 \\(=\\dfrac{120}{360}\\pi\\times 10^{2}=\\dfrac{100\\pi}{3}\\)，\\(\\triangle AOB\\) 面积 \\(=\\dfrac12\\times 10^{2}\\times\\sin 120^{\\circ}=25\\sqrt3\\)，阴影（弓形）面积 \\(=\\dfrac{100\\pi}{3}-25\\sqrt3\\)．可容纳人数 \\(=3\\left(\\dfrac{100\\pi}{3}-25\\sqrt3\\right)=100\\pi-75\\sqrt3\\approx 314-129.75=184.25\\)，故最多可容纳 \\(184\\) 名观众．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19749,7 +19749,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q22-stem.png]]",
       "options": [],
       "answer": "\\(\\frac{3\\sqrt{7}}7\\)",
-      "solution": "",
+      "solution": "以 \\(B\\) 为原点、\\(BC\\) 为 \\(x\\) 轴、\\(BA\\) 为 \\(y\\) 轴建系，设 \\(B(0,0)\\)、\\(C(a,0)\\)、\\(A(0,b)\\)，记 \\(c=\\sqrt{a^{2}+b^{2}}=AC\\)．\\(CD\\) 平分 \\(\\angle ACB\\)，故 \\(\\dfrac{AD}{DB}=\\dfrac{AC}{CB}=\\dfrac{c}{a}\\)，得 \\(D\\left(0,\\dfrac{ab}{a+c}\\right)\\)．记 \\(h=\\dfrac{ab}{a+c}\\)．\\(DE\\parallel BC\\)，则 \\(\\triangle ADE\\sim\\triangle ABC\\)，\\(\\dfrac{AE}{AC}=\\dfrac{AD}{AB}=\\dfrac{c}{a+c}\\)，所以 \\(E\\left(\\dfrac{ac}{a+c},\\ h\\right)\\)．折叠即 \\(F\\) 为 \\(C(a,0)\\) 关于直线 \\(DE\\)（\\(y=h\\)）的对称点，故 \\(F(a,2h)\\)．直线 \\(DF\\)：\\(y=h\\left(1+\\dfrac xa\\right)\\)；直线 \\(AC\\)：\\(y=b\\left(1-\\dfrac xa\\right)\\)．联立得 \\(x_G=\\dfrac{ac}{2a+c}\\)，即 \\(G\\left(\\dfrac{ac}{2a+c},\\ \\dfrac{2ab}{2a+c}\\right)\\)．在 \\(AC\\) 上以 \\(A\\) 为起点参数化：\\(A\\leftrightarrow t=0\\)，\\(C\\leftrightarrow t=1\\)，则 \\(t_E=\\dfrac{c}{a+c}\\)，\\(t_G=\\dfrac{c}{2a+c}\\)．故 \\(\\dfrac{AG}{GE}=\\dfrac{t_G}{t_E-t_G}=\\dfrac{a+c}{a}=1+\\dfrac ca\\)．由 \\(\\dfrac{AG}{GE}=\\dfrac73\\) 得 \\(\\dfrac ca=\\dfrac43\\)，即 \\(c=\\dfrac43a\\)，于是 \\(b=\\sqrt{c^{2}-a^{2}}=\\dfrac{\\sqrt7}{3}a\\)，\\(\\tan A=\\dfrac{BC}{AB}=\\dfrac ab=\\dfrac{3}{\\sqrt7}=\\dfrac{3\\sqrt7}{7}\\)．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19781,7 +19781,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q23-stem.png]]",
       "options": [],
       "answer": "15，57",
-      "solution": "",
+      "solution": "设 \\(m>n\\) 为正整数，\\(m-n>1\\)，则「智慧优数」为 \\(m^{2}-n^{2}=(m-n)(m+n)\\)，两个因数的奇偶性相同，且较小因数 \\(\\ge 2\\)．按从小到大排出：\\(8=3^{2}-1^{2}\\)，\\(12=4^{2}-2^{2}\\)，\\(15=4^{2}-1^{2}\\)，\\(16=5^{2}-3^{2}\\)，\\(20=6^{2}-4^{2}\\)，\\(21=5^{2}-2^{2}\\)，\\(24=5^{2}-1^{2}\\)，\\(27=6^{2}-3^{2}\\)，\\(28=8^{2}-6^{2}\\)，\\(32=6^{2}-2^{2}\\)，\\(33=7^{2}-4^{2}\\)，\\(35=6^{2}-1^{2}\\)，\\(36=10^{2}-8^{2}\\)，\\(39=8^{2}-5^{2}\\)，\\(40=7^{2}-3^{2}\\)，\\(44=12^{2}-10^{2}\\)，\\(45=7^{2}-2^{2}\\)，\\(48=7^{2}-1^{2}\\)，\\(51=10^{2}-7^{2}\\)，\\(52=14^{2}-12^{2}\\)，\\(55=8^{2}-3^{2}\\)，\\(56=9^{2}-5^{2}\\)，\\(57=11^{2}-8^{2}\\)，…故第 3 个是 \\(15\\)，第 23 个是 \\(57\\)．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19813,7 +19813,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q24-stem.png]]",
       "options": [],
       "answer": "[[fig:assets/figures/2023/chengdu/questions/q24-answer.png]]",
-      "solution": "",
+      "solution": "（1）设 A 种食材 \\(x\\) 元/千克，B 种 \\(y\\) 元/千克．由 \\(\\begin{cases}x+y=68,\\\\ 5x+3y=280,\\end{cases}\\) 解得 \\(x=38\\)，\\(y=30\\)．即 A 种 38 元/千克，B 种 30 元/千克．（2）设购 B 种 \\(m\\) 千克，则 A 种 \\((36-m)\\) 千克，\\(36-m\\ge 2m\\) 得 \\(m\\le 12\\)．总费用 \\(W=38(36-m)+30m=1368-8m\\)，\\(W\\) 随 \\(m\\) 增大而减小，故 \\(m=12\\) 时 \\(W\\) 最小，此时 \\(36-m=24\\)，\\(W_{\\min}=1368-96=1272\\)（元）．即 A 种 24 千克、B 种 12 千克时总费用最少，为 1272 元．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19845,7 +19845,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q25-stem.png]]",
       "options": [],
       "answer": "[[fig:assets/figures/2023/chengdu/questions/q25-answer.png]]",
-      "solution": "",
+      "solution": "（1）把 \\(A(0,1)\\)、\\(P(4,-3)\\) 代入 \\(y=ax^{2}+c\\)：\\(c=1\\)，\\(16a+1=-3\\)，\\(a=-\\dfrac14\\)，故 \\(y=-\\dfrac14x^{2}+1\\)．（2）\\(B\\) 在 \\(y=kx\\) 与抛物线上，故 \\(y_B=kx_B\\)、\\(-\\dfrac14x_B^{2}+1=kx_B\\)，即 \\(x_B^{2}+4kx_B-4=0\\)．以 \\(AB\\) 为腰，分两种情形：① \\(AB=AP\\)：\\(AB^{2}=x_B^{2}+(y_B-1)^{2}=x_B^{2}+\\dfrac{x_B^{4}}{16}\\)，\\(AP^{2}=4^{2}+(-4)^{2}=32\\)，令 \\(u=x_B^{2}\\)：\\(u+\\dfrac{u^{2}}{16}=32\\)，\\(u^{2}+16u-512=0\\)，\\(u=16\\)（\\(u=-32\\) 舍），\\(x_B=\\pm 4\\)．\\(x_B=4\\) 对应点 \\(P\\)，舍；\\(x_B=-4\\) 时 \\(y_B=-3\\)，得 \\(B(-4,-3)\\)．② \\(AB=BP\\)：\\(AB^{2}=x_B^{2}+\\dfrac{x_B^{4}}{16}\\)，\\(BP^{2}=(x_B-4)^{2}+(y_B+3)^{2}=(x_B-4)^{2}+\\left(-\\dfrac{x_B^{2}}{4}+4\\right)^{2}\\)，两式相等化简得 \\(x_B^{2}+4x_B-16=0\\)，\\(x_B=-2\\pm 2\\sqrt5\\)，对应 \\(y_B=-\\dfrac{x_B^{2}}{4}+1=-5\\mp 2\\sqrt5\\)，得 \\(B(-2-2\\sqrt5,-5-2\\sqrt5)\\) 或 \\(B(-2+2\\sqrt5,-5+2\\sqrt5)\\)．（3）设 \\(B(x_1,kx_1)\\)、\\(C(x_2,kx_2)\\)，则 \\(x_1,x_2\\) 是 \\(x^{2}+4kx-4=0\\) 的两根，\\(x_1x_2=-4\\)，\\(x_1+x_2=-4k\\)．直线 \\(AB\\) 上点 \\(D\\) 的纵坐标为 \\(m\\)，由 \\(A(0,1)\\)、\\(B(x_1,kx_1)\\) 得 \\(x_D=\\dfrac{x_1(m-1)}{kx_1-1}\\)；同理 \\(x_E=\\dfrac{x_2(m-1)}{kx_2-1}\\)．\\(OD\\perp OE\\iff x_Dx_E+m^{2}=0\\)，即 \\(\\dfrac{x_1x_2(m-1)^{2}}{(kx_1-1)(kx_2-1)}+m^{2}=0\\)．而 \\((kx_1-1)(kx_2-1)=k^{2}x_1x_2-k(x_1+x_2)+1=-4k^{2}+4k^{2}+1=1\\)．于是 \\(-4(m-1)^{2}+m^{2}=0\\)，即 \\(3m^{2}-8m+4=0\\)，解得 \\(m=2\\) 或 \\(m=\\dfrac23\\)．故存在常数 \\(m=2\\) 或 \\(m=\\dfrac23\\)，使 \\(OD\\perp OE\\) 始终成立．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
@@ -19877,7 +19877,7 @@ window.MATHBANK_ZK = {
       "stem": "[[fig:assets/figures/2023/chengdu/questions/q26-stem.png]]",
       "options": [],
       "answer": "[[fig:assets/figures/2023/chengdu/questions/q26-answer.png]]",
-      "solution": "",
+      "solution": "设 \\(AC=BC=a\\)，则 \\(AB=\\sqrt2a\\)．以 \\(C\\) 为原点、\\(CA\\) 为 \\(x\\) 轴、\\(CB\\) 为 \\(y\\) 轴建系：\\(C(0,0)\\)，\\(A(a,0)\\)，\\(B(0,a)\\)．\\(AD:DB=1:n\\) 得 \\(D\\left(\\dfrac{na}{n+1},\\dfrac{a}{n+1}\\right)\\)．设 \\(E(e,0)\\)，\\(F(0,f)\\)．（1）\\(n=1\\) 时 \\(D\\left(\\dfrac a2,\\dfrac a2\\right)\\)．由 \\(DE\\perp DF\\)：\\(\\left(\\dfrac a2-e\\right)\\left(-\\dfrac a2\\right)+\\dfrac a2\\left(f-\\dfrac a2\\right)=0\\)，化简得 \\(e+f=a\\)．此时 \\(AE=a-e=f\\)，\\(BF=a-f=e\\)，故 \\(AE+BF=e+f=a=\\dfrac{\\sqrt2}{2}\\cdot\\sqrt2a=\\dfrac{\\sqrt2}{2}AB\\)．（2）① 一般地，由 \\(DE\\perp DF\\)：\\(\\left(\\dfrac{na}{n+1}-e\\right)\\left(-\\dfrac{na}{n+1}\\right)+\\dfrac{a}{n+1}\\left(f-\\dfrac{a}{n+1}\\right)=0\\)，化简得 \\(ne+f=\\dfrac{a(n^{2}+1)}{n+1}\\)．当 \\(n=2\\) 且 \\(F\\) 在线段 \\(BC\\) 上（\\(f\\le a\\)）时，\\(BF=a-f\\)，\\(AE+\\dfrac12BF=a-e+\\dfrac{a-f}{2}=a+\\dfrac a2-\\dfrac{2e+f}{2}=a+\\dfrac a2-\\dfrac{a(n^{2}+1)}{2(n+1)}\\)，代入 \\(n=2\\)：\\(=a+\\dfrac a2-\\dfrac{5a}{6}=\\dfrac{2a}{3}=\\dfrac{\\sqrt2}{3}AB\\)，即 \\(AE+\\dfrac12BF=\\dfrac{\\sqrt2}{3}AB\\)．② 一般结论：当点 \\(F\\) 在射线 \\(BC\\) 上时，\\(AE+\\dfrac1nBF=\\dfrac{\\sqrt2}{n+1}AB\\)；当点 \\(F\\) 在 \\(CB\\) 的延长线上时，\\(AE-\\dfrac1nBF=\\dfrac{\\sqrt2}{n+1}AB\\)．（推导：\\(AE\\pm\\dfrac1nBF=a\\mp e\\pm\\dfrac{f-a}{n}\\)，用 \\(f=\\dfrac{a(n^{2}+1)}{n+1}-ne\\) 代入均化简为 \\(\\dfrac{2a}{n+1}\\)．）（3）\\(M\\) 为 \\(EF\\) 中点，\\(M\\left(\\dfrac e2,\\dfrac f2\\right)\\)．由 \\(ne+f=\\dfrac{a(n^{2}+1)}{n+1}\\) 知 \\(f\\) 随 \\(e\\) 线性变化，故 \\(M\\) 的轨迹是一条线段．当 \\(E\\) 从 \\(A\\) 运动到 \\(C\\)，\\(e\\) 从 \\(a\\) 变到 \\(0\\)，\\(f\\) 从 \\(\\dfrac{a(1-n)}{n+1}\\) 变到 \\(\\dfrac{a(n^{2}+1)}{n+1}\\)，\\(x_M\\) 变化量 \\(\\dfrac a2\\)，\\(y_M\\) 变化量 \\(\\dfrac{n a}{2}\\)，所以路径长 \\(=\\sqrt{\\left(\\dfrac a2\\right)^{2}+\\left(\\dfrac{na}{2}\\right)^{2}}=\\dfrac a2\\sqrt{1+n^{2}}\\)．由 \\(AB=2\\sqrt2\\) 得 \\(a=\\dfrac{AB}{\\sqrt2}=2\\)，故路径长为 \\(\\sqrt{n^{2}+1}\\)．",
       "paperTitle": "2023年四川省成都中考数学试卷",
       "paperShort": "成都中考",
       "tags": [
