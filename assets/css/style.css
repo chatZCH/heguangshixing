@@ -2543,10 +2543,22 @@ body.pdf-transfer .pdf-result-panel { box-shadow: 0 8px 32px rgba(4, 10, 22, .12
 }
 
 /* 微信内置浏览器打开指引 */
-.wechat-browser body { padding-top: 0; background: #101a2e; }
+.wechat-browser body { padding-top: 0; background: #060c18; }
 .wechat-browser-gate:not([hidden]) {
   display: grid; place-items: center; min-height: 100vh;
   padding: 72px 18px 24px;
+  background-color: #060c18;
+  background-image: linear-gradient(180deg, rgba(3, 8, 16, .22), rgba(3, 8, 16, .04) 42%, rgba(3, 8, 16, .16)), url("../wechat-galaxy-20261225.jpg");
+  background-size: cover;
+  background-position: center 40%;
+  background-repeat: no-repeat;
+}
+/* 竖屏手机：放大取景，让星系核心落在提示卡片下方，箭头与提示文字背后保持暗空 */
+@media (max-width: 760px) and (orientation: portrait) {
+  .wechat-browser-gate:not([hidden]) {
+    background-size: auto 150%;
+    background-position: center 15%;
+  }
 }
 .wechat-menu-arrow {
   position: absolute; top: 12px; right: 18px;
