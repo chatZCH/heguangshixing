@@ -1216,6 +1216,29 @@ textarea.plot-input { height: 82px; padding: 8px 11px; resize: vertical; line-he
 }
 .pick-btn.is-active:hover { background: #d95f2e; }
 
+/* 背景音乐开关：固定在右下角，避开组卷条与移动端底部导航 */
+.bgm-toggle {
+  position: fixed; right: 18px; bottom: 22px; z-index: 85;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 38px; padding: 0 13px 0 11px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(16, 26, 46, .82); color: rgba(244, 238, 223, .82);
+  font-size: 12.5px; letter-spacing: .02em; cursor: pointer;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 22px rgba(8, 15, 30, .3);
+  transition: background .2s, color .2s, border-color .2s;
+}
+.bgm-toggle svg { width: 17px; height: 17px; flex: none; }
+.bgm-toggle:hover { color: #fff; border-color: rgba(243, 196, 108, .5); background: rgba(16, 26, 46, .94); }
+.bgm-toggle.is-playing { color: var(--gold-2); border-color: rgba(243, 196, 108, .45); }
+body.pick-bar-visible .bgm-toggle { bottom: 86px; }
+body.hgs-locked .bgm-toggle, body.gate-locked .bgm-toggle { display: none !important; }
+@media (max-width: 760px) {
+  .bgm-toggle { right: 12px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); height: 36px; padding: 0 11px 0 9px; font-size: 12px; }
+  body.pick-bar-visible .bgm-toggle { bottom: calc(138px + env(safe-area-inset-bottom, 0px)); }
+}
+@media print { .bgm-toggle { display: none !important; } }
+
 #pickBar {
   position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
   z-index: 90; display: flex; align-items: center; gap: 16px;

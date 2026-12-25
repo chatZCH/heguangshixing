@@ -213,6 +213,75 @@
       if (action==='report' && member.admin) { panel.showModal(); refreshReport(0); }
     });
   }
+  /* ---------------------------------------------------------- 背景音乐 */
+  /* 进入网站后自动循环播放；浏览器若阻止自动播放，会在用户首次点击/触摸时开始。 */
+  function startBgm() {
+    const KEY = 'hgs.bgm.muted';
+    let muted = false;
+    try { muted = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    const audio = new Audio('assets/bgm-chuxingqu.m4a');
+    audio.loop = true;
+    audio.preload = 'auto';
+    audio.volume = 0.55;
+    window.__bgmAudio = audio;
+    let btn = null;
+    function paint() {
+      if (!btn) return;
+      const playing = !audio.paused;
+      btn.classList.toggle('is-playing', playing && !muted);
+      btn.setAttribute('aria-pressed', playing && !muted ? 'true' : 'false');
+      btn.setAttribute('aria-label', playing && !muted ? '暂停背景音乐' : '播放背景音乐');
+      btn.title = playing && !muted ? '暂停背景音乐' : '播放背景音乐';
+      btn.innerHTML = (playing && !muted
+        ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg>') +
+        '<span>' + (playing && !muted ? '音乐开' : '音乐关') + '</span>';
+    }
+    function tryPlay() {
+      if (muted) { paint(); return; }
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') p.catch(() => { paint(); });
+      paint();
+    }
+    function ensureBtn() {
+      if (btn || !document.body) return;
+      if (document.body.classList.contains('hgs-locked') || document.documentElement.classList.contains('wechat-browser')) return;
+      btn = document.createElement('button');
+      btn.id = 'bgmToggle';
+      btn.type = 'button';
+      btn.className = 'bgm-toggle';
+      btn.addEventListener('click', () => {
+        if (!audio.paused && !muted) {
+          muted = true;
+          audio.pause();
+          try { localStorage.setItem(KEY, '1'); } catch (e) {}
+        } else {
+          muted = false;
+          try { localStorage.removeItem(KEY); } catch (e) {}
+          tryPlay();
+        }
+        paint();
+      });
+      document.body.appendChild(btn);
+      paint();
+    }
+    // 首次用户手势：若自动播放被拦截，就在这里启动
+    function unlock() {
+      if (!muted && audio.paused) tryPlay();
+    }
+    document.addEventListener('pointerdown', unlock, { passive: true, capture: true });
+    document.addEventListener('keydown', unlock, { capture: true });
+    audio.addEventListener('play', paint);
+    audio.addEventListener('pause', paint);
+    // 登录门关闭后再显示按钮
+    const wait = setInterval(() => {
+      if (document.body.classList.contains('hgs-locked')) return;
+      clearInterval(wait);
+      ensureBtn();
+    }, 400);
+    ensureBtn();
+    tryPlay();
+  }
   const dateText = new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',dateStyle:'short',timeStyle:'medium',hour12:false});
   let reportPage = 0, sequence = 0;
   async function refreshReport(page) {
@@ -225,7 +294,8 @@
       const result = await authorized({action:'report',page,online});
       if (current!==sequence || !panel.open) return;
       const count = online?result.online:result.total;
-      if (page>0 && page*50>=count) return refreshReport(0);      reportPage = page;
+      if (page>0 && page*50>=count) return refreshReport(0);
+      reportPage = page;
       summary.replaceChildren();
       for (const [label,value] of [['累计使用',result.total],['今日使用',result.today],['当前在线',result.online],['总使用次数',result.uses || 0]]) {
         const card = document.createElement('div');
@@ -314,6 +384,7 @@
   document.body.classList.remove('hgs-locked');
   document.body.classList.add('gate-locked');
   watchAccount();
+  startBgm();
 
   // 首次选择直接继续初始化，避免刷新页面、重复验证和重复统计。
   function transferDuringStart() {
@@ -1208,6 +1279,7 @@
   let toastTimer = null;
   let pdfResultUrl = '';
   let pdfResultData = null;
+  let pdfResultSource = null; // 当前 PDF 结果对应的答案来源：{ kind:'compose' } 或 { kind:'paper', pid }
   let pdfViewerEl = null;
   let pdfViewerIdx = 0;
   function showToast(msg) {
@@ -1230,6 +1302,7 @@
       pdfResultUrl = '';
     }
     pdfResultData = null;
+    pdfResultSource = null;
     overlayRoot.innerHTML = '';
     document.body.classList.remove('modal-open');
     document.body.classList.remove('print-mode');
@@ -1419,6 +1492,12 @@
     const title = p.title || (p.year + ' 年' + (p.shortName || '') + '试卷');
     return paperBodyHTML(title, sub, groups) + answerBodyHTML(title, groups, true);
   }
+  /* 整套试卷的答案页：只含参考答案与解析 */
+  function paperAnswerSheetHTML(p, qs) {
+    const groups = [{ type: null, items: qs.map(q => ({ q: q, no: q.no })) }];
+    const title = p.title || (p.year + ' 年' + (p.shortName || '') + '试卷');
+    return answerBodyHTML(title, groups, true);
+  }
   /* A4 答案页：逐题给出出处、参考答案与解析 */
   function answerBodyHTML(title, groups, markMissingSolution = false) {
     let inner = '<div class="p-head"><h1>' + esc(title) + '</h1><div class="p-sub">参考答案与解析 · 共 ' + sheetTotal(groups) + ' 题</div></div>';
@@ -1581,22 +1660,6 @@
       showToast('没有分享成功，可以改用长按页面图片保存');
     }
   }
-  /* 手机端保存 PDF：用隐藏 iframe 触发出下载，不导航当前页面（避免跳到 blob: 空白页）；若浏览器不支持也无副作用 */
-  function pdfSaveFile() {
-    if (isInAppBrowser()) { showToast('当前浏览器请使用复制链接或全屏预览保存'); return; }
-    const data = pdfResultData;
-    if (!data || !data.blob || !pdfResultUrl) { showToast('没有可下载的 PDF 文件，请重新导出'); return; }
-    const old = document.getElementById('pdfSaveFrame');
-    if (old && old.parentNode) old.parentNode.removeChild(old);
-    const fr = document.createElement('iframe');
-    fr.id = 'pdfSaveFrame';
-    fr.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0';
-    fr.setAttribute('aria-hidden', 'true');
-    fr.tabIndex = -1;
-    fr.src = pdfResultUrl;
-    document.body.appendChild(fr);
-    showToast('已调用浏览器下载；若没有开始保存，请改用全屏预览后长按图片保存');
-  }
   async function copyPdfTransferLink() {
     const field = overlayRoot.querySelector('.pdf-transfer-link textarea');
     if (!field) return;
@@ -1625,8 +1688,12 @@
     const direct = opts.direct;
     const transferUrl = opts.transferUrl;
     const transferLabel = opts.transferLabel || '复制组卷链接';
+    const src = opts.answerSource || null;
+    const otherLabel = src && src.answerOnly ? '去下载试卷' : '去下载答案';
+    const docLabel = src && src.answerOnly ? '答案' : '试卷';
     const size = res.blob && res.blob.size ? fmtFileSize(res.blob.size) : '';
     pdfResultData = res;
+    pdfResultSource = src;
     const imgs = (res.previews || []).map((src, i) =>
       '<figure class="pdf-pv"><button type="button" class="pdf-pv-btn" data-action="pdf-preview" data-idx="' + i + '" aria-label="全屏查看第 ' + (i + 1) + ' 页"><img src="' + src + '" alt="第 ' + (i + 1) + ' 页预览"></button><figcaption>第 ' + (i + 1) + ' / ' + res.pages + ' 页' + (handheld ? ' · 点开后可长按保存' : '') + '</figcaption></figure>'
     ).join('');
@@ -1635,23 +1702,31 @@
       tip = '微信 / QQ 内置浏览器可能无法下载本地 PDF。可点「' + transferLabel + '」，打开手机浏览器并粘贴链接，即可进入下载页。也可点「全屏预览」后长按图片保存到相册' +
         (shareOk ? '，或尝试「分享 / 发送 PDF」' : '') + '。';
     } else if (direct) {
-      tip = '点击「下载 PDF 文件」保存到本机，也可以在下方预览每一页。';
+      tip = (src && src.answerOnly)
+        ? '点击「' + otherLabel + '」继续下载试卷；也可以在下方预览每一页。'
+        : '点击「下载 PDF 文件」保存到本机' + (src ? '，或点「' + otherLabel + '」下载另一份文档' : '') + '；也可以在下方预览每一页。';
     } else if (handheld) {
-      tip = 'PDF 已生成。手机上推荐点「全屏预览」后长按页面图片保存到相册' + (shareOk ? '，或用「分享 / 发送 PDF」把文件发到其他应用' : '') + '；若点「下载 PDF 文件」没有开始保存，也请用这两种方式。';
+      tip = 'PDF 已生成。手机上推荐点「全屏预览」后长按页面图片保存到相册' + (shareOk ? '，或用「分享 / 发送 PDF」把文件发到其他应用' : '') + '；还要' + (src && src.answerOnly ? '试卷' : '答案') + '就点「' + otherLabel + '」。';
     } else {
-      tip = 'PDF 已开始下载。如果浏览器没有弹出保存框，请点下面的「下载 PDF 文件」。';
+      tip = 'PDF 已开始下载。如果浏览器没有弹出保存框，可点「新窗口打开 / 预览」后另存为 PDF' + (src ? '；还要' + docLabel + '就点「' + otherLabel + '」。' : '。');
     }
     let actions = '';
     if (direct && !inApp && url) {
-      actions += '<a class="btn btn-primary" href="' + url + '" download="' + esc(res.filename) + '">下载 PDF 文件</a>';
+      if (src && src.answerOnly) {
+        // 答案的下载页：主按钮直接带去下载试卷
+        actions += '<button type="button" class="btn btn-primary" data-action="pdf-other-doc">' + otherLabel + '</button>';
+      } else {
+        actions += '<a class="btn btn-primary" href="' + url + '" download="' + esc(res.filename) + '">下载 PDF 文件</a>';
+        if (src) actions += '<button type="button" class="btn btn-ink" data-action="pdf-other-doc">' + otherLabel + '</button>';
+      }
       if (shareOk) actions += '<button type="button" class="btn btn-ink" data-action="pdf-share">分享 / 发送 PDF</button>';
     } else if (handheld || inApp) {
       if (res.previews && res.previews.length) actions += '<button type="button" class="btn btn-primary" data-action="pdf-preview" data-idx="0">全屏预览 / 长按保存</button>';
       if (inApp && transferUrl) actions += '<button type="button" class="btn btn-ink" data-action="pdf-copy-link">' + esc(transferLabel) + '</button>';
       if (shareOk) actions += '<button type="button" class="btn btn-ink" data-action="pdf-share">分享 / 发送 PDF</button>';
-      if (!inApp && url) actions += '<button type="button" class="btn btn-ghost" data-action="pdf-save">下载 PDF 文件</button>';
+      if (!inApp && url) actions += '<button type="button" class="btn btn-ghost" data-action="pdf-other-doc">' + otherLabel + '</button>';
     } else if (url) {
-      actions += '<a class="btn btn-primary" href="' + url + '" download="' + esc(res.filename) + '">下载 PDF 文件</a>' +
+      actions += '<button type="button" class="btn btn-primary" data-action="pdf-other-doc">' + otherLabel + '</button>' +
                  '<a class="btn btn-ink" href="' + url + '" target="_blank" rel="noopener">新窗口打开 / 预览</a>';
     }
     actions += '<button type="button" class="back-button" data-action="close-modal">' + esc(backLabel) + '</button>';
@@ -1724,10 +1799,18 @@
       filename: base + (mode === 'answer' ? '_参考答案与解析' : '_试卷') + '.pdf',
       backLabel: '返回组卷页',
       transferUrl: composeTransferUrl(mode),
-      transferLabel: '复制组卷链接'
+      transferLabel: '复制组卷链接',
+      answerSource: { kind: 'compose', answerOnly: mode === 'answer' }
     });
   }
-  async function runPaperExport(pid, trigger, direct = false) {
+  /* 结果页的「去下载答案 / 去下载试卷」：用同一份组卷或试卷导出另一份文档 */
+  async function exportOtherDoc() {
+    const src = pdfResultSource;
+    if (!src) return;
+    if (src.kind === 'compose') await runSheetExport(src.answerOnly ? 'paper' : 'answer', false);
+    else if (src.kind === 'paper') await runPaperExport(src.pid, null, false, !src.answerOnly);
+  }
+  async function runPaperExport(pid, trigger, direct = false, answerOnly = false) {
     if (exportBusy) return;
     const p = pById.get(pid);
     const qs = (questionsByPaper.get(pid) || []).slice().sort((a, b) => a.no - b.no);
@@ -1735,11 +1818,12 @@
     const base = pdfFileBase(p.title || (p.year + ' 年' + (p.shortName || '数学') + '试卷'), '数学试卷');
     await runPdfExport({
       direct,
-      sheetHTML: paperPdfSheetHTML(p, qs),
-      filename: base + '_含答案与解析.pdf',
+      sheetHTML: answerOnly ? paperAnswerSheetHTML(p, qs) : paperPdfSheetHTML(p, qs),
+      filename: base + (answerOnly ? '_参考答案与解析.pdf' : '_含答案与解析.pdf'),
       backLabel: '返回试卷页',
       transferUrl: paperTransferUrl('/paper/' + encodeURIComponent(pid)),
       transferLabel: '复制试卷链接',
+      answerSource: { kind: 'paper', pid: pid, answerOnly: answerOnly },
       trigger: trigger
     });
   }
@@ -1914,7 +1998,7 @@
     if (window[key]) return window[key];
     const src = EXAM_IS_ZK ? 'data/bank_zk.js' : 'data/bank.js';
     const s = document.createElement('script');
-    s.src = src + '?v=20261225-1205';
+    s.src = src + '?v=20261225-1350';
     if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
       await new Promise((resolve, reject) => {
         s.onload = resolve;
@@ -2915,7 +2999,7 @@
       if (act === 'pdf-viewer-prev') { pdfViewerIdx -= 1; updatePdfViewer(); return; }
       if (act === 'pdf-viewer-next') { pdfViewerIdx += 1; updatePdfViewer(); return; }
       if (act === 'pdf-share') { e.preventDefault(); pdfShareFile(); return; }
-      if (act === 'pdf-save') { e.preventDefault(); pdfSaveFile(); return; }
+      if (act === 'pdf-other-doc') { e.preventDefault(); exportOtherDoc(); return; }
       if (act === 'retry-pdf') { e.preventDefault(); location.reload(); return; }
       if (act === 'pdf-copy-link') { e.preventDefault(); copyPdfTransferLink(); return; }
       if (act === 'edit-devtags') {
