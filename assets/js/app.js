@@ -297,7 +297,7 @@
     const KEY = 'hgs.bgm.off';
     let muted = false;
     try { muted = localStorage.getItem(KEY) === '1'; } catch (e) {}
-    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20261225-1935');
+    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20261225-2115');
     audio.loop = true;
     audio.preload = 'auto';
     audio.volume = 0.55;
@@ -1273,7 +1273,38 @@
   }
 
   function hasFigure(q) {
-    return q.stem.includes('[[fig:') || q.options.some(o => o.content.includes('[[fig:')) || (q.solution || '').includes('[[fig:');
+    return q.stem.includes('[[fig:') || q.options.some(o => o.content.includes('[[fig:')) || !!q.hasSolFigure;
+  }
+
+  /* ---------------------------------------------- 解析按需加载（bank_sol.js）
+     主包 bank.js 只带题干/选项/答案，解析文本单独放 data/bank_sol.js，
+     首屏不再下载 1.5MB 的解析；第一次看解析/导出答案时再拉取一次并缓存。 */
+  const SOL_KEY = EXAM_IS_ZK ? 'MATHBANK_ZK_SOL' : 'MATHBANK_SOL';
+  const SOL_FILE = EXAM_IS_ZK ? 'data/bank_zk_sol.js' : 'data/bank_sol.js';
+  let solPromise = null;
+  function solReady() {
+    if (window[SOL_KEY]) { applySolutions(window[SOL_KEY]); return Promise.resolve(true); }
+    if (!solPromise) {
+      solPromise = new Promise(resolve => {
+        const sc = document.createElement('script');
+        sc.src = SOL_FILE + '?v=20261225-2115';
+        sc.onload = () => {
+          if (!window[SOL_KEY]) { solPromise = null; resolve(false); return; }
+          applySolutions(window[SOL_KEY]); resolve(true);
+        };
+        sc.onerror = () => { solPromise = null; resolve(false); };
+        document.head.appendChild(sc);
+      });
+    }
+    return solPromise;
+  }
+  function applySolutions(map) {
+    if (window.__solApplied) return;
+    window.__solApplied = true;
+    for (const q of Q) {
+      const t = map[q.id];
+      if (typeof t === 'string' && t) { q.solution = t; }
+    }
   }
 
   /* ------------------------------------------------------------ 小组件 */
@@ -1332,7 +1363,7 @@
       ? '<span class="q-no">第 ' + q.no + ' 题' + scoreTag(q) + '</span>'
       : '<a class="chip chip-paper" href="#/paper/' + encodeURIComponent(p.id) + '">' + p.year + ' · ' + esc(p.shortName) + '</a><span class="q-no">第 ' + q.no + ' 题' + scoreTag(q) + '</span>';
     const ansBtn = q.answer ? '<button type="button" class="btn btn-ghost btn-sm" data-action="toggle-answer" data-id="' + q.id + '" aria-expanded="false">看答案</button>' : '';
-    const detailLabel = q.solution ? '解析' : (q.answer ? '详情' : '题目详情');
+    const detailLabel = q.hasSolution ? '解析' : (q.answer ? '详情' : '题目详情');
     const detailBtn = '<button type="button" class="btn btn-ink btn-sm" data-action="open-q" data-id="' + q.id + '">' + detailLabel + arrowSvg() + '</button>';
     const kws = q.keywords.map(k => '<a class="kw" href="' + hashUrl('/knowledge', { topic: k.name }) + '" title="查看「' + esc(k.name) + '」相关题目">' + esc(k.name) + '</a>').join('') + devTagChipsHTML('questions', q.id) + devTagAddHTML('questions', q.id);
     return '<article class="q-card' + (compact ? ' is-compact' : '') + '" data-qid="' + q.id + '" style="' + style + '">' +
@@ -1411,9 +1442,10 @@
     openOverlay('<div class="lightbox" data-action="close-modal" role="dialog" aria-modal="true" aria-label="题图放大查看"><button type="button" class="lightbox-close back-button" data-action="close-modal" aria-label="返回题目">返回</button><img src="' + esc(src) + '" alt="题目配图放大"><div class="lightbox-cap">题图 · 点击空白处或按 Esc 关闭</div></div>');
   }
 
-  function openQuestionModal(id) {
+  async function openQuestionModal(id) {
     const q = qById.get(id);
     if (!q) return;
+    if (!q.solution && q.hasSolution) await solReady();
     const p = pById.get(q.paperId) || { title: '', shortName: '', year: q.year, id: q.paperId };
     const ch = chapterMap.get(q._ch) || CHAPTERS[CHAPTERS.length - 1];
     const style = '--ch-color:' + ch.color + ';--ch-soft:' + ch.soft + ';';
@@ -1425,6 +1457,8 @@
     let solutionBlock;
     if (q.solution) {
       solutionBlock = '<div class="modal-block solution-block"><h4>解析</h4><div class="rich-text">' + renderRich(q.solution) + '</div></div>';
+    } else if (q.hasSolution) {
+      solutionBlock = '<div class="modal-block solution-block"><h4>解析</h4><div class="modal-missing">解析加载失败，请检查网络后重试。</div></div>';
     } else if (q.answer) {
       solutionBlock = '<div class="modal-block solution-block"><h4>解析</h4><div class="modal-missing">当前所据的公开整理资料只收录了本题的参考答案，没有附解析过程。你可以在纸上独立完成推导，再对照答案检查。</div></div>';
     } else {
@@ -1620,9 +1654,10 @@
     try { return !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches && window.innerWidth <= 900); } catch (e) { return false; }
   }
   function isInAppBrowser() { return /MicroMessenger|QQ\/|Weibo|Aweme|BytedanceWebview|baiduboxapp|AlipayClient|DingTalk/i.test(navigator.userAgent || ''); }
-  function openPrintStage(mode) {
+  async function openPrintStage(mode) {
     if (!picked.length) { showToast('请先在题目卡片上点「选入试卷」'); return; }
     printSheetMode = mode === 'answer' ? 'answer' : 'paper';
+    if (printSheetMode === 'answer') await solReady();
     const sheet = printSheetMode === 'answer' ? answerSheetHTML() : paperSheetHTML();
     const label = printSheetMode === 'answer' ? '参考答案与解析' : '试卷';
     const handheld = isHandheld();
@@ -1884,6 +1919,7 @@
   async function runSheetExport(mode = printSheetMode, direct = false) {
     if (exportBusy) return;
     if (!picked.length) { showToast('请先在题目卡片上点「选入试卷」'); return; }
+    if (mode === 'answer') await solReady();
     const sheet = mode === 'answer' ? answerSheetHTML() : paperSheetHTML();
     const base = pdfFileBase(composeTitle() || '数学自组试卷', '数学自组试卷');
     await runPdfExport({
@@ -1909,6 +1945,7 @@
     const qs = (questionsByPaper.get(pid) || []).slice().sort((a, b) => a.no - b.no);
     if (!p || !qs.length) { showToast('这套试卷暂时没有可下载的题目'); return; }
     const base = pdfFileBase(p.title || (p.year + ' 年' + (p.shortName || '数学') + '试卷'), '数学试卷');
+    await solReady();
     await runPdfExport({
       direct,
       sheetHTML: answerOnly ? paperAnswerSheetHTML(p, qs) : paperPdfSheetHTML(p, qs),
@@ -1978,23 +2015,29 @@
   function stripSearchTokens(s) {
     return String(s || '').replace(/\[\[(?:fig|pic):[^\]]+\]\]/g, ' ');
   }
-  Q.forEach(q => {
-    const p = pById.get(q.paperId) || { title: '', shortName: '', year: q.year };
-    const kw = q.keywords.map(k => k.name).join(' ');
-    const title = p.title + ' ' + p.shortName + ' ' + p.year + ' ' + (q.tags || []).join(' ');
-    const stemTxt = stripSearchTokens(q.stem);
-    const opts = q.options.map(o => o.label + ' ' + stripSearchTokens(o.content)).join(' ');
-    const body = stemTxt + ' ' + opts;
-    q._idx = {
-      kwRaw: normSpace(kw), kwC: compactSearch(kw),
-      titleRaw: normSpace(title), titleC: compactSearch(title),
-      stemRaw: normSpace(stemTxt), stemC: compactSearch(stemTxt),
-      optRaw: normSpace(opts), optC: compactSearch(opts),
-      bodyRaw: normSpace(title + ' ' + body), bodyC: compactSearch(title + ' ' + body)
-    };
-  });
+  let searchIndexReady = false;
+  function buildSearchIndex() {
+    if (searchIndexReady) return;
+    searchIndexReady = true;
+    Q.forEach(q => {
+      const p = pById.get(q.paperId) || { title: '', shortName: '', year: q.year };
+      const kw = q.keywords.map(k => k.name).join(' ');
+      const title = p.title + ' ' + p.shortName + ' ' + p.year + ' ' + (q.tags || []).join(' ');
+      const stemTxt = stripSearchTokens(q.stem);
+      const opts = q.options.map(o => o.label + ' ' + stripSearchTokens(o.content)).join(' ');
+      const body = stemTxt + ' ' + opts;
+      q._idx = {
+        kwRaw: normSpace(kw), kwC: compactSearch(kw),
+        titleRaw: normSpace(title), titleC: compactSearch(title),
+        stemRaw: normSpace(stemTxt), stemC: compactSearch(stemTxt),
+        optRaw: normSpace(opts), optC: compactSearch(opts),
+        bodyRaw: normSpace(title + ' ' + body), bodyC: compactSearch(title + ' ' + body)
+      };
+    });
+  }
 
   function runSearch(query, scope, sort, yearFilter, typeFilter) {
+    buildSearchIndex();
     const qn = normSpace(query);
     const rawTokens = qn.split(' ').filter(Boolean);
     if (!rawTokens.length) return { items: [], ms: 0, tokens: [] };
@@ -2104,7 +2147,7 @@
     if (window[key]) return window[key];
     const src = EXAM_IS_ZK ? 'data/bank_zk.js' : 'data/bank.js';
     const s = document.createElement('script');
-    s.src = src + '?v=20261225-1935';
+    s.src = src + '?v=20261225-2115';
     if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
       await new Promise((resolve, reject) => {
         s.onload = resolve;
@@ -2167,7 +2210,7 @@
     const barEl = progress.querySelector('.bank-bar');
     const pctEl = progress.querySelector('#bankPct');
     // 首次进入时的加载进度：题库文件解压后的总字节数（更新 data/bank.js / data/bank_zk.js 后需同步修改）
-    const totalBytes = (EXAM_IS_ZK ? 1297389 : 5206142);
+    const totalBytes = (EXAM_IS_ZK ? 873591 : 3118085);
     function setPct(pct) {
       pct = Math.max(0, Math.min(100, Math.round(pct)));
       if (barFill) barFill.style.width = pct + '%';
@@ -2439,7 +2482,7 @@
     const sortOpts = [['year-desc', '最新年份优先'], ['stars-desc', '难度从高到低'], ['stars-asc', '难度从低到高'], ['year-asc', '最早年份优先']].map(([v, l]) => '<option value="' + v + '"' + (sort === v ? ' selected' : '') + '>' + l + '</option>').join('');
     const limit = Math.max(6, parseInt(params.get('limit') || '12', 10) || 12);
     const visible = filtered.slice(0, limit);
-    const solved = baseQs.filter(q => q.solution).length;
+    const solved = baseQs.filter(q => q.hasSolution).length;
     if (topic === '__all') {
       main += '<div class="k-hero"><h2>' + esc(chapter) + ' · 全部题目</h2><p>' + (chapter === '解题方法' ? '按解题方法归类，同一道题可以同时属于多个方法。' : '按主知识点归类，跨模块综合题只计一次。') + '</p>' +
         '<div class="k-hero-stats"><span>共 ' + fmt(baseQs.length) + ' 题</span><span>平均难度 ' + avg.toFixed(1) +
@@ -2909,7 +2952,7 @@
       '<div class="about-card" id="source"><h2>题目与题图从哪里来</h2><p>本站的题目正文、参考答案、解析与题图，整理自 DxAThing 维护的开源 LaTeX 项目 <a href="https://github.com/DxAThing/Gaokao-Math-Problems-Compilation" target="_blank" rel="noopener" style="color:var(--orange-dark);text-decoration:underline"><em>Gaokao-Math-Problems-Compilation</em> ↗</a>。该项目对 1952—2026 年的高考数学真题做了 LaTeX 重排、题图 TikZ 重绘与解析整理，并说明其大部分试题源头来自 deekur 的 <em>gaokaomath</em> 仓库。</p><p>2017 年另有 12 套省卷（北京文/理、天津文、山东理、全国 I/II/III 文理、江苏、浙江）来自解析版文档，经结构化后入库；这些卷的公式与图形保留原文档位图（PNG）在题面原位显示，未做 OCR 改写。</p><p>2016 年 20 套试卷也来自解析版文档，公式按原稿使用位图或数学排版。部分题目仅有参考答案。上海春考卷的附加题 1—7 在站内接续编号为 30—36，题干保留附加题原号。</p>' +
       '<div class="about-stat-grid"><div class="about-stat"><b>' + fmt(META.paperCount) + '</b><span>收录试卷（' + YEAR_RANGE + '）</span></div><div class="about-stat"><b>' + fmt(Q.length) + '</b><span>道题目</span></div><div class="about-stat"><b>' + META.provinceCount + '</b><span>个省级行政区（按适用试卷归并）</span></div><div class="about-stat"><b>' + fmt(new Set(Q.flatMap(q => q.keywords.map(k => k.name))).size) + '</b><span>个细粒度题型标签</span></div></div>' +
       '<h3>本站做了哪些修改</h3><ul><li>把 LaTeX 源文件解析成 JSON 数据结构，并按年份、卷别、适用省份重新归档；</li><li>为每道题自动标注 1—8 个细粒度题型标签，并为每道题估算 1—5 星难度；</li><li>将题图转为网页可直接加载的 PNG（共 ' + new Set(Q.flatMap(q => (q.stem.match(/\[\[fig:[^\]]+\]\]/g) || []))).size + '+ 处引用），其中 3 张原仓库只提供 TikZ 源文件的图由本站用 XeLaTeX 预渲染补全；</li><li>增加了检索、按知识点/试卷浏览、选入组卷、精准绘图板等前端功能。</li></ul>' +
-      '<div class="note-warn"><b>关于完整性：</b>原整理项目声明“全书试题均配有答案与解析”，但在当前 ' + YEAR_RANGE + ' 源文件中，有 ' + fmt(Q.filter(q => !q.solution).length) + ' 道题未附解析（多数是客观题或个别年份的整卷），有 ' + fmt(Q.filter(q => !q.answer && !q.solution).length) + ' 道解答题连答案也未单独列出。页面会如实显示“原资料未附解析”，不拿推测冒充分析。</div></div>' +
+      '<div class="note-warn"><b>关于完整性：</b>原整理项目声明“全书试题均配有答案与解析”，但在当前 ' + YEAR_RANGE + ' 源文件中，有 ' + fmt(Q.filter(q => !q.hasSolution).length) + ' 道题未附解析（多数是客观题或个别年份的整卷），有 ' + fmt(Q.filter(q => !q.answer && !q.solution).length) + ' 道解答题连答案也未单独列出。页面会如实显示“原资料未附解析”，不拿推测冒充分析。</div></div>' +
 
       '<div class="about-card" id="star"><h2>难度星级怎么来的</h2><p>高考没有公开的“官方题目难度系数”。本站的 ⭐ 是<strong>站内估算的参考值</strong>，不是实测得分率，也不代表命题方观点。</p><p>估算时综合了这些信号：题型（单选/多选/填空/解答）、题号位置、题干小问数量、解析文本长度、知识模块（如「导数大题」「直线与圆锥曲线综合」「外接球、内切球」会加权）、以及是否选做题。最后按全库相对排序分成 5 档：</p><ul><li>⭐ 很容易：约前 13% 的基础题，一般一步计算或直接套用一个概念；</li><li>⭐⭐ 较容易：约 27%，需要两步左右推理；</li><li>⭐⭐⭐ 中等：约 32%，需要组合两三个知识点；</li><li>⭐⭐⭐⭐ 较难：约 20%，多见于小题压轴或解答题后段；</li><li>⭐⭐⭐⭐⭐ 极其困难：约 8%，多为导数压轴、圆锥曲线综合或新定义题。</li></ul><p>因此同一道题在不同人眼里的体感难度可能差一星，这是正常的。你可以把它当作刷题顺序的粗略路标，而不是绝对标尺。</p></div>' +
 
