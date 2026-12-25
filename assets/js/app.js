@@ -221,7 +221,7 @@
     const KEY = 'hgs.bgm.muted';
     let muted = false;
     try { muted = localStorage.getItem(KEY) === '1'; } catch (e) {}
-    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20261225-1650');
+    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20261225-1725');
     audio.loop = true;
     audio.preload = 'auto';
     audio.volume = 0.55;
@@ -2027,7 +2027,7 @@
     if (window[key]) return window[key];
     const src = EXAM_IS_ZK ? 'data/bank_zk.js' : 'data/bank.js';
     const s = document.createElement('script');
-    s.src = src + '?v=20261225-1650';
+    s.src = src + '?v=20261225-1725';
     if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
       await new Promise((resolve, reject) => {
         s.onload = resolve;
