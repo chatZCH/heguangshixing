@@ -58,7 +58,7 @@
     const token = session?.access;
     forget();
     try { if (member && member.guest) sessionStorage.setItem('hgs.prevNick.v1', member.name); } catch {}
-    try { sessionStorage.removeItem(guestKey); } catch {}
+    try { sessionStorage.removeItem(guestKey); sessionStorage.removeItem('hgs.entered.v1'); } catch {}
     if (panel.open) panel.close();
     document.body.classList.add('hgs-locked');
     byId('accountGate').hidden = false;
@@ -170,8 +170,12 @@
       (member.admin?'<button type="button" data-hgs="report">使用统计</button>':'')+
       '<button type="button" data-hgs="logout">'+(member.guest?'更换昵称':'退出登录')+'</button></div>';
   }
+  const ENTER_KEY = 'hgs.entered.v1';
   function watchAccount() {
     let lastInput = Date.now(), pending = false, lastSent = 0, attempted = 0, lastVerified = Date.now();
+    // 本次打开网站是否已计入「使用次数」；同一标签页内刷新不重复计
+    let entered = false;
+    try { entered = sessionStorage.getItem(ENTER_KEY) === '1'; } catch {}
     async function tick() {
       if (pending || ending || document.hidden || Date.now()-attempted<15000) return;
       const active = Date.now()-lastInput<60000;
@@ -180,12 +184,16 @@
       attempted = Date.now();
       try {
         if (member.guest) {
-          if (!active) return;
-          await request({action:'visit',browser_id:member.id,name:member.name});
+          if (!active && entered) return;
+          await request({action:'visit',browser_id:member.id,name:member.name,begin:!entered});
+          entered = true;
+          try { sessionStorage.setItem(ENTER_KEY, '1'); } catch {}
           lastSent = Date.now();
           return;
         }
-        const result = await authorized({action:active?'pulse':'check'});
+        const result = await authorized((active || !entered) ? {action:'pulse',begin:!entered} : {action:'check'});
+        entered = true;
+        try { sessionStorage.setItem(ENTER_KEY, '1'); } catch {}
         if (result.id!==member.id || result.admin!==member.admin) return location.reload();
         lastVerified = Date.now();
         if (active) lastSent = lastVerified;
@@ -217,10 +225,9 @@
       const result = await authorized({action:'report',page,online});
       if (current!==sequence || !panel.open) return;
       const count = online?result.online:result.total;
-      if (page>0 && page*50>=count) return refreshReport(0);
-      reportPage = page;
+      if (page>0 && page*50>=count) return refreshReport(0);      reportPage = page;
       summary.replaceChildren();
-      for (const [label,value] of [['累计使用',result.total],['今日使用',result.today],['当前在线',result.online]]) {
+      for (const [label,value] of [['累计使用',result.total],['今日使用',result.today],['当前在线',result.online],['总使用次数',result.uses || 0]]) {
         const card = document.createElement('div');
         card.textContent = label;
         const number = document.createElement('strong');
@@ -232,6 +239,7 @@
       for (const item of result.rows) {
         const row = list.insertRow();
         row.insertCell().textContent = item.account + (item.visitor?' · '+item.visitor:' · 账号');
+        row.insertCell().textContent = String(item.visits == null ? 0 : item.visits);
         const state = row.insertCell();
         state.textContent = item.online?'● 在线':'离线';
         if (item.online) state.className = 'hgs-online';
@@ -1906,7 +1914,7 @@
     if (window[key]) return window[key];
     const src = EXAM_IS_ZK ? 'data/bank_zk.js' : 'data/bank.js';
     const s = document.createElement('script');
-    s.src = src + '?v=20261225-1135';
+    s.src = src + '?v=20261225-1205';
     if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
       await new Promise((resolve, reject) => {
         s.onload = resolve;

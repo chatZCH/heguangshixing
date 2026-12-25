@@ -2614,10 +2614,10 @@ body.hgs-locked > :not(#accountGate) { display:none!important; }
 #usagePanel { margin:auto; width:min(94vw,790px); max-width:94vw; max-height:90dvh; overflow:auto; }
 #usagePanel::backdrop { background:#081329bb; }
 .hgs-row { justify-content:space-between; margin:10px 0; }
-#usageTotals { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+#usageTotals { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
 #usageTotals div { padding:10px; border-radius:12px; font-size:13px; color:#475770; background:#eef2f6; }
 #usageTotals strong { display:block; font-size:24px; color:#10203d; }
-#usageTotals div:last-child strong,.hgs-online { color:#006c54; font-weight:bold; }
+#usageTotals div:nth-child(3) strong,.hgs-online { color:#006c54; font-weight:bold; }
 .hgs-scroll { overflow:auto; max-height:42vh; }
 .hgs-scroll table { width:100%; font-size:14px; text-align:left; white-space:nowrap; border-collapse:collapse; }
 .hgs-scroll th { position:sticky; top:0; background:#f5efdf; }
@@ -2626,12 +2626,16 @@ body.hgs-locked > :not(#accountGate) { display:none!important; }
 
 @media (max-width:640px) {
   #usagePanel { padding:18px; }
+  #usageTotals { grid-template-columns:repeat(2,1fr); }
   .hgs-scroll table,.hgs-scroll tbody { display:block; }
   .hgs-scroll thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
   .hgs-scroll tr { display:grid; grid-template-columns:1fr auto; gap:3px 8px; padding:12px 0; border-bottom:1px solid #dce2ea; }
   .hgs-scroll td { padding:0; border:none; }
   .hgs-scroll td:first-child { font-weight:bold; white-space:normal; overflow-wrap:anywhere; }
-  .hgs-scroll td:nth-child(n+3) { grid-column:1/-1; color:#46566e; font-size:13px; }
-  .hgs-scroll td:nth-child(3)::before { content:"首次使用　"; }
-  .hgs-scroll td:nth-child(4)::before { content:"最近活跃　"; }
+  .hgs-scroll td:nth-child(2), .hgs-scroll td:nth-child(3) { font-size:13px; }
+  .hgs-scroll td:nth-child(2)::before { content:"使用次数　"; color:#46566e; }
+  .hgs-scroll td:nth-child(3)::before { content:"状态　"; color:#46566e; }
+  .hgs-scroll td:nth-child(n+4) { grid-column:1/-1; color:#46566e; font-size:13px; }
+  .hgs-scroll td:nth-child(4)::before { content:"首次使用　"; }
+  .hgs-scroll td:nth-child(5)::before { content:"最近活跃　"; }
 }

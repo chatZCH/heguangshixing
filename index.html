@@ -20,8 +20,8 @@
   <meta name="theme-color" content="#101a2e">
   <title>鹤光拾星.中考高考数学真题库</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261225-1135">
-  <link rel="preload" as="script" href="assets/js/app.js?v=20261225-1135">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261225-1205">
+  <link rel="preload" as="script" href="assets/js/app.js?v=20261225-1205">
   <style>
     .wechat-browser body > :not(#wechatBrowserGate) { display: none !important; }
     @media (max-width: 760px) {
@@ -121,13 +121,13 @@
   <dialog id="usagePanel" class="hgs-card" aria-labelledby="usageTitle">
     <div class="hgs-row"><h2 id="usageTitle">使用统计</h2>
       <button type="button" id="usageClose" class="btn btn-primary">← 返回</button></div>
-    <p>同一浏览器同名访客计一次 · 北京时间 · 最近 2 分钟内活跃计为在线</p>
+    <p>同一浏览器同名访客计一次 · 北京时间 · 最近 2 分钟内活跃计为在线<br>使用次数：每次打开网站计 1 次（刷新不计）</p>
     <div id="usageTotals"></div>
     <div class="hgs-row"><label><input type="checkbox" id="usageOnline"> 只看在线</label>
       <button class="btn" type="button" id="usageRefresh">刷新</button></div>
     <div id="usageStatus" role="status"></div>
     <div class="hgs-scroll"><table>
-      <thead><tr><th>用户名</th><th>状态</th><th>首次使用</th><th>最近活跃</th></tr></thead>
+      <thead><tr><th>用户名</th><th>使用次数</th><th>状态</th><th>首次使用</th><th>最近活跃</th></tr></thead>
       <tbody id="usageList"></tbody>
     </table></div>
     <div class="hgs-row"><button type="button" class="btn" id="usagePrev">上一页</button>
@@ -468,14 +468,14 @@
   <template id="resources">
     <link data-module="math" rel="stylesheet" href="assets/vendor/katex/katex.min.css">
     <script data-module="math" src="assets/vendor/katex/katex.min.js"></script>
-    <link data-module="calculator" rel="stylesheet" href="assets/css/supercalc.css?v=20261225-1135">
-    <script data-module="plotter" src="assets/js/plotter.js?v=20261225-1135"></script>
-    <script data-module="calculator" src="assets/js/equation.js?v=20261225-1135"></script>
-    <script data-module="calculator" src="assets/js/supercalc.js?v=20261225-1135"></script>
-    <script data-module="pdf" src="assets/js/pdfexport.js?v=20261225-1135"></script>
-    <script data-module="scores" src="data/scores.js?v=20261225-1135"></script>
-    <script data-module="tags" src="data/dev_tags.js?v=20261225-1135"></script>
+    <link data-module="calculator" rel="stylesheet" href="assets/css/supercalc.css?v=20261225-1205">
+    <script data-module="plotter" src="assets/js/plotter.js?v=20261225-1205"></script>
+    <script data-module="calculator" src="assets/js/equation.js?v=20261225-1205"></script>
+    <script data-module="calculator" src="assets/js/supercalc.js?v=20261225-1205"></script>
+    <script data-module="pdf" src="assets/js/pdfexport.js?v=20261225-1205"></script>
+    <script data-module="scores" src="data/scores.js?v=20261225-1205"></script>
+    <script data-module="tags" src="data/dev_tags.js?v=20261225-1205"></script>
   </template>
-  <script src="assets/js/app.js?v=20261225-1135" onerror="document.getElementById('entryFailed').hidden=false"></script>
+  <script src="assets/js/app.js?v=20261225-1205" onerror="document.getElementById('entryFailed').hidden=false"></script>
 </body>
 </html>
