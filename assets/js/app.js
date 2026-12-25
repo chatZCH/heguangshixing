@@ -214,12 +214,14 @@
     });
   }
   /* ---------------------------------------------------------- 背景音乐 */
-  /* 进入网站后自动循环播放；浏览器若阻止自动播放，会在用户首次点击/触摸时开始。 */
+  /* 页面一打开就尝试播放（登录页也能听）；浏览器若拦截自动播放，
+     则用户第一次输入昵称 / 点击 / 触摸时立即开始。登录后不重建音频。 */
   function startBgm() {
+    if (window.__bgmAudio) return;
     const KEY = 'hgs.bgm.muted';
     let muted = false;
     try { muted = localStorage.getItem(KEY) === '1'; } catch (e) {}
-    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20261225-1645');
+    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20261225-1650');
     audio.loop = true;
     audio.preload = 'auto';
     audio.volume = 0.55;
@@ -245,7 +247,7 @@
     }
     function ensureBtn() {
       if (btn || !document.body) return;
-      if (document.body.classList.contains('hgs-locked') || document.documentElement.classList.contains('wechat-browser')) return;
+      if (document.documentElement.classList.contains('wechat-browser')) return;
       btn = document.createElement('button');
       btn.id = 'bgmToggle';
       btn.type = 'button';
@@ -271,14 +273,11 @@
     }
     document.addEventListener('pointerdown', unlock, { passive: true, capture: true });
     document.addEventListener('keydown', unlock, { capture: true });
+    /* 中文输入法/手机输入常只发 input 而不发 keydown：输入昵称时也要能起播 */
+    document.addEventListener('input', unlock, { capture: true });
+    document.addEventListener('compositionend', unlock, { capture: true });
     audio.addEventListener('play', paint);
     audio.addEventListener('pause', paint);
-    // 登录门关闭后再显示按钮
-    const wait = setInterval(() => {
-      if (document.body.classList.contains('hgs-locked')) return;
-      clearInterval(wait);
-      ensureBtn();
-    }, 400);
     ensureBtn();
     tryPlay();
   }
@@ -378,6 +377,8 @@
   if (window.__EXAM && parseHash().path !== '/exam') {
     Promise.allSettled(bankModules(window.__EXAM));
   }
+  /* 登录页就开始准备播放：在昵称框敲第一个字（或首次点击）即触发播放 */
+  startBgm();
   member = await startLogin();
   window.__hgsScope = member.guest ? '.guest.'+member.name : '.'+member.id;
   byId('accountGate').hidden = true;
@@ -2026,7 +2027,7 @@
     if (window[key]) return window[key];
     const src = EXAM_IS_ZK ? 'data/bank_zk.js' : 'data/bank.js';
     const s = document.createElement('script');
-    s.src = src + '?v=20261225-1645';
+    s.src = src + '?v=20261225-1650';
     if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
       await new Promise((resolve, reject) => {
         s.onload = resolve;

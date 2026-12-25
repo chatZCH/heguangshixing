@@ -1232,7 +1232,7 @@ textarea.plot-input { height: 82px; padding: 8px 11px; resize: vertical; line-he
 .bgm-toggle:hover { color: #fff; border-color: rgba(243, 196, 108, .5); background: rgba(16, 26, 46, .94); }
 .bgm-toggle.is-playing { color: var(--gold-2); border-color: rgba(243, 196, 108, .45); }
 body.pick-bar-visible .bgm-toggle { bottom: 86px; }
-body.hgs-locked .bgm-toggle, body.gate-locked .bgm-toggle { display: none !important; }
+body.gate-locked .bgm-toggle { display: none !important; }
 @media (max-width: 760px) {
   .bgm-toggle { right: 12px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); height: 36px; padding: 0 11px 0 9px; font-size: 12px; }
   body.pick-bar-visible .bgm-toggle { bottom: calc(138px + env(safe-area-inset-bottom, 0px)); }
@@ -2612,6 +2612,7 @@ body.pdf-transfer .pdf-result-panel { box-shadow: 0 8px 32px rgba(4, 10, 22, .12
 /* 登录和站长统计 */
 body.hgs-locked { padding:0!important; background:#060c18; }
 body.hgs-locked > :not(#accountGate) { display:none!important; }
+body.hgs-locked > #bgmToggle { display:inline-flex!important; }
 .hgs-login { min-height:100vh; min-height:100dvh; display:grid; place-items:center; padding:24px 16px;
   background-color:#060c18;
   background-image:linear-gradient(180deg,rgba(3,8,16,.5) 0%,rgba(3,8,16,.22) 42%,rgba(3,8,16,.42) 100%),url("../wechat-galaxy-20261225.jpg");
