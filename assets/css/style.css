@@ -2588,6 +2588,7 @@ body.hgs-locked > :not(#accountGate) { display:none!important; }
   background:white; border:1px solid #a7b1bf; border-radius:9px; color:#162038; }
 .hgs-login button { width:100%; min-height:45px; font-size:16px; }
 #accountToggle { background:none; color:#2a5278; border:0; cursor:pointer; }
+#accountBack { margin-top:10px; min-height:45px; font-size:15px; }
 #accountStatus { text-align:center; color:#9f351d; }
 .hgs-account { margin:12px 0; font-size:14px; color:#ffe9bc; overflow-wrap:anywhere; }
 .gate-inner .hgs-account { justify-content:center; }

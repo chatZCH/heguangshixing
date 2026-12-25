@@ -57,6 +57,7 @@
     ending = true;
     const token = session?.access;
     forget();
+    try { if (member && member.guest) sessionStorage.setItem('hgs.prevNick.v1', member.name); } catch {}
     try { sessionStorage.removeItem(guestKey); } catch {}
     if (panel.open) panel.close();
     document.body.classList.add('hgs-locked');
@@ -70,6 +71,7 @@
   const expired = e => ['expired','invalid'].includes(e.message);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const guestKey = 'hgs.visitor.v1';
+  const PREV_NICK_KEY = 'hgs.prevNick.v1';
   const validName = name => typeof name === 'string' && /^[\p{L}\p{N}_-]{1,20}$/u.test(name);
   function visitor(name) {
     let id;
@@ -84,6 +86,9 @@
   function startLogin() {
     const transfer = document.body.classList.contains('pdf-transfer');
     const nameInput = byId('accountName');
+    const backBtn = byId('accountBack');
+    let prevNick = '';
+    try { prevNick = sessionStorage.getItem(PREV_NICK_KEY) || ''; } catch {}
     let adminMode = false;
     function showForm() {
       byId('accountTitle').textContent = adminMode ? '站长登录' : '进入题库';
@@ -95,11 +100,17 @@
       nameInput.autocomplete = adminMode ? 'username' : 'off';
       submit.textContent = adminMode ? '登录' : '进入题库';
       toggle.textContent = adminMode ? '返回访客入口' : '站长登录';
+      if (backBtn) backBtn.hidden = adminMode || !prevNick;
       status.textContent = '';
     }
     showForm();
     submit.disabled = toggle.disabled = false;
     return new Promise(resolve => {
+      if (backBtn) backBtn.onclick = () => {
+        if (!prevNick || adminMode) return;
+        try { sessionStorage.setItem(guestKey, prevNick); sessionStorage.removeItem(PREV_NICK_KEY); } catch {}
+        resolve(visitor(prevNick));
+      };
       toggle.onclick = () => {
         adminMode = !adminMode;
         showForm();
@@ -137,7 +148,7 @@
           return;
         }
         submit.disabled = toggle.disabled = true;
-        try { sessionStorage.setItem(guestKey,name); } catch {}
+        try { sessionStorage.setItem(guestKey,name); sessionStorage.removeItem(PREV_NICK_KEY); } catch {}
         resolve(visitor(name));
       };
       try {
@@ -1895,7 +1906,7 @@
     if (window[key]) return window[key];
     const src = EXAM_IS_ZK ? 'data/bank_zk.js' : 'data/bank.js';
     const s = document.createElement('script');
-    s.src = src + '?v=20261225-0020';
+    s.src = src + '?v=20261225-1030';
     if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
       await new Promise((resolve, reject) => {
         s.onload = resolve;
