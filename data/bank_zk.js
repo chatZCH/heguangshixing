@@ -22,9 +22,947 @@ window.MATHBANK_ZK = {
     "provinceCount": 1,
     "source": "用户提供的2013—2025年四川中考数学试卷资料",
     "builtAt": "2026-12-20",
-    "note": "2013—2022年本批按题号独立渲染。新增题附知识点、分值及可对应答案解析；2015成都原附件误附2014答案，采用同卷公开参考资料核对；2016绵阳全部25题分值已依据原卷和《数学试卷参考答案及评分意见》核实，满分140分；第18题答案按评分意见修正为1953。2020成都原件未附答案。",
-    "modules": [],
-    "tags": []
+    "note": "2013—2022年本批按题号独立渲染。新增题附知识点、分值及可对应答案解析；2015成都原附件误附2014答案，采用同卷公开参考资料核对；2016绵阳全部25题分值已依据原卷和《数学试卷参考答案及评分意见》核实，满分140分；第18题答案按评分意见修正为1953。2020成都原件未附答案。 标签已按人教教材课次规范化（2026-12-25）：合并同义/变体写法，统一为「解直角三角形应用」「一元二次方程根的判别式」「概率与树状图法」等规范名称。",
+    "modules": [
+      {
+        "id": "数与式",
+        "name": "数与式"
+      },
+      {
+        "id": "方程与不等式",
+        "name": "方程与不等式"
+      },
+      {
+        "id": "图形与变换",
+        "name": "图形与变换"
+      },
+      {
+        "id": "统计与概率",
+        "name": "统计与概率"
+      },
+      {
+        "id": "三角形与全等",
+        "name": "三角形与全等"
+      },
+      {
+        "id": "四边形",
+        "name": "四边形"
+      },
+      {
+        "id": "函数",
+        "name": "函数"
+      },
+      {
+        "id": "圆",
+        "name": "圆"
+      },
+      {
+        "id": "综合与压轴",
+        "name": "综合与压轴"
+      }
+    ],
+    "tags": [
+      {
+        "name": "倒数",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "数轴",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "有理数",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "有理数的乘除运算",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "有理数的加减运算",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "有理数的大小比较",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "有理数的运算",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "正数和负数",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "相反数",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "科学记数法",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "绝对值",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "程序框图与计算",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "代数式求值",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "代数式的意义",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "列代数式",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "单项式",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "合并同类项",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "多项式",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "整式化简求值",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "规律探索",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "一元一次方程",
+        "module": "方程与不等式",
+        "extra": false
+      },
+      {
+        "name": "一元一次方程的应用",
+        "module": "方程与不等式",
+        "extra": false
+      },
+      {
+        "name": "一元一次方程的解",
+        "module": "方程与不等式",
+        "extra": false
+      },
+      {
+        "name": "比例的性质",
+        "module": "方程与不等式",
+        "extra": false
+      },
+      {
+        "name": "两点之间线段最短",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "余角与补角",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "平角",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "角平分线的定义",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "立体图形的展开图",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "几何体识别",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "面积",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "对顶角",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "垂线段最短",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "平行线的性质",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "平行线的判定",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "平移",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "命题与概念辨析",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "实数的大小比较",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "实数的运算",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "平方根",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "无理数",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "无理数的估算",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "立方根",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "算术平方根",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "非负数的性质",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "平面直角坐标系",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "二元一次方程组的应用",
+        "module": "方程与不等式",
+        "extra": false
+      },
+      {
+        "name": "二元一次方程的解",
+        "module": "方程与不等式",
+        "extra": false
+      },
+      {
+        "name": "二元一次方程组",
+        "module": "方程与不等式",
+        "extra": false
+      },
+      {
+        "name": "一元一次不等式",
+        "module": "方程与不等式",
+        "extra": false
+      },
+      {
+        "name": "一元一次不等式的应用",
+        "module": "方程与不等式",
+        "extra": false
+      },
+      {
+        "name": "一元一次不等式组",
+        "module": "方程与不等式",
+        "extra": false
+      },
+      {
+        "name": "不等式的性质",
+        "module": "方程与不等式",
+        "extra": false
+      },
+      {
+        "name": "扇形统计图",
+        "module": "统计与概率",
+        "extra": false
+      },
+      {
+        "name": "折线统计图",
+        "module": "统计与概率",
+        "extra": false
+      },
+      {
+        "name": "条形统计图",
+        "module": "统计与概率",
+        "extra": false
+      },
+      {
+        "name": "统计图表",
+        "module": "统计与概率",
+        "extra": false
+      },
+      {
+        "name": "频数分布直方图",
+        "module": "统计与概率",
+        "extra": false
+      },
+      {
+        "name": "三角形的内角和",
+        "module": "三角形与全等",
+        "extra": false
+      },
+      {
+        "name": "三角形的外角",
+        "module": "三角形与全等",
+        "extra": false
+      },
+      {
+        "name": "三角形的边",
+        "module": "三角形与全等",
+        "extra": false
+      },
+      {
+        "name": "三角形的重心",
+        "module": "三角形与全等",
+        "extra": false
+      },
+      {
+        "name": "三角形的面积",
+        "module": "三角形与全等",
+        "extra": false
+      },
+      {
+        "name": "多边形的内角和",
+        "module": "三角形与全等",
+        "extra": false
+      },
+      {
+        "name": "全等三角形",
+        "module": "三角形与全等",
+        "extra": false
+      },
+      {
+        "name": "全等三角形的判定",
+        "module": "三角形与全等",
+        "extra": false
+      },
+      {
+        "name": "全等三角形的性质",
+        "module": "三角形与全等",
+        "extra": false
+      },
+      {
+        "name": "角平分线的性质",
+        "module": "三角形与全等",
+        "extra": false
+      },
+      {
+        "name": "尺规作图",
+        "module": "三角形与全等",
+        "extra": false
+      },
+      {
+        "name": "轴对称",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "折叠",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "线段垂直平分线的性质",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "等腰三角形",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "等腰直角三角形",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "等边三角形",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "轴对称求最短距离",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "同底数幂的乘法",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "同底数幂的除法",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "因式分解",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "完全平方公式",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "平方差公式",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "幂的运算",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "整式的运算",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "积的乘方",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "分式方程",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "分式方程的应用",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "分式方程的增根",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "分式的化简求值",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "分式的运算",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "整数指数幂",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "负整数指数幂",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "零指数幂",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "分式有意义的条件",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "二次根式的估算",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "二次根式的性质",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "二次根式的运算",
+        "module": "数与式",
+        "extra": false
+      },
+      {
+        "name": "勾股定理",
+        "module": "三角形与全等",
+        "extra": false
+      },
+      {
+        "name": "勾股定理的应用",
+        "module": "三角形与全等",
+        "extra": false
+      },
+      {
+        "name": "直角三角形的性质",
+        "module": "三角形与全等",
+        "extra": false
+      },
+      {
+        "name": "几何体表面最短路径",
+        "module": "三角形与全等",
+        "extra": false
+      },
+      {
+        "name": "三角形中位线定理",
+        "module": "四边形",
+        "extra": false
+      },
+      {
+        "name": "平行四边形",
+        "module": "四边形",
+        "extra": false
+      },
+      {
+        "name": "平行四边形的判定",
+        "module": "四边形",
+        "extra": false
+      },
+      {
+        "name": "平行四边形的周长",
+        "module": "四边形",
+        "extra": false
+      },
+      {
+        "name": "平行四边形的性质",
+        "module": "四边形",
+        "extra": false
+      },
+      {
+        "name": "梯形",
+        "module": "四边形",
+        "extra": false
+      },
+      {
+        "name": "正方形的性质",
+        "module": "四边形",
+        "extra": false
+      },
+      {
+        "name": "正方形的判定",
+        "module": "四边形",
+        "extra": false
+      },
+      {
+        "name": "特殊四边形的性质",
+        "module": "四边形",
+        "extra": false
+      },
+      {
+        "name": "矩形的性质",
+        "module": "四边形",
+        "extra": false
+      },
+      {
+        "name": "菱形的性质",
+        "module": "四边形",
+        "extra": false
+      },
+      {
+        "name": "矩形的判定",
+        "module": "四边形",
+        "extra": false
+      },
+      {
+        "name": "菱形的判定",
+        "module": "四边形",
+        "extra": false
+      },
+      {
+        "name": "一次函数",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "一次函数的性质",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "一次函数的实际应用",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "函数图象",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "函数自变量的取值范围",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "函数自变量取值范围",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "待定系数法",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "正比例函数",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "分段函数与直线交点",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "中位数",
+        "module": "统计与概率",
+        "extra": false
+      },
+      {
+        "name": "众数",
+        "module": "统计与概率",
+        "extra": false
+      },
+      {
+        "name": "方差",
+        "module": "统计与概率",
+        "extra": false
+      },
+      {
+        "name": "加权平均数",
+        "module": "统计与概率",
+        "extra": false
+      },
+      {
+        "name": "平均数",
+        "module": "统计与概率",
+        "extra": false
+      },
+      {
+        "name": "极差",
+        "module": "统计与概率",
+        "extra": false
+      },
+      {
+        "name": "用样本估计总体",
+        "module": "统计与概率",
+        "extra": false
+      },
+      {
+        "name": "一元二次方程",
+        "module": "方程与不等式",
+        "extra": false
+      },
+      {
+        "name": "一元二次方程根与系数的关系",
+        "module": "方程与不等式",
+        "extra": false
+      },
+      {
+        "name": "一元二次方程根的判别式",
+        "module": "方程与不等式",
+        "extra": false
+      },
+      {
+        "name": "一元二次方程的应用",
+        "module": "方程与不等式",
+        "extra": false
+      },
+      {
+        "name": "一元二次方程的解",
+        "module": "方程与不等式",
+        "extra": false
+      },
+      {
+        "name": "二次函数",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "二次函数的图象与性质",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "二次函数的图象与系数的关系",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "二次函数的实际应用",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "二次函数的平移",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "二次函数综合",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "定点问题",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "中心对称",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "旋转的性质",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "圆的半径",
+        "module": "圆",
+        "extra": false
+      },
+      {
+        "name": "三角形内切圆与外接圆",
+        "module": "圆",
+        "extra": false
+      },
+      {
+        "name": "切线的性质与判定",
+        "module": "圆",
+        "extra": false
+      },
+      {
+        "name": "切线长定理",
+        "module": "圆",
+        "extra": false
+      },
+      {
+        "name": "圆内接四边形",
+        "module": "圆",
+        "extra": false
+      },
+      {
+        "name": "圆周角定理",
+        "module": "圆",
+        "extra": false
+      },
+      {
+        "name": "圆柱、圆锥的表面积",
+        "module": "圆",
+        "extra": false
+      },
+      {
+        "name": "圆的滚动与数轴",
+        "module": "圆",
+        "extra": false
+      },
+      {
+        "name": "圆的滚动轨迹",
+        "module": "圆",
+        "extra": false
+      },
+      {
+        "name": "圆的综合",
+        "module": "圆",
+        "extra": false
+      },
+      {
+        "name": "垂径定理",
+        "module": "圆",
+        "extra": false
+      },
+      {
+        "name": "弧长",
+        "module": "圆",
+        "extra": false
+      },
+      {
+        "name": "圆锥的侧面积",
+        "module": "圆",
+        "extra": false
+      },
+      {
+        "name": "扇形面积",
+        "module": "圆",
+        "extra": false
+      },
+      {
+        "name": "正多边形的性质",
+        "module": "圆",
+        "extra": false
+      },
+      {
+        "name": "圆和圆的位置关系",
+        "module": "圆",
+        "extra": false
+      },
+      {
+        "name": "几何概率",
+        "module": "统计与概率",
+        "extra": false
+      },
+      {
+        "name": "概率与树状图法",
+        "module": "统计与概率",
+        "extra": false
+      },
+      {
+        "name": "概率的计算",
+        "module": "统计与概率",
+        "extra": false
+      },
+      {
+        "name": "统计与概率",
+        "module": "统计与概率",
+        "extra": false
+      },
+      {
+        "name": "一次函数与反比例函数综合",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "反比例函数",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "反比例函数的几何综合",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "反比例函数的性质",
+        "module": "函数",
+        "extra": false
+      },
+      {
+        "name": "位似",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "平行线分线段成比例",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "相似三角形的判定与性质",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "黄金分割",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "解直角三角形",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "解直角三角形应用",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "锐角三角函数",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "三视图",
+        "module": "图形与变换",
+        "extra": false
+      },
+      {
+        "name": "存在性问题",
+        "module": "综合与压轴",
+        "extra": false
+      },
+      {
+        "name": "最值问题",
+        "module": "综合与压轴",
+        "extra": false
+      },
+      {
+        "name": "动点问题",
+        "module": "综合与压轴",
+        "extra": false
+      },
+      {
+        "name": "新定义运算",
+        "module": "综合与压轴",
+        "extra": false
+      },
+      {
+        "name": "格点多边形面积",
+        "module": "综合与压轴",
+        "extra": false
+      }
+    ]
   },
   "papers": [
     {
@@ -1252,11 +2190,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "简单几何体的三视图",
+          "name": "三视图",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "简单几何体的三视图",
+      "mainTag": "三视图",
       "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
@@ -1301,11 +2239,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "整式运算",
+          "name": "整式的运算",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "整式运算",
+      "mainTag": "整式的运算",
       "mainModule": "数与式",
       "stars": 1,
       "score": 4
@@ -1350,11 +2288,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "平面直角坐标系与象限",
+          "name": "平面直角坐标系",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "平面直角坐标系与象限",
+      "mainTag": "平面直角坐标系",
       "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
@@ -1399,11 +2337,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "统计图表读取",
+          "name": "统计图表",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "统计图表读取",
+      "mainTag": "统计图表",
       "mainModule": "统计与概率",
       "stars": 1,
       "score": 4
@@ -1546,11 +2484,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "函数图象与实际问题",
+          "name": "函数图象",
           "chapter": "函数"
         }
       ],
-      "mainTag": "函数图象与实际问题",
+      "mainTag": "函数图象",
       "mainModule": "函数",
       "stars": 2,
       "score": 4
@@ -1579,11 +2517,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "比例的性质",
-          "chapter": "数与式"
+          "chapter": "方程与不等式"
         }
       ],
       "mainTag": "比例的性质",
-      "mainModule": "数与式",
+      "mainModule": "方程与不等式",
       "stars": 1,
       "score": 4
     },
@@ -1646,11 +2584,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "正多边形与圆",
+          "name": "正多边形的性质",
           "chapter": "圆"
         }
       ],
-      "mainTag": "正多边形与圆",
+      "mainTag": "正多边形的性质",
       "mainModule": "圆",
       "stars": 2,
       "score": 4
@@ -1711,7 +2649,7 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "尺规作图",
-          "chapter": "图形与变换"
+          "chapter": "三角形与全等"
         },
         {
           "name": "勾股定理",
@@ -1719,7 +2657,7 @@ window.MATHBANK_ZK = {
         }
       ],
       "mainTag": "尺规作图",
-      "mainModule": "图形与变换",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -1746,7 +2684,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "实数运算",
+          "name": "实数的运算",
           "chapter": "数与式"
         },
         {
@@ -1754,7 +2692,7 @@ window.MATHBANK_ZK = {
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "实数运算",
+      "mainTag": "实数的运算",
       "mainModule": "数与式",
       "stars": 2,
       "score": 12
@@ -1782,7 +2720,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "平均数与加权平均数",
+          "name": "平均数",
+          "chapter": "统计与概率"
+        },
+        {
+          "name": "加权平均数",
           "chapter": "统计与概率"
         },
         {
@@ -1790,7 +2732,7 @@ window.MATHBANK_ZK = {
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "平均数与加权平均数",
+      "mainTag": "平均数",
       "mainModule": "统计与概率",
       "stars": 3,
       "score": 8
@@ -1818,12 +2760,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "三角形与全等"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "三角形与全等",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 8
     },
@@ -1854,7 +2796,7 @@ window.MATHBANK_ZK = {
           "chapter": "圆"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
@@ -1950,15 +2892,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的判别式",
+          "name": "一元二次方程根的判别式",
           "chapter": "方程与不等式"
         },
         {
-          "name": "列表法与树状图求概率",
+          "name": "概率与树状图法",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "一元二次方程的判别式",
+      "mainTag": "一元二次方程根的判别式",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 4
@@ -1986,11 +2928,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "扇形与阴影面积",
+          "name": "扇形面积",
           "chapter": "圆"
         }
       ],
-      "mainTag": "扇形与阴影面积",
+      "mainTag": "扇形面积",
       "mainModule": "圆",
       "stars": 2,
       "score": 4
@@ -2019,19 +2961,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "等腰三角形",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         },
         {
           "name": "锐角三角函数",
-          "chapter": "函数"
+          "chapter": "图形与变换"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
       "mainTag": "等腰三角形",
-      "mainModule": "三角形与全等",
+      "mainModule": "图形与变换",
       "stars": 3,
       "score": 4
     },
@@ -2058,11 +3000,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "分式运算与规律探索",
+          "name": "分式的运算",
+          "chapter": "数与式"
+        },
+        {
+          "name": "规律探索",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "分式运算与规律探索",
+      "mainTag": "分式的运算",
       "mainModule": "数与式",
       "stars": 3,
       "score": 4
@@ -2091,7 +3037,7 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "分式方程的应用",
-          "chapter": "方程与不等式"
+          "chapter": "数与式"
         },
         {
           "name": "一元一次不等式的应用",
@@ -2099,7 +3045,7 @@ window.MATHBANK_ZK = {
         }
       ],
       "mainTag": "分式方程的应用",
-      "mainModule": "方程与不等式",
+      "mainModule": "数与式",
       "stars": 3,
       "score": 8
     },
@@ -2126,15 +3072,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "轴对称与折叠",
+          "name": "轴对称",
           "chapter": "图形与变换"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "轴对称与折叠",
+      "mainTag": "轴对称",
       "mainModule": "图形与变换",
       "stars": 5,
       "score": 10
@@ -2166,7 +3112,7 @@ window.MATHBANK_ZK = {
           "chapter": "函数"
         },
         {
-          "name": "动点与存在性问题",
+          "name": "存在性问题",
           "chapter": "综合与压轴"
         }
       ],
@@ -2198,11 +3144,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "正负数的意义",
+          "name": "正数和负数",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "正负数的意义",
+      "mainTag": "正数和负数",
       "mainModule": "数与式",
       "stars": 1,
       "score": 4
@@ -2230,11 +3176,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "简单几何体的三视图",
+          "name": "三视图",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "简单几何体的三视图",
+      "mainTag": "三视图",
       "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
@@ -2295,11 +3241,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "综合与压轴"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "综合与压轴",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -2358,15 +3304,23 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "众数与中位数",
+          "name": "众数",
           "chapter": "统计与概率"
         },
         {
-          "name": "平均数与方差",
+          "name": "中位数",
+          "chapter": "统计与概率"
+        },
+        {
+          "name": "平均数",
+          "chapter": "统计与概率"
+        },
+        {
+          "name": "方差",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "众数与中位数",
+      "mainTag": "众数",
       "mainModule": "统计与概率",
       "stars": 2,
       "score": 4
@@ -2426,12 +3380,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "基本命题与概念辨析",
-          "chapter": "综合与压轴"
+          "name": "命题与概念辨析",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "基本命题与概念辨析",
-      "mainModule": "综合与压轴",
+      "mainTag": "命题与概念辨析",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -2458,16 +3412,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "线段垂直平分线",
-          "chapter": "综合与压轴"
+          "name": "线段垂直平分线的性质",
+          "chapter": "图形与变换"
         },
         {
           "name": "等腰三角形",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "线段垂直平分线",
-      "mainModule": "综合与压轴",
+      "mainTag": "线段垂直平分线的性质",
+      "mainModule": "图形与变换",
       "stars": 3,
       "score": 4
     },
@@ -2494,11 +3448,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "二次函数图象与性质",
+          "name": "二次函数的图象与性质",
           "chapter": "函数"
         }
       ],
-      "mainTag": "二次函数图象与性质",
+      "mainTag": "二次函数的图象与性质",
       "mainModule": "函数",
       "stars": 3,
       "score": 4
@@ -2590,11 +3544,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "弧长与圆锥侧面展开图",
+          "name": "弧长",
+          "chapter": "圆"
+        },
+        {
+          "name": "圆锥的侧面积",
           "chapter": "圆"
         }
       ],
-      "mainTag": "弧长与圆锥侧面展开图",
+      "mainTag": "弧长",
       "mainModule": "圆",
       "stars": 2,
       "score": 4
@@ -2654,15 +3612,19 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "平移与旋转",
+          "name": "平移",
+          "chapter": "图形与变换"
+        },
+        {
+          "name": "旋转的性质",
           "chapter": "图形与变换"
         },
         {
           "name": "规律探索",
-          "chapter": "综合与压轴"
+          "chapter": "数与式"
         }
       ],
-      "mainTag": "平移与旋转",
+      "mainTag": "平移",
       "mainModule": "图形与变换",
       "stars": 4,
       "score": 4
@@ -2690,7 +3652,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "实数运算",
+          "name": "实数的运算",
           "chapter": "数与式"
         },
         {
@@ -2698,7 +3660,7 @@ window.MATHBANK_ZK = {
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "实数运算",
+      "mainTag": "实数的运算",
       "mainModule": "数与式",
       "stars": 2
     },
@@ -2725,7 +3687,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "统计图表读取",
+          "name": "统计图表",
           "chapter": "统计与概率"
         },
         {
@@ -2733,11 +3695,11 @@ window.MATHBANK_ZK = {
           "chapter": "统计与概率"
         },
         {
-          "name": "列表法与树状图求概率",
+          "name": "概率与树状图法",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "统计图表读取",
+      "mainTag": "统计图表",
       "mainModule": "统计与概率",
       "stars": 3
     },
@@ -2764,16 +3726,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "角平分线的尺规作图",
-          "chapter": "图形与变换"
+          "name": "尺规作图",
+          "chapter": "三角形与全等"
         },
         {
           "name": "全等三角形",
           "chapter": "三角形与全等"
         }
       ],
-      "mainTag": "角平分线的尺规作图",
-      "mainModule": "图形与变换",
+      "mainTag": "尺规作图",
+      "mainModule": "三角形与全等",
       "stars": 4
     },
     {
@@ -2830,12 +3792,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "三角形与全等"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "三角形与全等",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 2
     },
     {
@@ -3001,11 +3963,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "三角形面积",
+          "name": "三角形的面积",
           "chapter": "三角形与全等"
         },
         {
-          "name": "旋转变换",
+          "name": "旋转的性质",
           "chapter": "图形与变换"
         },
         {
@@ -3013,7 +3975,7 @@ window.MATHBANK_ZK = {
           "chapter": "圆"
         }
       ],
-      "mainTag": "三角形面积",
+      "mainTag": "三角形的面积",
       "mainModule": "三角形与全等",
       "stars": 5
     },
@@ -3040,11 +4002,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "正负数的意义",
+          "name": "正数和负数",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "正负数的意义",
+      "mainTag": "正数和负数",
       "mainModule": "数与式",
       "stars": 1,
       "score": 4
@@ -3105,11 +4067,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "余角与补角",
-          "chapter": "综合与压轴"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "余角与补角",
-      "mainModule": "综合与压轴",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -3168,12 +4130,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "轴对称图形",
-          "chapter": "综合与压轴"
+          "name": "轴对称",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "轴对称图形",
-      "mainModule": "综合与压轴",
+      "mainTag": "轴对称",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -3200,16 +4162,20 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "基本命题与概念辨析",
-          "chapter": "综合与压轴"
+          "name": "命题与概念辨析",
+          "chapter": "图形与变换"
         },
         {
-          "name": "众数与方差",
+          "name": "众数",
+          "chapter": "统计与概率"
+        },
+        {
+          "name": "方差",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "基本命题与概念辨析",
-      "mainModule": "综合与压轴",
+      "mainTag": "命题与概念辨析",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -3236,11 +4202,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的判别式",
+          "name": "一元二次方程根的判别式",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的判别式",
+      "mainTag": "一元二次方程根的判别式",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 4
@@ -3300,11 +4266,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "弧长与圆锥侧面展开图",
+          "name": "弧长",
+          "chapter": "圆"
+        },
+        {
+          "name": "圆锥的侧面积",
           "chapter": "圆"
         }
       ],
-      "mainTag": "弧长与圆锥侧面展开图",
+      "mainTag": "弧长",
       "mainModule": "圆",
       "stars": 2,
       "score": 4
@@ -3332,11 +4302,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "二次函数图象与性质",
+          "name": "二次函数的图象与性质",
           "chapter": "函数"
         }
       ],
-      "mainTag": "二次函数图象与性质",
+      "mainTag": "二次函数的图象与性质",
       "mainModule": "函数",
       "stars": 3,
       "score": 4
@@ -3397,11 +4367,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "综合与压轴"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "综合与压轴",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -3432,8 +4402,8 @@ window.MATHBANK_ZK = {
           "chapter": "数与式"
         },
         {
-          "name": "平面直角坐标系与象限",
-          "chapter": "综合与压轴"
+          "name": "平面直角坐标系",
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "非负数的性质",
@@ -3465,15 +4435,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "等腰直角三角形",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         },
         {
           "name": "垂线段最短",
-          "chapter": "综合与压轴"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "等腰直角三角形",
-      "mainModule": "三角形与全等",
+      "mainModule": "图形与变换",
       "stars": 4,
       "score": 4
     },
@@ -3500,7 +4470,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "实数运算",
+          "name": "实数的运算",
           "chapter": "数与式"
         },
         {
@@ -3508,7 +4478,7 @@ window.MATHBANK_ZK = {
           "chapter": "数与式"
         }
       ],
-      "mainTag": "实数运算",
+      "mainTag": "实数的运算",
       "mainModule": "数与式",
       "stars": 2,
       "score": 10
@@ -3536,7 +4506,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "统计图表读取",
+          "name": "统计图表",
           "chapter": "统计与概率"
         },
         {
@@ -3544,11 +4514,11 @@ window.MATHBANK_ZK = {
           "chapter": "统计与概率"
         },
         {
-          "name": "列表法与树状图求概率",
+          "name": "概率与树状图法",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "统计图表读取",
+      "mainTag": "统计图表",
       "mainModule": "统计与概率",
       "stars": 3,
       "score": 8
@@ -3576,12 +4546,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "三角形与全等"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "三角形与全等",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 8
     },
@@ -3644,7 +4614,7 @@ window.MATHBANK_ZK = {
           "chapter": "圆"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
@@ -3708,11 +4678,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的根与系数",
+          "name": "一元二次方程根与系数的关系",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的根与系数",
+      "mainTag": "一元二次方程根与系数的关系",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 4
@@ -3745,7 +4715,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "解直角三角形",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "圆周角定理",
@@ -3777,15 +4747,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "尺规作图",
-          "chapter": "图形与变换"
+          "chapter": "三角形与全等"
         },
         {
           "name": "等腰三角形",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "尺规作图",
-      "mainModule": "图形与变换",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -3812,16 +4782,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "三角形中位线",
-          "chapter": "三角形与全等"
+          "name": "三角形中位线定理",
+          "chapter": "四边形"
         },
         {
-          "name": "相似三角形面积比",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "三角形中位线",
-      "mainModule": "三角形与全等",
+      "mainTag": "三角形中位线定理",
+      "mainModule": "四边形",
       "stars": 4,
       "score": 4
     },
@@ -3849,7 +4819,7 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "分式方程的应用",
-          "chapter": "方程与不等式"
+          "chapter": "数与式"
         },
         {
           "name": "一次函数的实际应用",
@@ -3857,7 +4827,7 @@ window.MATHBANK_ZK = {
         }
       ],
       "mainTag": "分式方程的应用",
-      "mainModule": "方程与不等式",
+      "mainModule": "数与式",
       "stars": 3,
       "score": 8
     },
@@ -3928,8 +4898,8 @@ window.MATHBANK_ZK = {
           "chapter": "函数"
         },
         {
-          "name": "平行四边形的存在性",
-          "chapter": "四边形"
+          "name": "存在性问题",
+          "chapter": "综合与压轴"
         }
       ],
       "mainTag": "二次函数综合",
@@ -4056,12 +5026,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "轴对称图形",
-          "chapter": "综合与压轴"
+          "name": "轴对称",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "轴对称图形",
-      "mainModule": "综合与压轴",
+      "mainTag": "轴对称",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -4088,11 +5058,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "简单几何体的三视图",
+          "name": "三视图",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "简单几何体的三视图",
+      "mainTag": "三视图",
       "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
@@ -4121,11 +5091,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "综合与压轴"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "综合与压轴",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -4184,12 +5154,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "多边形的内角和与对角线",
-          "chapter": "四边形"
+          "name": "多边形的内角和",
+          "chapter": "三角形与全等"
         }
       ],
-      "mainTag": "多边形的内角和与对角线",
-      "mainModule": "四边形",
+      "mainTag": "多边形的内角和",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -4252,12 +5222,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "基本命题与概念辨析",
-          "chapter": "综合与压轴"
+          "name": "命题与概念辨析",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "基本命题与概念辨析",
-      "mainModule": "综合与压轴",
+      "mainTag": "命题与概念辨析",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -4289,7 +5259,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "等腰三角形",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "全等三角形",
@@ -4320,11 +5290,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "二次函数图象与性质",
+          "name": "二次函数的图象与性质",
           "chapter": "函数"
         }
       ],
-      "mainTag": "二次函数图象与性质",
+      "mainTag": "二次函数的图象与性质",
       "mainModule": "函数",
       "stars": 3,
       "score": 4
@@ -4352,11 +5322,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "众数与中位数",
+          "name": "众数",
+          "chapter": "统计与概率"
+        },
+        {
+          "name": "中位数",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "众数与中位数",
+      "mainTag": "众数",
       "mainModule": "统计与概率",
       "stars": 1,
       "score": 4
@@ -4384,11 +5358,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "二次根式与分式的有意义条件",
+          "name": "分式有意义的条件",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "二次根式与分式的有意义条件",
+      "mainTag": "分式有意义的条件",
       "mainModule": "数与式",
       "stars": 2,
       "score": 4
@@ -4416,7 +5390,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "平移变换",
+          "name": "平移",
           "chapter": "图形与变换"
         },
         {
@@ -4424,7 +5398,7 @@ window.MATHBANK_ZK = {
           "chapter": "四边形"
         }
       ],
-      "mainTag": "平移变换",
+      "mainTag": "平移",
       "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
@@ -4453,11 +5427,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "分式方程的增根",
-          "chapter": "方程与不等式"
+          "chapter": "数与式"
         }
       ],
       "mainTag": "分式方程的增根",
-      "mainModule": "方程与不等式",
+      "mainModule": "数与式",
       "stars": 3,
       "score": 4
     },
@@ -4488,8 +5462,8 @@ window.MATHBANK_ZK = {
           "chapter": "四边形"
         },
         {
-          "name": "三角形中位线",
-          "chapter": "三角形与全等"
+          "name": "三角形中位线定理",
+          "chapter": "四边形"
         }
       ],
       "mainTag": "菱形的性质",
@@ -4556,11 +5530,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "实数运算",
+          "name": "实数的运算",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "实数运算",
+      "mainTag": "实数的运算",
       "mainModule": "数与式",
       "stars": 2
     },
@@ -4622,15 +5596,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "统计图表读取",
+          "name": "统计图表",
           "chapter": "统计与概率"
         },
         {
-          "name": "列表法与树状图求概率",
+          "name": "概率与树状图法",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "统计图表读取",
+      "mainTag": "统计图表",
       "mainModule": "统计与概率",
       "stars": 3
     },
@@ -4657,12 +5631,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "三角形与全等"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "三角形与全等",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 3
     },
     {
@@ -4693,7 +5667,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "轴对称求最短距离",
-          "chapter": "综合与压轴"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "一次函数与反比例函数综合",
@@ -4762,7 +5736,7 @@ window.MATHBANK_ZK = {
           "chapter": "函数"
         },
         {
-          "name": "旋转变换",
+          "name": "旋转的性质",
           "chapter": "图形与变换"
         }
       ],
@@ -4858,11 +5832,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "综合与压轴"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "综合与压轴",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 3
     },
@@ -4889,12 +5863,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "轴对称图形",
-          "chapter": "综合与压轴"
+          "name": "轴对称",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "轴对称图形",
-      "mainModule": "综合与压轴",
+      "mainTag": "轴对称",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 3
     },
@@ -4921,11 +5895,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "整式运算",
+          "name": "整式的运算",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "整式运算",
+      "mainTag": "整式的运算",
       "mainModule": "数与式",
       "stars": 2,
       "score": 3
@@ -4953,11 +5927,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "平均数与方差",
+          "name": "平均数",
+          "chapter": "统计与概率"
+        },
+        {
+          "name": "方差",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "平均数与方差",
+      "mainTag": "平均数",
       "mainModule": "统计与概率",
       "stars": 2,
       "score": 3
@@ -4985,11 +5963,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "矩形与菱形的性质",
+          "name": "矩形的性质",
+          "chapter": "四边形"
+        },
+        {
+          "name": "菱形的性质",
           "chapter": "四边形"
         }
       ],
-      "mainTag": "矩形与菱形的性质",
+      "mainTag": "矩形的性质",
       "mainModule": "四边形",
       "stars": 2,
       "score": 3
@@ -5022,7 +6004,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "等腰三角形",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "圆周角定理",
@@ -5085,11 +6067,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "二次函数图象与性质",
+          "name": "二次函数的图象与性质",
           "chapter": "函数"
         }
       ],
-      "mainTag": "二次函数图象与性质",
+      "mainTag": "二次函数的图象与性质",
       "mainModule": "函数",
       "stars": 2,
       "score": 3
@@ -5189,12 +6171,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "平面直角坐标系与象限",
-          "chapter": "综合与压轴"
+          "name": "平面直角坐标系",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "平面直角坐标系与象限",
-      "mainModule": "综合与压轴",
+      "mainTag": "平面直角坐标系",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 3
     },
@@ -5221,11 +6203,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "众数与中位数",
+          "name": "众数",
+          "chapter": "统计与概率"
+        },
+        {
+          "name": "中位数",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "众数与中位数",
+      "mainTag": "众数",
       "mainModule": "统计与概率",
       "stars": 1,
       "score": 3
@@ -5253,11 +6239,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的根与系数",
+          "name": "一元二次方程根与系数的关系",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的根与系数",
+      "mainTag": "一元二次方程根与系数的关系",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 3
@@ -5289,8 +6275,8 @@ window.MATHBANK_ZK = {
           "chapter": "圆"
         },
         {
-          "name": "等腰梯形",
-          "chapter": "综合与压轴"
+          "name": "梯形",
+          "chapter": "四边形"
         }
       ],
       "mainTag": "切线长定理",
@@ -5321,11 +6307,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "实数运算",
+          "name": "实数的运算",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "实数运算",
+      "mainTag": "实数的运算",
       "mainModule": "数与式",
       "stars": 2,
       "score": 6
@@ -5421,7 +6407,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "统计图表读取",
+          "name": "统计图表",
           "chapter": "统计与概率"
         },
         {
@@ -5429,11 +6415,11 @@ window.MATHBANK_ZK = {
           "chapter": "统计与概率"
         },
         {
-          "name": "列表法与树状图求概率",
+          "name": "概率与树状图法",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "统计图表读取",
+      "mainTag": "统计图表",
       "mainModule": "统计与概率",
       "stars": 3,
       "score": 7
@@ -5529,12 +6515,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "三角形与全等"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "三角形与全等",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 3,
       "score": 8
     },
@@ -5566,7 +6552,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "锐角三角函数",
-          "chapter": "函数"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "切线的性质与判定",
@@ -5601,8 +6587,8 @@ window.MATHBANK_ZK = {
           "chapter": "函数"
         },
         {
-          "name": "正方形的存在性",
-          "chapter": "四边形"
+          "name": "存在性问题",
+          "chapter": "综合与压轴"
         }
       ],
       "mainTag": "二次函数综合",
@@ -5633,11 +6619,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "整式运算",
+          "name": "整式的运算",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "整式运算",
+      "mainTag": "整式的运算",
       "mainModule": "数与式",
       "stars": 2,
       "score": 4
@@ -5666,11 +6652,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "余角与补角",
-          "chapter": "综合与压轴"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "余角与补角",
-      "mainModule": "综合与压轴",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -5729,11 +6715,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "众数与中位数",
+          "name": "众数",
+          "chapter": "统计与概率"
+        },
+        {
+          "name": "中位数",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "众数与中位数",
+      "mainTag": "众数",
       "mainModule": "统计与概率",
       "stars": 2,
       "score": 4
@@ -5761,11 +6751,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "二元一次方程的应用",
+          "name": "二元一次方程组的应用",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "二元一次方程的应用",
+      "mainTag": "二元一次方程组的应用",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 4
@@ -5825,12 +6815,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "正多边形与面积",
-          "chapter": "四边形"
+          "name": "正多边形的性质",
+          "chapter": "圆"
         }
       ],
-      "mainTag": "正多边形与面积",
-      "mainModule": "四边形",
+      "mainTag": "正多边形的性质",
+      "mainModule": "圆",
       "stars": 2,
       "score": 4
     },
@@ -5858,11 +6848,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "比例的性质",
-          "chapter": "综合与压轴"
+          "chapter": "方程与不等式"
         }
       ],
       "mainTag": "比例的性质",
-      "mainModule": "综合与压轴",
+      "mainModule": "方程与不等式",
       "stars": 2,
       "score": 4
     },
@@ -5894,7 +6884,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "轴对称求最短距离",
-          "chapter": "综合与压轴"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "圆的综合",
@@ -5957,11 +6947,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "整式运算",
+          "name": "整式的运算",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "整式运算",
+      "mainTag": "整式的运算",
       "mainModule": "数与式",
       "stars": 1,
       "score": 4
@@ -6053,16 +7043,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "角平分线的尺规作图",
-          "chapter": "图形与变换"
+          "name": "尺规作图",
+          "chapter": "三角形与全等"
         },
         {
           "name": "勾股定理",
           "chapter": "三角形与全等"
         }
       ],
-      "mainTag": "角平分线的尺规作图",
-      "mainModule": "图形与变换",
+      "mainTag": "尺规作图",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -6125,7 +7115,7 @@ window.MATHBANK_ZK = {
           "chapter": "四边形"
         },
         {
-          "name": "旋转变换",
+          "name": "旋转的性质",
           "chapter": "图形与变换"
         }
       ],
@@ -6157,11 +7147,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "实数运算",
+          "name": "实数的运算",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "实数运算",
+      "mainTag": "实数的运算",
       "mainModule": "数与式",
       "stars": 2
     },
@@ -6219,7 +7209,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "统计图表读取",
+          "name": "统计图表",
           "chapter": "统计与概率"
         },
         {
@@ -6227,11 +7217,11 @@ window.MATHBANK_ZK = {
           "chapter": "统计与概率"
         },
         {
-          "name": "列表法与树状图求概率",
+          "name": "概率与树状图法",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "统计图表读取",
+      "mainTag": "统计图表",
       "mainModule": "统计与概率",
       "stars": 3
     },
@@ -6258,11 +7248,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的根与系数",
+          "name": "一元二次方程根与系数的关系",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的根与系数",
+      "mainTag": "一元二次方程根与系数的关系",
       "mainModule": "方程与不等式",
       "stars": 3
     },
@@ -6324,7 +7314,7 @@ window.MATHBANK_ZK = {
           "chapter": "圆"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
@@ -6356,7 +7346,7 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "分式方程的应用",
-          "chapter": "方程与不等式"
+          "chapter": "数与式"
         },
         {
           "name": "二次函数的实际应用",
@@ -6364,7 +7354,7 @@ window.MATHBANK_ZK = {
         }
       ],
       "mainTag": "分式方程的应用",
-      "mainModule": "方程与不等式",
+      "mainModule": "数与式",
       "stars": 4
     },
     {
@@ -6390,15 +7380,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "轴对称与折叠",
+          "name": "轴对称",
           "chapter": "图形与变换"
         },
         {
-          "name": "动点与最值",
+          "name": "最值问题",
           "chapter": "综合与压轴"
         }
       ],
-      "mainTag": "轴对称与折叠",
+      "mainTag": "轴对称",
       "mainModule": "图形与变换",
       "stars": 5
     },
@@ -6492,12 +7482,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "中心对称图形",
-          "chapter": "综合与压轴"
+          "name": "中心对称",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "中心对称图形",
-      "mainModule": "综合与压轴",
+      "mainTag": "中心对称",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -6525,11 +7515,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "综合与压轴"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "综合与压轴",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -6588,11 +7578,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "简单几何体的三视图",
+          "name": "三视图",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "简单几何体的三视图",
+      "mainTag": "三视图",
       "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
@@ -6620,11 +7610,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "平均数与加权平均数",
+          "name": "平均数",
+          "chapter": "统计与概率"
+        },
+        {
+          "name": "加权平均数",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "平均数与加权平均数",
+      "mainTag": "平均数",
       "mainModule": "统计与概率",
       "stars": 2,
       "score": 4
@@ -6652,15 +7646,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "旋转变换",
+          "name": "旋转的性质",
           "chapter": "图形与变换"
         },
         {
-          "name": "点的坐标",
-          "chapter": "综合与压轴"
+          "name": "平面直角坐标系",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "旋转变换",
+      "mainTag": "旋转的性质",
       "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
@@ -6688,12 +7682,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "正多边形与角度",
-          "chapter": "四边形"
+          "name": "正多边形的性质",
+          "chapter": "圆"
         }
       ],
-      "mainTag": "正多边形与角度",
-      "mainModule": "四边形",
+      "mainTag": "正多边形的性质",
+      "mainModule": "圆",
       "stars": 2,
       "score": 4
     },
@@ -6792,15 +7786,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "平移变换",
+          "name": "平移",
           "chapter": "图形与变换"
         },
         {
           "name": "锐角三角函数",
-          "chapter": "函数"
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "平移变换",
+      "mainTag": "平移",
       "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
@@ -6832,7 +7826,7 @@ window.MATHBANK_ZK = {
           "chapter": "四边形"
         },
         {
-          "name": "动点与最值",
+          "name": "最值问题",
           "chapter": "综合与压轴"
         }
       ],
@@ -6864,11 +7858,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "二次根式运算",
+          "name": "二次根式的运算",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "二次根式运算",
+      "mainTag": "二次根式的运算",
       "mainModule": "数与式",
       "stars": 1,
       "score": 4
@@ -6961,15 +7955,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "尺规作图",
-          "chapter": "图形与变换"
+          "chapter": "三角形与全等"
         },
         {
           "name": "规律探索",
-          "chapter": "综合与压轴"
+          "chapter": "数与式"
         }
       ],
       "mainTag": "尺规作图",
-      "mainModule": "图形与变换",
+      "mainModule": "三角形与全等",
       "stars": 3,
       "score": 4
     },
@@ -7000,8 +7994,8 @@ window.MATHBANK_ZK = {
           "chapter": "四边形"
         },
         {
-          "name": "圆与最值",
-          "chapter": "圆"
+          "name": "最值问题",
+          "chapter": "综合与压轴"
         }
       ],
       "mainTag": "正方形的性质",
@@ -7095,11 +8089,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "分式方程的应用",
-          "chapter": "方程与不等式"
+          "chapter": "数与式"
         }
       ],
       "mainTag": "分式方程的应用",
-      "mainModule": "方程与不等式",
+      "mainModule": "数与式",
       "stars": 2
     },
     {
@@ -7125,7 +8119,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "统计图表读取",
+          "name": "统计图表",
           "chapter": "统计与概率"
         },
         {
@@ -7133,11 +8127,11 @@ window.MATHBANK_ZK = {
           "chapter": "统计与概率"
         },
         {
-          "name": "列表法与树状图求概率",
+          "name": "概率与树状图法",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "统计图表读取",
+      "mainTag": "统计图表",
       "mainModule": "统计与概率",
       "stars": 3
     },
@@ -7164,7 +8158,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "相交圆",
+          "name": "圆和圆的位置关系",
           "chapter": "圆"
         },
         {
@@ -7172,7 +8166,7 @@ window.MATHBANK_ZK = {
           "chapter": "圆"
         }
       ],
-      "mainTag": "相交圆",
+      "mainTag": "圆和圆的位置关系",
       "mainModule": "圆",
       "stars": 3
     },
@@ -7203,7 +8197,11 @@ window.MATHBANK_ZK = {
           "chapter": "函数"
         },
         {
-          "name": "轴对称与旋转",
+          "name": "轴对称",
+          "chapter": "图形与变换"
+        },
+        {
+          "name": "旋转的性质",
           "chapter": "图形与变换"
         }
       ],
@@ -7234,16 +8232,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "三角形与全等"
-        },
-        {
-          "name": "测量方案",
-          "chapter": "综合与压轴"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "三角形与全等",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 4
     },
     {
@@ -7269,8 +8263,8 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "三角形中位线",
-          "chapter": "三角形与全等"
+          "name": "三角形中位线定理",
+          "chapter": "四边形"
         },
         {
           "name": "二次函数综合",
@@ -7281,8 +8275,8 @@ window.MATHBANK_ZK = {
           "chapter": "函数"
         }
       ],
-      "mainTag": "三角形中位线",
-      "mainModule": "三角形与全等",
+      "mainTag": "三角形中位线定理",
+      "mainModule": "四边形",
       "stars": 5
     },
     {
@@ -7308,11 +8302,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "正负数的意义",
+          "name": "正数和负数",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "正负数的意义",
+      "mainTag": "正数和负数",
       "mainModule": "数与式",
       "stars": 1,
       "score": 4
@@ -7340,12 +8334,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "轴对称图形",
-          "chapter": "综合与压轴"
+          "name": "轴对称",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "轴对称图形",
-      "mainModule": "综合与压轴",
+      "mainTag": "轴对称",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -7404,15 +8398,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆柱侧面展开图",
+          "name": "圆柱、圆锥的表面积",
           "chapter": "圆"
         },
         {
           "name": "两点之间线段最短",
-          "chapter": "综合与压轴"
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "圆柱侧面展开图",
+      "mainTag": "圆柱、圆锥的表面积",
       "mainModule": "圆",
       "stars": 4,
       "score": 4
@@ -7440,11 +8434,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "整式运算",
+          "name": "整式的运算",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "整式运算",
+      "mainTag": "整式的运算",
       "mainModule": "数与式",
       "stars": 2,
       "score": 4
@@ -7472,11 +8466,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的判别式",
+          "name": "一元二次方程根的判别式",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的判别式",
+      "mainTag": "一元二次方程根的判别式",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 4
@@ -7504,12 +8498,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "多边形内角和",
-          "chapter": "四边形"
+          "name": "多边形的内角和",
+          "chapter": "三角形与全等"
         }
       ],
-      "mainTag": "多边形内角和",
-      "mainModule": "四边形",
+      "mainTag": "多边形的内角和",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -7537,11 +8531,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "分式方程的增根",
-          "chapter": "方程与不等式"
+          "chapter": "数与式"
         }
       ],
       "mainTag": "分式方程的增根",
-      "mainModule": "方程与不等式",
+      "mainModule": "数与式",
       "stars": 2,
       "score": 4
     },
@@ -7568,16 +8562,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "线段垂直平分线",
-          "chapter": "综合与压轴"
+          "name": "线段垂直平分线的性质",
+          "chapter": "图形与变换"
         },
         {
           "name": "勾股定理",
           "chapter": "三角形与全等"
         }
       ],
-      "mainTag": "线段垂直平分线",
-      "mainModule": "综合与压轴",
+      "mainTag": "线段垂直平分线的性质",
+      "mainModule": "图形与变换",
       "stars": 3,
       "score": 4
     },
@@ -7604,11 +8598,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "二次函数图象与性质",
+          "name": "二次函数的图象与性质",
           "chapter": "函数"
         }
       ],
-      "mainTag": "二次函数图象与性质",
+      "mainTag": "二次函数的图象与性质",
       "mainModule": "函数",
       "stars": 4,
       "score": 4
@@ -7636,11 +8630,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "数轴与实数大小比较",
+          "name": "实数的大小比较",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "数轴与实数大小比较",
+      "mainTag": "实数的大小比较",
       "mainModule": "数与式",
       "stars": 2,
       "score": 4
@@ -7700,11 +8694,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "平均数与加权平均数",
+          "name": "平均数",
+          "chapter": "统计与概率"
+        },
+        {
+          "name": "加权平均数",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "平均数与加权平均数",
+      "mainTag": "平均数",
       "mainModule": "统计与概率",
       "stars": 2,
       "score": 4
@@ -7772,8 +8770,8 @@ window.MATHBANK_ZK = {
           "chapter": "四边形"
         },
         {
-          "name": "折叠与最值",
-          "chapter": "图形与变换"
+          "name": "最值问题",
+          "chapter": "综合与压轴"
         }
       ],
       "mainTag": "正方形的性质",
@@ -7804,11 +8802,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "实数运算",
+          "name": "实数的运算",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "实数运算",
+      "mainTag": "实数的运算",
       "mainModule": "数与式",
       "stars": 2
     },
@@ -7901,12 +8899,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "三角形与全等"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "三角形与全等",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 2
     },
     {
@@ -7937,7 +8935,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "等腰三角形",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "圆内接四边形",
@@ -8002,19 +9000,23 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "统计图表读取",
+          "name": "统计图表",
           "chapter": "统计与概率"
         },
         {
-          "name": "众数与中位数",
+          "name": "众数",
           "chapter": "统计与概率"
         },
         {
-          "name": "列表法与树状图求概率",
+          "name": "中位数",
+          "chapter": "统计与概率"
+        },
+        {
+          "name": "概率与树状图法",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "统计图表读取",
+      "mainTag": "统计图表",
       "mainModule": "统计与概率",
       "stars": 3
     },
@@ -8045,8 +9047,8 @@ window.MATHBANK_ZK = {
           "chapter": "函数"
         },
         {
-          "name": "直角三角形的存在性",
-          "chapter": "三角形与全等"
+          "name": "存在性问题",
+          "chapter": "综合与压轴"
         }
       ],
       "mainTag": "一次函数与反比例函数综合",
@@ -8080,7 +9082,7 @@ window.MATHBANK_ZK = {
           "chapter": "圆"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
@@ -8115,7 +9117,7 @@ window.MATHBANK_ZK = {
           "chapter": "函数"
         },
         {
-          "name": "动点与最值",
+          "name": "最值问题",
           "chapter": "综合与压轴"
         }
       ],
@@ -8146,11 +9148,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解一元一次不等式",
+          "name": "一元一次不等式",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "解一元一次不等式",
+      "mainTag": "一元一次不等式",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 3
@@ -8178,12 +9180,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "简单几何体的三视图",
-          "chapter": "图形与几何"
+          "name": "三视图",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "简单几何体的三视图",
-      "mainModule": "图形与几何",
+      "mainTag": "三视图",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 3
     },
@@ -8247,11 +9249,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "多边形的内角和",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "多边形的内角和",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 3
     },
@@ -8311,11 +9313,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行四边形的判定",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "平行四边形的判定",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 3
     },
@@ -8415,7 +9417,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "轴对称",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "二次函数的图象与性质",
@@ -8447,19 +9449,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "菱形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
-          "name": "垂直平分线的性质",
-          "chapter": "图形与几何"
+          "name": "线段垂直平分线的性质",
+          "chapter": "图形与变换"
         },
         {
           "name": "全等三角形的性质",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "菱形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 4,
       "score": 3
     },
@@ -8555,15 +9557,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "平角",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 3
     },
@@ -8623,11 +9625,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "相似三角形的判定与性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "相似三角形的判定与性质",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
     },
@@ -8765,11 +9767,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "全等三角形的判定",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "全等三角形的判定",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 2
     },
     {
@@ -8826,15 +9828,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "列表法与树状图",
+          "name": "概率与树状图法",
           "chapter": "统计与概率"
         },
         {
-          "name": "概率",
+          "name": "概率的计算",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "列表法与树状图",
+      "mainTag": "概率与树状图法",
       "mainModule": "统计与概率",
       "stars": 3
     },
@@ -8901,15 +9903,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "勾股定理的应用",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
-          "name": "解直角三角形的应用",
-          "chapter": "图形与几何"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "勾股定理的应用",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 3
     },
     {
@@ -8936,19 +9938,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的判定",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
-          "name": "垂直平分线的性质",
-          "chapter": "图形与几何"
+          "name": "线段垂直平分线的性质",
+          "chapter": "图形与变换"
         },
         {
           "name": "扇形面积",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "平行线的判定",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 4
     },
     {
@@ -9010,19 +10012,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "矩形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "正方形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "矩形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 5
     },
     {
@@ -9080,12 +10082,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "组合体的三视图",
-          "chapter": "图形与几何"
+          "name": "三视图",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "组合体的三视图",
-      "mainModule": "图形与几何",
+      "mainTag": "三视图",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -9153,15 +10155,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "三角形的外角",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -9221,15 +10223,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "线段垂直平分线的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "线段垂直平分线的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 3,
       "score": 4
     },
@@ -9357,15 +10359,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "垂径定理",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "垂径定理",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 2,
       "score": 4
     },
@@ -9392,16 +10394,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "投影与视图",
-          "chapter": "图形与几何"
+          "name": "三视图",
+          "chapter": "图形与变换"
         },
         {
           "name": "面积",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "投影与视图",
-      "mainModule": "图形与几何",
+      "mainTag": "三视图",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -9525,15 +10527,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "角平分线的定义",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "三角形的外角",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "角平分线的定义",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -9561,11 +10563,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "三角形中位线定理",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "三角形中位线定理",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 4
     },
@@ -9671,11 +10673,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解一元一次不等式组",
+          "name": "一元一次不等式组",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "解一元一次不等式组",
+      "mainTag": "一元一次不等式组",
       "mainModule": "方程与不等式",
       "stars": 3
     },
@@ -9710,7 +10712,7 @@ window.MATHBANK_ZK = {
           "chapter": "统计与概率"
         },
         {
-          "name": "概率",
+          "name": "概率的计算",
           "chapter": "统计与概率"
         }
       ],
@@ -9741,12 +10743,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "图形与几何"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "图形与几何",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 2
     },
     {
@@ -9772,7 +10774,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         },
         {
@@ -9781,10 +10783,10 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "平移",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 4
     },
@@ -9843,20 +10845,20 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆的切线",
-          "chapter": "图形与几何"
+          "name": "切线的性质与判定",
+          "chapter": "圆"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "一次函数",
           "chapter": "函数"
         }
       ],
-      "mainTag": "圆的切线",
-      "mainModule": "图形与几何",
+      "mainTag": "切线的性质与判定",
+      "mainModule": "圆",
       "stars": 4,
       "score": 5
     },
@@ -9915,19 +10917,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "菱形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
-          "name": "垂直平分线的性质",
-          "chapter": "图形与几何"
+          "name": "线段垂直平分线的性质",
+          "chapter": "图形与变换"
         },
         {
           "name": "全等三角形的判定",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "菱形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 4
     },
     {
@@ -9953,20 +10955,20 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "等腰三角形的性质",
-          "chapter": "图形与几何"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         },
         {
           "name": "平行线的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
-          "name": "圆的切线",
-          "chapter": "图形与几何"
+          "name": "切线的性质与判定",
+          "chapter": "圆"
         }
       ],
-      "mainTag": "等腰三角形的性质",
-      "mainModule": "图形与几何",
+      "mainTag": "等腰三角形",
+      "mainModule": "图形与变换",
       "stars": 4
     },
     {
@@ -10096,11 +11098,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -10160,15 +11162,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "角平分线的性质",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "解直角三角形",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "角平分线的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 4,
       "score": 4
     },
@@ -10260,11 +11262,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "尺规作图",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "尺规作图",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -10324,11 +11326,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "勾股定理",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 4,
       "score": 4
     },
@@ -10424,11 +11426,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆周角定理",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆周角定理",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 2,
       "score": 4
     },
@@ -10488,15 +11490,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "矩形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "折叠",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "矩形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 4
     },
@@ -10587,15 +11589,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "全等三角形的判定",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "平行线的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "全等三角形的判定",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 3
     },
     {
@@ -10660,8 +11662,8 @@ window.MATHBANK_ZK = {
           "chapter": "方程与不等式"
         },
         {
-          "name": "根的判别式",
-          "chapter": "数与式"
+          "name": "一元二次方程根的判别式",
+          "chapter": "方程与不等式"
         }
       ],
       "mainTag": "一元二次方程的解",
@@ -10727,15 +11729,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "切线的性质与判定",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         },
         {
           "name": "圆的半径",
-          "chapter": "数与式"
+          "chapter": "圆"
         }
       ],
       "mainTag": "切线的性质与判定",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 3
     },
     {
@@ -10797,15 +11799,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "正方形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
-          "name": "相似三角形",
-          "chapter": "图形与几何"
+          "name": "相似三角形的判定与性质",
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "正方形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 5
     },
     {
@@ -10867,7 +11869,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "平移",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "数轴",
@@ -10938,12 +11940,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "组合体的三视图",
-          "chapter": "图形与几何"
+          "name": "三视图",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "组合体的三视图",
-      "mainModule": "图形与几何",
+      "mainTag": "三视图",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 3
     },
@@ -11011,15 +12013,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆周角定理",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         },
         {
           "name": "圆内接四边形",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆周角定理",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 2,
       "score": 3
     },
@@ -11079,15 +12081,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "旋转的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "旋转的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
     },
@@ -11155,7 +12157,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "函数图象",
@@ -11287,19 +12289,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "多边形的内角和",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "三角形的内角和",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "全等三角形的判定",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "多边形的内角和",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 3,
       "score": 4
     },
@@ -11363,11 +12365,11 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "折叠",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "解直角三角形",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "反比例函数的几何综合",
@@ -11399,15 +12401,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆周角定理",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "圆周角定理",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 4,
       "score": 4
     },
@@ -11439,7 +12441,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "锐角三角函数",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "实数的运算",
@@ -11501,15 +12503,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "矩形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "菱形的判定",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "矩形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 4
     },
     {
@@ -11539,7 +12541,7 @@ window.MATHBANK_ZK = {
           "chapter": "统计与概率"
         },
         {
-          "name": "概率",
+          "name": "概率的计算",
           "chapter": "统计与概率"
         },
         {
@@ -11574,16 +12576,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "图形与几何"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "图形与几何",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 4
     },
     {
@@ -11683,20 +12685,20 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "等腰三角形的性质",
-          "chapter": "图形与几何"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         },
         {
           "name": "直角三角形的性质",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
-      "mainTag": "等腰三角形的性质",
-      "mainModule": "图形与几何",
+      "mainTag": "等腰三角形",
+      "mainModule": "图形与变换",
       "stars": 4
     },
     {
@@ -11723,15 +12725,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "相似三角形的判定与性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "勾股定理",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 4
     },
     {
@@ -11766,7 +12768,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "正方形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "二次函数的图象与性质",
@@ -11904,12 +12906,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "正方形",
-          "chapter": "图形与几何"
+          "name": "正方形的性质",
+          "chapter": "四边形"
         }
       ],
-      "mainTag": "正方形",
-      "mainModule": "图形与几何",
+      "mainTag": "正方形的性质",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 3
     },
@@ -11937,19 +12939,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "三角形中位线定理",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "平行线的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "三角形的内角和",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "三角形中位线定理",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 3
     },
@@ -12081,19 +13083,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "弧长",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         },
         {
-          "name": "等腰三角形的性质",
-          "chapter": "图形与几何"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         },
         {
           "name": "三角形的内角和",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "弧长",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 3,
       "score": 3
     },
@@ -12257,7 +13259,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "旋转的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "一次函数",
@@ -12289,19 +13291,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "平行四边形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "轴对称",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "勾股定理",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 4,
       "score": 3
     },
@@ -12337,7 +13339,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "勾股定理的应用",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "一次函数",
@@ -12437,19 +13439,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "菱形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "全等三角形的性质",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
-          "name": "等腰三角形的性质",
-          "chapter": "图形与几何"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "菱形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 3,
       "score": 6
     },
@@ -12516,7 +13518,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "概率",
+          "name": "概率的计算",
           "chapter": "统计与概率"
         },
         {
@@ -12528,7 +13530,7 @@ window.MATHBANK_ZK = {
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "概率",
+      "mainTag": "概率的计算",
       "mainModule": "统计与概率",
       "stars": 3,
       "score": 6
@@ -12597,15 +13599,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "矩形的判定",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "解直角三角形",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "矩形的判定",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 3,
       "score": 8
     },
@@ -12633,11 +13635,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "矩形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "矩形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 3,
       "score": 8
     },
@@ -12665,19 +13667,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆周角定理",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
-          "name": "相似三角形的性质",
-          "chapter": "图形与几何"
+          "name": "相似三角形的判定与性质",
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "圆周角定理",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 4,
       "score": 9
     },
@@ -12708,8 +13710,8 @@ window.MATHBANK_ZK = {
           "chapter": "函数"
         },
         {
-          "name": "正方形",
-          "chapter": "图形与几何"
+          "name": "正方形的性质",
+          "chapter": "四边形"
         },
         {
           "name": "待定系数法",
@@ -12821,15 +13823,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "三角形的内角和",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
     },
@@ -12960,12 +13962,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "正方形",
-          "chapter": "图形与几何"
+          "name": "正方形的性质",
+          "chapter": "四边形"
         }
       ],
-      "mainTag": "正方形",
-      "mainModule": "图形与几何",
+      "mainTag": "正方形的性质",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 3
     },
@@ -12993,11 +13995,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "多边形的内角和",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "多边形的内角和",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 3,
       "score": 3
     },
@@ -13024,11 +14026,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "数字类规律探索",
+          "name": "规律探索",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "数字类规律探索",
+      "mainTag": "规律探索",
       "mainModule": "数与式",
       "stars": 3,
       "score": 3
@@ -13057,11 +14059,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "解直角三角形",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "解直角三角形",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 3,
       "score": 3
     },
@@ -13089,11 +14091,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "矩形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "一元二次方程的解",
@@ -13101,7 +14103,7 @@ window.MATHBANK_ZK = {
         }
       ],
       "mainTag": "矩形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 3,
       "score": 3
     },
@@ -13129,19 +14131,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "折叠",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "轴对称",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "折叠",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 4,
       "score": 3
     },
@@ -13269,15 +14271,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "矩形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
-          "name": "等腰三角形的性质",
-          "chapter": "图形与几何"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "矩形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 3,
       "score": 4
     },
@@ -13381,10 +14383,10 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "锐角三角函数",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
-          "name": "解一元一次不等式组",
+          "name": "一元一次不等式组",
           "chapter": "方程与不等式"
         }
       ],
@@ -13423,7 +14425,7 @@ window.MATHBANK_ZK = {
           "chapter": "统计与概率"
         },
         {
-          "name": "概率",
+          "name": "概率的计算",
           "chapter": "统计与概率"
         }
       ],
@@ -13463,7 +14465,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "平移",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "反比例函数",
@@ -13494,15 +14496,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "菱形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
-          "name": "相似三角形的判定",
-          "chapter": "图形与几何"
+          "name": "相似三角形的判定与性质",
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "菱形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 4
     },
     {
@@ -13572,7 +14574,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "轴对称",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "待定系数法",
@@ -13603,19 +14605,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "勾股定理的应用",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "圆周角定理",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         },
         {
           "name": "相似三角形的判定与性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "勾股定理的应用",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 5
     },
     {
@@ -13677,12 +14679,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "简单几何体的三视图",
-          "chapter": "图形与几何"
+          "name": "三视图",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "简单几何体的三视图",
-      "mainModule": "图形与几何",
+      "mainTag": "三视图",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -13749,16 +14751,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "平面直角坐标系与对称",
-          "chapter": "图形与几何"
-        },
-        {
-          "name": "关于原点对称的点",
-          "chapter": "图形与几何"
+          "name": "中心对称",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "平面直角坐标系与对称",
-      "mainModule": "图形与几何",
+      "mainTag": "中心对称",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -13818,11 +14816,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "矩形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "矩形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 4
     },
@@ -13882,19 +14880,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "尺规作图",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "平行四边形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
-          "name": "等腰三角形的判定",
-          "chapter": "图形与几何"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "尺规作图",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 3,
       "score": 4
     },
@@ -13986,11 +14984,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "弧长",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "弧长",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 2,
       "score": 4
     },
@@ -14017,11 +15015,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "概率",
+          "name": "概率的计算",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "概率",
+      "mainTag": "概率的计算",
       "mainModule": "统计与概率",
       "stars": 2,
       "score": 4
@@ -14050,15 +15048,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "轴对称",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "轴对称",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 4,
       "score": 4
     },
@@ -14085,7 +15083,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解一元一次不等式组",
+          "name": "一元一次不等式组",
           "chapter": "方程与不等式"
         },
         {
@@ -14097,7 +15095,7 @@ window.MATHBANK_ZK = {
           "chapter": "数与式"
         }
       ],
-      "mainTag": "解一元一次不等式组",
+      "mainTag": "一元一次不等式组",
       "mainModule": "方程与不等式",
       "stars": 2
     },
@@ -14160,7 +15158,7 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "解直角三角形",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "平均数",
@@ -14168,7 +15166,7 @@ window.MATHBANK_ZK = {
         }
       ],
       "mainTag": "解直角三角形",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 4
     },
     {
@@ -14195,19 +15193,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "解直角三角形",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
-          "name": "等腰三角形的性质",
-          "chapter": "图形与几何"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "勾股定理",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 3
     },
     {
@@ -14238,11 +15236,11 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "平行四边形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
-          "name": "相似三角形的性质",
-          "chapter": "图形与几何"
+          "name": "相似三角形的判定与性质",
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "待定系数法",
@@ -14273,15 +15271,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "三角形的内角和",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "全等三角形的性质",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "三角形的内角和",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -14340,11 +15338,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "数字类规律探索",
+          "name": "规律探索",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "数字类规律探索",
+      "mainTag": "规律探索",
       "mainModule": "数与式",
       "stars": 3,
       "score": 4
@@ -14372,20 +15370,20 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "等腰三角形的性质",
-          "chapter": "图形与几何"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         },
         {
           "name": "三角形的外角",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
-          "name": "三角形的中位线",
-          "chapter": "图形与几何"
+          "name": "三角形中位线定理",
+          "chapter": "四边形"
         }
       ],
-      "mainTag": "等腰三角形的性质",
-      "mainModule": "图形与几何",
+      "mainTag": "等腰三角形",
+      "mainModule": "图形与变换",
       "stars": 3,
       "score": 4
     },
@@ -14492,7 +15490,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "平移",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "二次函数",
@@ -14523,19 +15521,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "旋转的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "三角形中位线定理",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "勾股定理",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 5
     },
     {
@@ -14626,11 +15624,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "三视图",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "三视图",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 3
     },
@@ -14658,11 +15656,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 3
     },
@@ -14730,15 +15728,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "矩形的判定",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "平行四边形",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "矩形的判定",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 3
     },
@@ -14841,12 +15839,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "等腰三角形的性质",
-          "chapter": "图形与几何"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "等腰三角形的性质",
-      "mainModule": "图形与几何",
+      "mainTag": "等腰三角形",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
     },
@@ -14874,19 +15872,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "折叠",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "矩形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "折叠",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 3,
       "score": 3
     },
@@ -14917,7 +15915,7 @@ window.MATHBANK_ZK = {
           "chapter": "函数"
         },
         {
-          "name": "函数图象与性质",
+          "name": "函数图象",
           "chapter": "函数"
         }
       ],
@@ -14950,19 +15948,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "正方形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "全等三角形的性质",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "直角三角形的性质",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "正方形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 5,
       "score": 3
     },
@@ -14989,11 +15987,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "函数的自变量取值范围",
+          "name": "函数自变量的取值范围",
           "chapter": "函数"
         }
       ],
-      "mainTag": "函数的自变量取值范围",
+      "mainTag": "函数自变量的取值范围",
       "mainModule": "函数",
       "stars": 1,
       "score": 3
@@ -15025,7 +16023,7 @@ window.MATHBANK_ZK = {
           "chapter": "数与式"
         },
         {
-          "name": "概率",
+          "name": "概率的计算",
           "chapter": "统计与概率"
         }
       ],
@@ -15094,15 +16092,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "解直角三角形",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "平移",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "解直角三角形",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 3,
       "score": 3
     },
@@ -15170,15 +16168,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行四边形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "全等三角形的性质",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "平行四边形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 3,
       "score": 6
     },
@@ -15317,12 +16315,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "图形与几何"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "图形与几何",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 3,
       "score": 8
     },
@@ -15349,7 +16347,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         },
         {
@@ -15358,10 +16356,10 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "梯形",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 8
@@ -15390,19 +16388,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
-          "name": "相似三角形的性质",
-          "chapter": "图形与几何"
+          "name": "相似三角形的判定与性质",
+          "chapter": "图形与变换"
         },
         {
-          "name": "等腰三角形的性质",
-          "chapter": "图形与几何"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "勾股定理",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 4,
       "score": 12
     },
@@ -15434,7 +16432,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "菱形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "待定系数法",
@@ -15502,15 +16500,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "轴对称",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "折叠",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "轴对称",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -15610,11 +16608,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行四边形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "平行四边形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 4
     },
@@ -15641,11 +16639,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解一元一次不等式组",
+          "name": "一元一次不等式组",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "解一元一次不等式组",
+      "mainTag": "一元一次不等式组",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 4
@@ -15674,11 +16672,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "尺规作图",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "尺规作图",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -15738,19 +16736,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "矩形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "折叠",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "矩形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 4
     },
@@ -15810,11 +16808,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "勾股定理",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -15945,16 +16943,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "图形与几何"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "图形与几何",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 3,
       "score": 4
     },
@@ -15982,19 +16980,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "菱形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
-          "name": "相似三角形的性质",
-          "chapter": "图形与几何"
+          "name": "相似三角形的判定与性质",
+          "chapter": "图形与变换"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "菱形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 4
     },
@@ -16054,19 +17052,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆周角定理",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         },
         {
           "name": "角平分线的定义",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "全等三角形的判定",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "圆周角定理",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 3,
       "score": 4
     },
@@ -16171,7 +17169,7 @@ window.MATHBANK_ZK = {
           "chapter": "统计与概率"
         },
         {
-          "name": "概率",
+          "name": "概率的计算",
           "chapter": "统计与概率"
         }
       ],
@@ -16202,20 +17200,20 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "等腰三角形的性质",
-          "chapter": "图形与几何"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "圆周角定理",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
-      "mainTag": "等腰三角形的性质",
-      "mainModule": "图形与几何",
+      "mainTag": "等腰三角形",
+      "mainModule": "图形与变换",
       "stars": 4
     },
     {
@@ -16281,11 +17279,11 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "轴对称",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "待定系数法",
@@ -16316,15 +17314,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "正方形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "旋转的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "正方形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 4
     },
     {
@@ -16359,7 +17357,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "直角三角形的性质",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "待定系数法",
@@ -16497,12 +17495,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "正方形",
-          "chapter": "图形与几何"
+          "name": "正方形的性质",
+          "chapter": "四边形"
         }
       ],
-      "mainTag": "正方形",
-      "mainModule": "图形与几何",
+      "mainTag": "正方形的性质",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 4
     },
@@ -16570,11 +17568,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -16634,15 +17632,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "菱形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "解直角三角形",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "菱形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 4
     },
@@ -16705,20 +17703,20 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "相似三角形的性质",
-          "chapter": "图形与几何"
+          "name": "相似三角形的判定与性质",
+          "chapter": "图形与变换"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "圆内接四边形",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
-      "mainTag": "相似三角形的性质",
-      "mainModule": "图形与几何",
+      "mainTag": "相似三角形的判定与性质",
+      "mainModule": "图形与变换",
       "stars": 5,
       "score": 4
     },
@@ -16777,11 +17775,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "概率",
+          "name": "概率的计算",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "概率",
+      "mainTag": "概率的计算",
       "mainModule": "统计与概率",
       "stars": 2,
       "score": 4
@@ -16842,11 +17840,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "三角形的外角",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "三角形的外角",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -16874,15 +17872,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "解直角三角形",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "解直角三角形",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 3,
       "score": 4
     },
@@ -16909,7 +17907,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解一元一次不等式组",
+          "name": "一元一次不等式组",
           "chapter": "方程与不等式"
         },
         {
@@ -16921,7 +17919,7 @@ window.MATHBANK_ZK = {
           "chapter": "数与式"
         }
       ],
-      "mainTag": "解一元一次不等式组",
+      "mainTag": "一元一次不等式组",
       "mainModule": "方程与不等式",
       "stars": 2
     },
@@ -16979,7 +17977,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "概率",
+          "name": "概率的计算",
           "chapter": "统计与概率"
         },
         {
@@ -16987,7 +17985,7 @@ window.MATHBANK_ZK = {
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "概率",
+      "mainTag": "概率的计算",
       "mainModule": "统计与概率",
       "stars": 3
     },
@@ -17015,19 +18013,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行四边形的判定",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "尺规作图",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "全等三角形的性质",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "平行四边形的判定",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 4
     },
     {
@@ -17053,12 +18051,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "图形与几何"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "图形与几何",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 3
     },
     {
@@ -17093,7 +18091,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "锐角三角函数",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "反比例函数",
@@ -17163,15 +18161,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "全等三角形的性质",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "勾股定理",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 4
     },
     {
@@ -17202,11 +18200,11 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "等腰三角形",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "待定系数法",
@@ -17237,19 +18235,19 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "菱形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         },
         {
           "name": "平行四边形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "菱形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 5
     },
     {
@@ -17340,11 +18338,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 3
     },
@@ -17371,12 +18369,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "简单几何体的三视图",
-          "chapter": "图形与几何"
+          "name": "三视图",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "简单几何体的三视图",
-      "mainModule": "图形与几何",
+      "mainTag": "三视图",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 3
     },
@@ -17435,11 +18433,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "概率",
+          "name": "概率的计算",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "概率",
+      "mainTag": "概率的计算",
       "mainModule": "统计与概率",
       "stars": 2,
       "score": 3
@@ -17468,11 +18466,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行四边形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "平行四边形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 3
     },
@@ -17532,11 +18530,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "勾股定理",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "勾股定理",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 3
     },
@@ -17564,7 +18562,7 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "菱形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "一元二次方程",
@@ -17572,7 +18570,7 @@ window.MATHBANK_ZK = {
         }
       ],
       "mainTag": "菱形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 3
     },
@@ -17600,11 +18598,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "解直角三角形",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "解直角三角形",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
     },
@@ -17695,12 +18693,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "平面直角坐标系与点的坐标",
-          "chapter": "图形与几何"
+          "name": "平面直角坐标系",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "平面直角坐标系与点的坐标",
-      "mainModule": "图形与几何",
+      "mainTag": "平面直角坐标系",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 3
     },
@@ -17760,15 +18758,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "正方形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         },
         {
           "name": "动点问题",
-          "chapter": "图形与几何"
+          "chapter": "综合与压轴"
         }
       ],
       "mainTag": "正方形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 4,
       "score": 3
     },
@@ -17828,11 +18826,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "全等三角形的判定",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "全等三角形的判定",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 3,
       "score": 6
     },
@@ -17895,7 +18893,7 @@ window.MATHBANK_ZK = {
           "chapter": "统计与概率"
         },
         {
-          "name": "概率",
+          "name": "概率的计算",
           "chapter": "统计与概率"
         }
       ],
@@ -17959,12 +18957,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "图形与几何"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "图形与几何",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 8
     },
@@ -17991,11 +18989,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 8
@@ -18024,15 +19022,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆的综合",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         },
         {
-          "name": "相似三角形",
-          "chapter": "图形与几何"
+          "name": "相似三角形的判定与性质",
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "圆的综合",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 4,
       "score": 12
     },
@@ -18220,11 +19218,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行四边形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "平行四边形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 4
     },
@@ -18251,11 +19249,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "概率",
+          "name": "概率的计算",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "概率",
+      "mainTag": "概率的计算",
       "mainModule": "统计与概率",
       "stars": 2,
       "score": 4
@@ -18412,11 +19410,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "全等三角形",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "全等三角形",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -18444,11 +19442,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "轴对称",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "轴对称",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -18476,11 +19474,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "尺规作图",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "尺规作图",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -18571,12 +19569,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "图形与几何"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "图形与几何",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 8
     },
@@ -18604,11 +19602,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆的综合",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆的综合",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 3,
       "score": 10
     },
@@ -18635,11 +19633,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 10
@@ -18700,11 +19698,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "三视图",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "三视图",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -18732,11 +19730,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "扇形面积",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "扇形面积",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 2,
       "score": 4
     },
@@ -18764,11 +19762,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "折叠",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "折叠",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -18795,11 +19793,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "数字规律",
+          "name": "规律探索",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "数字规律",
+      "mainTag": "规律探索",
       "mainModule": "数与式",
       "stars": 4,
       "score": 4
@@ -18891,12 +19889,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "相似三角形",
-          "chapter": "图形与几何"
+          "name": "相似三角形的判定与性质",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "相似三角形",
-      "mainModule": "图形与几何",
+      "mainTag": "相似三角形的判定与性质",
+      "mainModule": "图形与变换",
       "stars": 5,
       "score": 12
     },
@@ -18955,12 +19953,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "长方体展开图",
-          "chapter": "图形与几何"
+          "name": "立体图形的展开图",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "长方体展开图",
-      "mainModule": "图形与几何",
+      "mainTag": "立体图形的展开图",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -19019,11 +20017,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "众数与中位数",
+          "name": "众数",
+          "chapter": "统计与概率"
+        },
+        {
+          "name": "中位数",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "众数与中位数",
+      "mainTag": "众数",
       "mainModule": "统计与概率",
       "stars": 1,
       "score": 4
@@ -19052,11 +20054,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -19147,12 +20149,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "命题与定理",
-          "chapter": "图形与几何"
+          "name": "命题与概念辨析",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "命题与定理",
-      "mainModule": "图形与几何",
+      "mainTag": "命题与概念辨析",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -19180,11 +20182,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "弧长",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "弧长",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 2,
       "score": 4
     },
@@ -19275,11 +20277,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的根与系数",
+          "name": "一元二次方程根与系数的关系",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的根与系数",
+      "mainTag": "一元二次方程根与系数的关系",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 4
@@ -19308,11 +20310,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "黄金分割",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "黄金分割",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -19372,11 +20374,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "垂线段最短",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "垂线段最短",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 4,
       "score": 4
     },
@@ -19403,11 +20405,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "实数的运算与分式",
+          "name": "实数的运算",
+          "chapter": "数与式"
+        },
+        {
+          "name": "分式的运算",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "实数的运算与分式",
+      "mainTag": "实数的运算",
       "mainModule": "数与式",
       "stars": 2,
       "score": 8
@@ -19467,12 +20473,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "平移与旋转",
-          "chapter": "图形与几何"
+          "name": "平移",
+          "chapter": "图形与变换"
+        },
+        {
+          "name": "旋转的性质",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "平移与旋转",
-      "mainModule": "图形与几何",
+      "mainTag": "平移",
+      "mainModule": "图形与变换",
       "stars": 3,
       "score": 9
     },
@@ -19499,12 +20509,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "图形与几何"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "图形与几何",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 7
     },
@@ -19532,11 +20542,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "尺规作图",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "尺规作图",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 3,
       "score": 8
     },
@@ -19563,12 +20573,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆的切线",
-          "chapter": "图形与几何"
+          "name": "切线的性质与判定",
+          "chapter": "圆"
         }
       ],
-      "mainTag": "圆的切线",
-      "mainModule": "图形与几何",
+      "mainTag": "切线的性质与判定",
+      "mainModule": "圆",
       "stars": 3,
       "score": 8
     },
@@ -19627,11 +20637,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "反比例型函数",
+          "name": "反比例函数",
           "chapter": "函数"
         }
       ],
-      "mainTag": "反比例型函数",
+      "mainTag": "反比例函数",
       "mainModule": "函数",
       "stars": 4,
       "score": 9
@@ -19691,12 +20701,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "折叠与相似三角形",
-          "chapter": "图形与几何"
+          "name": "折叠",
+          "chapter": "图形与变换"
+        },
+        {
+          "name": "相似三角形的判定与性质",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "折叠与相似三角形",
-      "mainModule": "图形与几何",
+      "mainTag": "折叠",
+      "mainModule": "图形与变换",
       "stars": 5,
       "score": 12
     },
@@ -19820,11 +20834,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -19851,11 +20865,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "概率",
+          "name": "概率的计算",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "概率",
+      "mainTag": "概率的计算",
       "mainModule": "统计与概率",
       "stars": 2,
       "score": 4
@@ -19915,12 +20929,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "三角形中位线",
-          "chapter": "图形与几何"
+          "name": "三角形中位线定理",
+          "chapter": "四边形"
         }
       ],
-      "mainTag": "三角形中位线",
-      "mainModule": "图形与几何",
+      "mainTag": "三角形中位线定理",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 4
     },
@@ -19979,12 +20993,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "正多边形",
-          "chapter": "图形与几何"
+          "name": "正多边形的性质",
+          "chapter": "圆"
         }
       ],
-      "mainTag": "正多边形",
-      "mainModule": "图形与几何",
+      "mainTag": "正多边形的性质",
+      "mainModule": "圆",
       "stars": 3,
       "score": 4
     },
@@ -20012,11 +21026,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行四边形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "平行四边形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 4
     },
@@ -20043,11 +21057,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "数字规律",
+          "name": "规律探索",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "数字规律",
+      "mainTag": "规律探索",
       "mainModule": "数与式",
       "stars": 3,
       "score": 4
@@ -20076,11 +21090,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆的综合",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆的综合",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 4,
       "score": 4
     },
@@ -20204,11 +21218,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "几何体表面最短路径",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "几何体表面最短路径",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 3,
       "score": 4
     },
@@ -20235,12 +21249,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆与圆的位置关系",
-          "chapter": "图形与几何"
+          "name": "圆和圆的位置关系",
+          "chapter": "圆"
         }
       ],
-      "mainTag": "圆与圆的位置关系",
-      "mainModule": "图形与几何",
+      "mainTag": "圆和圆的位置关系",
+      "mainModule": "圆",
       "stars": 3,
       "score": 4
     },
@@ -20267,11 +21281,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "方程组",
+          "name": "二元一次方程组",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "方程组",
+      "mainTag": "二元一次方程组",
       "mainModule": "方程与不等式",
       "stars": 3,
       "score": 4
@@ -20396,11 +21410,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "旋转的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "旋转的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 3,
       "score": 11
     },
@@ -20460,11 +21474,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆的综合",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆的综合",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 4,
       "score": 12
     },
@@ -20587,12 +21601,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "简单几何体的三视图",
-          "chapter": "图形与几何"
+          "name": "三视图",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "简单几何体的三视图",
-      "mainModule": "图形与几何",
+      "mainTag": "三视图",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 3
     },
@@ -20620,11 +21634,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
     },
@@ -20748,11 +21762,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "扇形面积",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "扇形面积",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 2,
       "score": 3
     },
@@ -20779,11 +21793,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "平均数与中位数",
+          "name": "平均数",
+          "chapter": "统计与概率"
+        },
+        {
+          "name": "中位数",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "平均数与中位数",
+      "mainTag": "平均数",
       "mainModule": "统计与概率",
       "stars": 2,
       "score": 3
@@ -20844,11 +21862,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行四边形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "平行四边形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 3
     },
@@ -20907,11 +21925,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "概率",
+          "name": "概率的计算",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "概率",
+      "mainTag": "概率的计算",
       "mainModule": "统计与概率",
       "stars": 1,
       "score": 3
@@ -20971,11 +21989,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的根与系数",
+          "name": "一元二次方程根与系数的关系",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的根与系数",
+      "mainTag": "一元二次方程根与系数的关系",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 3
@@ -21004,11 +22022,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "垂线段最短",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "垂线段最短",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
     },
@@ -21036,11 +22054,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "菱形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "菱形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 3,
       "score": 3
     },
@@ -21067,11 +22085,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "实数的运算与分式",
+          "name": "实数的运算",
+          "chapter": "数与式"
+        },
+        {
+          "name": "分式的运算",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "实数的运算与分式",
+      "mainTag": "实数的运算",
       "mainModule": "数与式",
       "stars": 3,
       "score": 12
@@ -21132,11 +22154,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "全等三角形",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "全等三角形",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 3,
       "score": 8
     },
@@ -21228,11 +22250,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆的综合",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆的综合",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 4,
       "score": 10
     },
@@ -21355,12 +22377,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "轴对称和中心对称",
-          "chapter": "图形与几何"
+          "name": "轴对称",
+          "chapter": "图形与变换"
+        },
+        {
+          "name": "中心对称",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "轴对称和中心对称",
-      "mainModule": "图形与几何",
+      "mainTag": "轴对称",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -21420,11 +22446,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -21484,11 +22510,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆周角定理",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆周角定理",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 2,
       "score": 4
     },
@@ -21548,11 +22574,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "弧长",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "弧长",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 2,
       "score": 4
     },
@@ -21580,11 +22606,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "正方形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "正方形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 4
     },
@@ -21644,11 +22670,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "旋转的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "旋转的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 5,
       "score": 4
     },
@@ -21739,11 +22765,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的根与系数",
+          "name": "一元二次方程根与系数的关系",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的根与系数",
+      "mainTag": "一元二次方程根与系数的关系",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 4
@@ -21803,12 +22829,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "旋转与最值",
-          "chapter": "图形与几何"
+          "name": "最值问题",
+          "chapter": "综合与压轴"
         }
       ],
-      "mainTag": "旋转与最值",
-      "mainModule": "图形与几何",
+      "mainTag": "最值问题",
+      "mainModule": "综合与压轴",
       "stars": 4,
       "score": 4
     },
@@ -21867,11 +22893,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "实数的运算与分式",
+          "name": "实数的运算",
+          "chapter": "数与式"
+        },
+        {
+          "name": "分式的运算",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "实数的运算与分式",
+      "mainTag": "实数的运算",
       "mainModule": "数与式",
       "stars": 2,
       "score": 10
@@ -21900,11 +22930,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "全等三角形",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "全等三角形",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 3,
       "score": 10
     },
@@ -21963,12 +22993,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "图形与几何"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "图形与几何",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 10
     },
@@ -22028,11 +23058,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆的综合",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆的综合",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 4,
       "score": 12
     },
@@ -22124,11 +23154,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "几何体识别",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "几何体识别",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -22187,12 +23217,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "数学概念辨析",
-          "chapter": "图形与几何"
+          "name": "命题与概念辨析",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "数学概念辨析",
-      "mainModule": "图形与几何",
+      "mainTag": "命题与概念辨析",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -22251,12 +23281,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "正方体的展开图",
-          "chapter": "图形与几何"
+          "name": "立体图形的展开图",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "正方体的展开图",
-      "mainModule": "图形与几何",
+      "mainTag": "立体图形的展开图",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -22316,11 +23346,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆周角定理",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆周角定理",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 2,
       "score": 4
     },
@@ -22379,12 +23409,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "三角形中位线",
-          "chapter": "图形与几何"
+          "name": "三角形中位线定理",
+          "chapter": "四边形"
         }
       ],
-      "mainTag": "三角形中位线",
-      "mainModule": "图形与几何",
+      "mainTag": "三角形中位线定理",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 4
     },
@@ -22508,11 +23538,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平面直角坐标系",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平面直角坐标系",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
     },
@@ -22604,11 +23634,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "正方形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "正方形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 3
     },
@@ -22635,11 +23665,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "函数的轴对称",
+          "name": "二次函数的图象与性质",
           "chapter": "函数"
         }
       ],
-      "mainTag": "函数的轴对称",
+      "mainTag": "二次函数的图象与性质",
       "mainModule": "函数",
       "stars": 3,
       "score": 3
@@ -22667,12 +23697,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "实数的运算与方程",
-          "chapter": "方程与不等式"
+          "name": "实数的运算",
+          "chapter": "数与式"
         }
       ],
-      "mainTag": "实数的运算与方程",
-      "mainModule": "方程与不等式",
+      "mainTag": "实数的运算",
+      "mainModule": "数与式",
       "stars": 2,
       "score": 16
     },
@@ -22700,11 +23730,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "尺规作图",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "尺规作图",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 3,
       "score": 10
     },
@@ -22764,11 +23794,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆的综合",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆的综合",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 3,
       "score": 10
     },
@@ -22795,11 +23825,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 12
@@ -22827,12 +23857,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "全等与相似三角形",
-          "chapter": "图形与几何"
+          "name": "全等三角形",
+          "chapter": "三角形与全等"
+        },
+        {
+          "name": "相似三角形的判定与性质",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "全等与相似三角形",
-      "mainModule": "图形与几何",
+      "mainTag": "全等三角形",
+      "mainModule": "三角形与全等",
       "stars": 5,
       "score": 12
     },
@@ -22987,12 +24021,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "几何体的三视图",
-          "chapter": "图形与几何"
+          "name": "三视图",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "几何体的三视图",
-      "mainModule": "图形与几何",
+      "mainTag": "三视图",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 3
     },
@@ -23019,11 +24053,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "统计与几何概念",
+          "name": "统计与概率",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "统计与几何概念",
+      "mainTag": "统计与概率",
       "mainModule": "统计与概率",
       "stars": 2,
       "score": 3
@@ -23051,11 +24085,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的判别式",
+          "name": "一元二次方程根的判别式",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的判别式",
+      "mainTag": "一元二次方程根的判别式",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 3
@@ -23148,11 +24182,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "扇形面积",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "扇形面积",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 2,
       "score": 3
     },
@@ -23308,11 +24342,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆周角定理",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆周角定理",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 2,
       "score": 3
     },
@@ -23340,11 +24374,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "几何体表面最短路径",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "几何体表面最短路径",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 3,
       "score": 3
     },
@@ -23371,11 +24405,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与规律",
+          "name": "一次函数",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与规律",
+      "mainTag": "一次函数",
       "mainModule": "函数",
       "stars": 4,
       "score": 3
@@ -23468,11 +24502,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行四边形的判定",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "平行四边形的判定",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 3,
       "score": 6
     },
@@ -23499,11 +24533,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 6
@@ -23595,12 +24629,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "图形与几何"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "图形与几何",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 8
     },
@@ -23627,12 +24661,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "轴对称和中心对称",
-          "chapter": "图形与几何"
+          "name": "轴对称",
+          "chapter": "图形与变换"
+        },
+        {
+          "name": "中心对称",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "轴对称和中心对称",
-      "mainModule": "图形与几何",
+      "mainTag": "轴对称",
+      "mainModule": "图形与变换",
       "stars": 3,
       "score": 8
     },
@@ -23660,11 +24698,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆的综合",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆的综合",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 4,
       "score": 9
     },
@@ -23755,12 +24793,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "简单几何体的三视图",
-          "chapter": "图形与几何"
+          "name": "三视图",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "简单几何体的三视图",
-      "mainModule": "图形与几何",
+      "mainTag": "三视图",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -23883,12 +24921,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "轴对称与中心对称",
-          "chapter": "图形与几何"
+          "name": "轴对称",
+          "chapter": "图形与变换"
+        },
+        {
+          "name": "中心对称",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "轴对称与中心对称",
-      "mainModule": "图形与几何",
+      "mainTag": "轴对称",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -23916,11 +24958,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -23980,11 +25022,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "全等三角形",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "全等三角形",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -24012,11 +25054,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "尺规作图",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "尺规作图",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -24044,11 +25086,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆周角定理",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆周角定理",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 2,
       "score": 4
     },
@@ -24172,11 +25214,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行四边形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "平行四边形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 4
     },
@@ -24236,11 +25278,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "折叠",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "折叠",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -24363,12 +25405,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "图形与几何"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "图形与几何",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 3,
       "score": 7
     },
@@ -24396,11 +25438,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行四边形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "平行四边形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 3,
       "score": 8
     },
@@ -24460,11 +25502,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "等边三角形",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "等边三角形",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 4,
       "score": 5
     },
@@ -24523,11 +25565,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 4,
       "score": 10
@@ -24556,11 +25598,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆的综合",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆的综合",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 4,
       "score": 10
     },
@@ -24683,12 +25725,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "几何体的三视图",
-          "chapter": "图形与几何"
+          "name": "三视图",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "几何体的三视图",
-      "mainModule": "图形与几何",
+      "mainTag": "三视图",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 3
     },
@@ -24747,12 +25789,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "轴对称和中心对称",
-          "chapter": "图形与几何"
+          "name": "轴对称",
+          "chapter": "图形与变换"
+        },
+        {
+          "name": "中心对称",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "轴对称和中心对称",
-      "mainModule": "图形与几何",
+      "mainTag": "轴对称",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 3
     },
@@ -24811,11 +25857,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "众数与中位数",
+          "name": "众数",
+          "chapter": "统计与概率"
+        },
+        {
+          "name": "中位数",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "众数与中位数",
+      "mainTag": "众数",
       "mainModule": "统计与概率",
       "stars": 2,
       "score": 3
@@ -24844,11 +25894,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆周角定理",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆周角定理",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 2,
       "score": 3
     },
@@ -24907,12 +25957,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "相似三角形",
-          "chapter": "图形与几何"
+          "name": "相似三角形的判定与性质",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "相似三角形",
-      "mainModule": "图形与几何",
+      "mainTag": "相似三角形的判定与性质",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
     },
@@ -24939,11 +25989,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的判别式",
+          "name": "一元二次方程根的判别式",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的判别式",
+      "mainTag": "一元二次方程根的判别式",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 3
@@ -25035,11 +26085,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "相反数与立方根",
+          "name": "相反数",
+          "chapter": "数与式"
+        },
+        {
+          "name": "立方根",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "相反数与立方根",
+      "mainTag": "相反数",
       "mainModule": "数与式",
       "stars": 2,
       "score": 5
@@ -25067,12 +26121,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆锥",
-          "chapter": "图形与几何"
+          "name": "圆锥的侧面积",
+          "chapter": "圆"
         }
       ],
-      "mainTag": "圆锥",
-      "mainModule": "图形与几何",
+      "mainTag": "圆锥的侧面积",
+      "mainModule": "圆",
       "stars": 2,
       "score": 5
     },
@@ -25100,11 +26154,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "矩形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "矩形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 5
     },
@@ -25164,11 +26218,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "全等三角形",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "全等三角形",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 3,
       "score": 8
     },
@@ -25227,12 +26281,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "图形与几何"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "图形与几何",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 9
     },
@@ -25259,11 +26313,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 10
@@ -25291,11 +26345,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的根与系数",
+          "name": "一元二次方程根与系数的关系",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的根与系数",
+      "mainTag": "一元二次方程根与系数的关系",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 6
@@ -25324,11 +26378,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "锐角三角函数",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "锐角三角函数",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 6
     },
@@ -25355,12 +26409,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "等边三角形与正方形",
-          "chapter": "图形与几何"
+          "name": "等边三角形",
+          "chapter": "图形与变换"
+        },
+        {
+          "name": "正方形的性质",
+          "chapter": "四边形"
         }
       ],
-      "mainTag": "等边三角形与正方形",
-      "mainModule": "图形与几何",
+      "mainTag": "等边三角形",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 6
     },
@@ -25420,11 +26478,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆的综合",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆的综合",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 3,
       "score": 12
     },
@@ -25548,11 +26606,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平移",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平移",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -25612,11 +26670,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "锐角三角函数",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "锐角三角函数",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -25675,12 +26733,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "相似三角形",
-          "chapter": "图形与几何"
+          "name": "相似三角形的判定与性质",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "相似三角形",
-      "mainModule": "图形与几何",
+      "mainTag": "相似三角形的判定与性质",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -25740,11 +26798,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "尺规作图",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "尺规作图",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -25867,11 +26925,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "概率",
+          "name": "概率的计算",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "概率",
+      "mainTag": "概率的计算",
       "mainModule": "统计与概率",
       "stars": 2,
       "score": 4
@@ -25900,11 +26958,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆周角定理",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆周角定理",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 2,
       "score": 4
     },
@@ -25931,12 +26989,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "反比例关系",
-          "chapter": "图形与几何"
+          "name": "反比例函数",
+          "chapter": "函数"
         }
       ],
-      "mainTag": "反比例关系",
-      "mainModule": "图形与几何",
+      "mainTag": "反比例函数",
+      "mainModule": "函数",
       "stars": 2,
       "score": 4
     },
@@ -25996,11 +27054,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "折叠",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "折叠",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 5,
       "score": 4
     },
@@ -26060,11 +27118,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "全等三角形",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "全等三角形",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 3,
       "score": 8
     },
@@ -26091,11 +27149,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "统计图表与概率",
+          "name": "统计与概率",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "统计图表与概率",
+      "mainTag": "统计与概率",
       "mainModule": "统计与概率",
       "stars": 2,
       "score": 8
@@ -26155,11 +27213,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 10
@@ -26188,11 +27246,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆的综合",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆的综合",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 3,
       "score": 10
     },
@@ -26251,12 +27309,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "正方形与旋转",
-          "chapter": "图形与几何"
+          "name": "正方形的性质",
+          "chapter": "四边形"
+        },
+        {
+          "name": "旋转的性质",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "正方形与旋转",
-      "mainModule": "图形与几何",
+      "mainTag": "正方形的性质",
+      "mainModule": "四边形",
       "stars": 5,
       "score": 10
     },
@@ -26412,11 +27474,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "三角形的外角",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "三角形的外角",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 1,
       "score": 4
     },
@@ -26475,11 +27537,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的判别式",
+          "name": "一元二次方程根的判别式",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的判别式",
+      "mainTag": "一元二次方程根的判别式",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 4
@@ -26539,12 +27601,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "几何体的三视图",
-          "chapter": "图形与几何"
+          "name": "三视图",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "几何体的三视图",
-      "mainModule": "图形与几何",
+      "mainTag": "三视图",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -26604,11 +27666,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆的综合",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆的综合",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 3,
       "score": 4
     },
@@ -26668,11 +27730,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "正方形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "正方形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 4,
       "score": 4
     },
@@ -26731,11 +27793,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的根与系数",
+          "name": "一元二次方程根与系数的关系",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的根与系数",
+      "mainTag": "一元二次方程根与系数的关系",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 4
@@ -26764,11 +27826,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "尺规作图",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "尺规作图",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -26827,12 +27889,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "图形与几何"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "图形与几何",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -26988,11 +28050,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行四边形的性质",
-          "chapter": "图形与几何"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "平行四边形的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "四边形",
       "stars": 3,
       "score": 10
     },
@@ -27051,11 +28113,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 4,
       "score": 10
@@ -27084,11 +28146,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆的综合",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆的综合",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 4,
       "score": 10
     },
@@ -27243,12 +28305,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "几何体的三视图",
-          "chapter": "图形与几何"
+          "name": "三视图",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "几何体的三视图",
-      "mainModule": "图形与几何",
+      "mainTag": "三视图",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -27308,11 +28370,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "位似",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "位似",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -27339,11 +28401,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "概率",
+          "name": "概率的计算",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "概率",
+      "mainTag": "概率的计算",
       "mainModule": "统计与概率",
       "stars": 2,
       "score": 4
@@ -27403,12 +28465,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "函数图象与动点",
-          "chapter": "函数"
+          "name": "动点问题",
+          "chapter": "综合与压轴"
         }
       ],
-      "mainTag": "函数图象与动点",
-      "mainModule": "函数",
+      "mainTag": "动点问题",
+      "mainModule": "综合与压轴",
       "stars": 3,
       "score": 4
     },
@@ -27468,11 +28530,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "三角形的内角和",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "三角形的内角和",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 1,
       "score": 4
     },
@@ -27499,11 +28561,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的根与系数",
+          "name": "一元二次方程根与系数的关系",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的根与系数",
+      "mainTag": "一元二次方程根与系数的关系",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 4
@@ -27564,11 +28626,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "尺规作图",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "尺规作图",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -27596,11 +28658,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "全等三角形",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "全等三角形",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 5,
       "score": 4
     },
@@ -27724,11 +28786,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "全等三角形",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "全等三角形",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 3,
       "score": 9
     },
@@ -27819,12 +28881,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "图形与几何"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "图形与几何",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 9
     },
@@ -27851,11 +28913,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 10
@@ -27884,11 +28946,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆的综合",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆的综合",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 4,
       "score": 10
     },
@@ -28011,12 +29073,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "几何体的三视图",
-          "chapter": "图形与几何"
+          "name": "三视图",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "几何体的三视图",
-      "mainModule": "图形与几何",
+      "mainTag": "三视图",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -28044,11 +29106,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -28076,11 +29138,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平面直角坐标系",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平面直角坐标系",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -28107,12 +29169,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "轴对称和中心对称",
-          "chapter": "图形与几何"
+          "name": "轴对称",
+          "chapter": "图形与变换"
+        },
+        {
+          "name": "中心对称",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "轴对称和中心对称",
-      "mainModule": "图形与几何",
+      "mainTag": "轴对称",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -28172,11 +29238,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "圆周角定理",
-          "chapter": "图形与几何"
+          "chapter": "圆"
         }
       ],
       "mainTag": "圆周角定理",
-      "mainModule": "图形与几何",
+      "mainModule": "圆",
       "stars": 2,
       "score": 4
     },
@@ -28203,12 +29269,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "正多边形",
-          "chapter": "图形与几何"
+          "name": "正多边形的性质",
+          "chapter": "圆"
         }
       ],
-      "mainTag": "正多边形",
-      "mainModule": "图形与几何",
+      "mainTag": "正多边形的性质",
+      "mainModule": "圆",
       "stars": 2,
       "score": 4
     },
@@ -28300,11 +29366,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "锐角三角函数",
-          "chapter": "图形与几何"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "锐角三角函数",
-      "mainModule": "图形与几何",
+      "mainModule": "图形与变换",
       "stars": 4,
       "score": 4
     },
@@ -28363,11 +29429,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "无理数估算",
+          "name": "无理数的估算",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "无理数估算",
+      "mainTag": "无理数的估算",
       "mainModule": "数与式",
       "stars": 1,
       "score": 4
@@ -28427,11 +29493,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "概率",
+          "name": "概率的计算",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "概率",
+      "mainTag": "概率的计算",
       "mainModule": "统计与概率",
       "stars": 2,
       "score": 4
@@ -28459,12 +29525,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆锥侧面积",
-          "chapter": "图形与几何"
+          "name": "圆锥的侧面积",
+          "chapter": "圆"
         }
       ],
-      "mainTag": "圆锥侧面积",
-      "mainModule": "图形与几何",
+      "mainTag": "圆锥的侧面积",
+      "mainModule": "圆",
       "stars": 2,
       "score": 4
     },
@@ -28491,11 +29557,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与最值",
+          "name": "一次函数",
           "chapter": "函数"
+        },
+        {
+          "name": "最值问题",
+          "chapter": "综合与压轴"
         }
       ],
-      "mainTag": "一次函数与最值",
+      "mainTag": "一次函数",
       "mainModule": "函数",
       "stars": 5,
       "score": 4
@@ -28556,11 +29626,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "全等三角形",
-          "chapter": "图形与几何"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "全等三角形",
-      "mainModule": "图形与几何",
+      "mainModule": "三角形与全等",
       "stars": 3,
       "score": 8
     },
@@ -28651,12 +29721,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "旋转与最值",
-          "chapter": "图形与几何"
+          "name": "最值问题",
+          "chapter": "综合与压轴"
         }
       ],
-      "mainTag": "旋转与最值",
-      "mainModule": "图形与几何",
+      "mainTag": "最值问题",
+      "mainModule": "综合与压轴",
       "stars": 4,
       "score": 10
     },
@@ -28683,11 +29753,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 4,
       "score": 10
@@ -28715,12 +29785,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
-          "chapter": "图形与几何"
+          "name": "解直角三角形应用",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
-      "mainModule": "图形与几何",
+      "mainTag": "解直角三角形应用",
+      "mainModule": "图形与变换",
       "stars": 4,
       "score": 12
     },
@@ -28875,12 +29945,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "等腰三角形的性质",
-          "chapter": "三角形与全等"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "等腰三角形的性质",
-      "mainModule": "三角形与全等",
+      "mainTag": "等腰三角形",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
     },
@@ -29035,11 +30105,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的判别式",
+          "name": "一元二次方程根的判别式",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的判别式",
+      "mainTag": "一元二次方程根的判别式",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 3
@@ -29164,11 +30234,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "三角形与全等",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -29195,11 +30265,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
+          "name": "解直角三角形应用",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
+      "mainTag": "解直角三角形应用",
       "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
@@ -29367,11 +30437,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 10
@@ -29631,15 +30701,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆的切线",
+          "name": "切线的性质与判定",
           "chapter": "圆"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "圆的切线",
+      "mainTag": "切线的性质与判定",
       "mainModule": "圆",
       "stars": 4,
       "score": 10
@@ -29859,11 +30929,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "函数的自变量取值范围",
+          "name": "函数自变量的取值范围",
           "chapter": "函数"
         }
       ],
-      "mainTag": "函数的自变量取值范围",
+      "mainTag": "函数自变量的取值范围",
       "mainModule": "函数",
       "stars": 1,
       "score": 3
@@ -29892,11 +30962,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "三角形与全等",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 3
     },
@@ -30056,11 +31126,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "三角形中位线定理",
-          "chapter": "三角形与全等"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "三角形中位线定理",
-      "mainModule": "三角形与全等",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 4
     },
@@ -30119,11 +31189,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆的切线",
+          "name": "切线的性质与判定",
           "chapter": "圆"
         }
       ],
-      "mainTag": "圆的切线",
+      "mainTag": "切线的性质与判定",
       "mainModule": "圆",
       "stars": 2,
       "score": 4
@@ -30187,11 +31257,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
+          "name": "解直角三角形应用",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
+      "mainTag": "解直角三角形应用",
       "mainModule": "图形与变换",
       "stars": 2,
       "score": 6
@@ -30283,11 +31353,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 10
@@ -30483,11 +31553,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 4
@@ -30551,7 +31621,7 @@ window.MATHBANK_ZK = {
           "chapter": "圆"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
@@ -30907,11 +31977,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
+          "name": "解直角三角形应用",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
+      "mainTag": "解直角三角形应用",
       "mainModule": "图形与变换",
       "stars": 3,
       "score": 3
@@ -30939,11 +32009,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "图形规律",
+          "name": "规律探索",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "图形规律",
+      "mainTag": "规律探索",
       "mainModule": "数与式",
       "stars": 3,
       "score": 3
@@ -31100,7 +32170,7 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         },
         {
           "name": "角平分线的性质",
@@ -31108,7 +32178,7 @@ window.MATHBANK_ZK = {
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "三角形与全等",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
     },
@@ -31267,11 +32337,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 11
@@ -31624,11 +32694,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "三角形中位线定理",
-          "chapter": "三角形与全等"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "三角形中位线定理",
-      "mainModule": "三角形与全等",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 3
     },
@@ -32039,11 +33109,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的判别式",
+          "name": "一元二次方程根的判别式",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的判别式",
+      "mainTag": "一元二次方程根的判别式",
       "mainModule": "方程与不等式",
       "stars": 3,
       "score": 8
@@ -32071,11 +33141,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 8
@@ -32103,11 +33173,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆的切线",
+          "name": "切线的性质与判定",
           "chapter": "圆"
         }
       ],
-      "mainTag": "圆的切线",
+      "mainTag": "切线的性质与判定",
       "mainModule": "圆",
       "stars": 3,
       "score": 8
@@ -32167,11 +33237,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "相似三角形",
+      "mainTag": "相似三角形的判定与性质",
       "mainModule": "图形与变换",
       "stars": 5,
       "score": 10
@@ -32623,11 +33693,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数的图象与性质",
+          "name": "一次函数的性质",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数的图象与性质",
+      "mainTag": "一次函数的性质",
       "mainModule": "函数",
       "stars": 2,
       "score": 4
@@ -32656,7 +33726,7 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "尺规作图",
-          "chapter": "图形与变换"
+          "chapter": "三角形与全等"
         },
         {
           "name": "平行四边形的性质",
@@ -32664,7 +33734,7 @@ window.MATHBANK_ZK = {
         }
       ],
       "mainTag": "尺规作图",
-      "mainModule": "图形与变换",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -32791,11 +33861,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
+          "name": "解直角三角形应用",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
+      "mainTag": "解直角三角形应用",
       "mainModule": "图形与变换",
       "stars": 2,
       "score": 8
@@ -32823,11 +33893,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 10
@@ -32923,11 +33993,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的根与系数",
+          "name": "一元二次方程根与系数的关系",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的根与系数",
+      "mainTag": "一元二次方程根与系数的关系",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 4
@@ -32987,11 +34057,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 2,
       "score": 4
@@ -33083,16 +34153,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "等腰三角形的性质",
-          "chapter": "三角形与全等"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         },
         {
           "name": "全等三角形",
           "chapter": "三角形与全等"
         }
       ],
-      "mainTag": "等腰三角形的性质",
-      "mainModule": "三角形与全等",
+      "mainTag": "等腰三角形",
+      "mainModule": "图形与变换",
       "stars": 5,
       "score": 10
     },
@@ -33279,11 +34349,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "函数的自变量取值范围",
+          "name": "函数自变量的取值范围",
           "chapter": "函数"
         }
       ],
-      "mainTag": "函数的自变量取值范围",
+      "mainTag": "函数自变量的取值范围",
       "mainModule": "函数",
       "stars": 1,
       "score": 3
@@ -33311,11 +34381,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "相似三角形的性质",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "相似三角形的性质",
+      "mainTag": "相似三角形的判定与性质",
       "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
@@ -33343,11 +34413,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的根与系数",
+          "name": "一元二次方程根与系数的关系",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的根与系数",
+      "mainTag": "一元二次方程根与系数的关系",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 3
@@ -33375,12 +34445,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆柱与圆锥表面积",
-          "chapter": "图形与变换"
+          "name": "圆柱、圆锥的表面积",
+          "chapter": "圆"
         }
       ],
-      "mainTag": "圆柱与圆锥表面积",
-      "mainModule": "图形与变换",
+      "mainTag": "圆柱、圆锥的表面积",
+      "mainModule": "圆",
       "stars": 2,
       "score": 3
     },
@@ -33503,11 +34573,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "图形规律",
+          "name": "规律探索",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "图形规律",
+      "mainTag": "规律探索",
       "mainModule": "数与式",
       "stars": 3,
       "score": 3
@@ -33668,7 +34738,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "等腰三角形",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "旋转的性质",
@@ -33867,11 +34937,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆的切线",
+          "name": "切线的性质与判定",
           "chapter": "圆"
         }
       ],
-      "mainTag": "圆的切线",
+      "mainTag": "切线的性质与判定",
       "mainModule": "圆",
       "stars": 4,
       "score": 11
@@ -33931,7 +35001,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         },
         {
@@ -33939,7 +35009,7 @@ window.MATHBANK_ZK = {
           "chapter": "综合与压轴"
         }
       ],
-      "mainTag": "相似三角形",
+      "mainTag": "相似三角形的判定与性质",
       "mainModule": "图形与变换",
       "stars": 5,
       "score": 14
@@ -34063,11 +35133,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "关于原点对称的点",
+          "name": "中心对称",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "关于原点对称的点",
+      "mainTag": "中心对称",
       "mainModule": "图形与变换",
       "stars": 1,
       "score": 3
@@ -34291,12 +35361,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "等腰三角形的性质",
-          "chapter": "三角形与全等"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "等腰三角形的性质",
-      "mainModule": "三角形与全等",
+      "mainTag": "等腰三角形",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -34356,11 +35426,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "比例的性质",
-          "chapter": "数与式"
+          "chapter": "方程与不等式"
         }
       ],
       "mainTag": "比例的性质",
-      "mainModule": "数与式",
+      "mainModule": "方程与不等式",
       "stars": 1,
       "score": 4
     },
@@ -34388,15 +35458,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "尺规作图",
-          "chapter": "图形与变换"
+          "chapter": "三角形与全等"
         },
         {
-          "name": "垂直平分线的性质",
-          "chapter": "三角形与全等"
+          "name": "线段垂直平分线的性质",
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "尺规作图",
-      "mainModule": "图形与变换",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -34459,11 +35529,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的判别式",
+          "name": "一元二次方程根的判别式",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的判别式",
+      "mainTag": "一元二次方程根的判别式",
       "mainModule": "方程与不等式",
       "stars": 3,
       "score": 6
@@ -34523,11 +35593,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
+          "name": "解直角三角形应用",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
+      "mainTag": "解直角三角形应用",
       "mainModule": "图形与变换",
       "stars": 2,
       "score": 8
@@ -34555,11 +35625,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 10
@@ -34587,11 +35657,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆的切线",
+          "name": "切线的性质与判定",
           "chapter": "圆"
         }
       ],
-      "mainTag": "圆的切线",
+      "mainTag": "切线的性质与判定",
       "mainModule": "圆",
       "stars": 4,
       "score": 10
@@ -34683,11 +35753,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "数字规律",
+          "name": "规律探索",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "数字规律",
+      "mainTag": "规律探索",
       "mainModule": "数与式",
       "stars": 3,
       "score": 4
@@ -34819,7 +35889,7 @@ window.MATHBANK_ZK = {
           "chapter": "图形与变换"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
@@ -35012,11 +36082,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "三角形与全等",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
     },
@@ -35300,7 +36370,7 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "尺规作图",
-          "chapter": "图形与变换"
+          "chapter": "三角形与全等"
         },
         {
           "name": "平行四边形的性质",
@@ -35308,7 +36378,7 @@ window.MATHBANK_ZK = {
         }
       ],
       "mainTag": "尺规作图",
-      "mainModule": "图形与变换",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -35435,11 +36505,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
+          "name": "解直角三角形应用",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
+      "mainTag": "解直角三角形应用",
       "mainModule": "图形与变换",
       "stars": 2,
       "score": 8
@@ -35467,11 +36537,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 10
@@ -35563,11 +36633,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的根与系数",
+          "name": "一元二次方程根与系数的关系",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的根与系数",
+      "mainTag": "一元二次方程根与系数的关系",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 4
@@ -35731,16 +36801,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "等腰三角形的性质",
-          "chapter": "三角形与全等"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "等腰三角形的性质",
-      "mainModule": "三角形与全等",
+      "mainTag": "等腰三角形",
+      "mainModule": "图形与变换",
       "stars": 5,
       "score": 10
     },
@@ -35996,15 +37066,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "尺规作图",
-          "chapter": "图形与变换"
+          "chapter": "三角形与全等"
         },
         {
-          "name": "垂直平分线的性质",
-          "chapter": "三角形与全等"
+          "name": "线段垂直平分线的性质",
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "尺规作图",
-      "mainModule": "图形与变换",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 3
     },
@@ -36355,11 +37425,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
+          "name": "解直角三角形应用",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
+      "mainTag": "解直角三角形应用",
       "mainModule": "图形与变换",
       "stars": 2,
       "score": 8
@@ -36387,11 +37457,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 10
@@ -36419,11 +37489,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆的切线",
+          "name": "切线的性质与判定",
           "chapter": "圆"
         }
       ],
-      "mainTag": "圆的切线",
+      "mainTag": "切线的性质与判定",
       "mainModule": "圆",
       "stars": 4,
       "score": 10
@@ -36483,11 +37553,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的判别式",
+          "name": "一元二次方程根的判别式",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的判别式",
+      "mainTag": "一元二次方程根的判别式",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 4
@@ -36519,7 +37589,7 @@ window.MATHBANK_ZK = {
           "chapter": "圆"
         },
         {
-          "name": "图形规律",
+          "name": "规律探索",
           "chapter": "数与式"
         }
       ],
@@ -36655,7 +37725,7 @@ window.MATHBANK_ZK = {
           "chapter": "图形与变换"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
@@ -36887,12 +37957,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "等腰三角形的性质",
-          "chapter": "三角形与全等"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "等腰三角形的性质",
-      "mainModule": "三角形与全等",
+      "mainTag": "等腰三角形",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -37080,11 +38150,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "对顶角",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "对顶角",
-      "mainModule": "三角形与全等",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 4
     },
@@ -37347,11 +38417,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的判别式",
+          "name": "一元二次方程根的判别式",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的判别式",
+      "mainTag": "一元二次方程根的判别式",
       "mainModule": "方程与不等式",
       "stars": 3,
       "score": 10
@@ -37379,11 +38449,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 10
@@ -37411,11 +38481,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆的切线",
+          "name": "切线的性质与判定",
           "chapter": "圆"
         }
       ],
-      "mainTag": "圆的切线",
+      "mainTag": "切线的性质与判定",
       "mainModule": "圆",
       "stars": 3,
       "score": 10
@@ -37479,7 +38549,7 @@ window.MATHBANK_ZK = {
           "chapter": "四边形"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
@@ -37931,11 +39001,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的判别式",
+          "name": "一元二次方程根的判别式",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的判别式",
+      "mainTag": "一元二次方程根的判别式",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 4
@@ -37968,7 +39038,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "尺规作图",
-          "chapter": "图形与变换"
+          "chapter": "三角形与全等"
         }
       ],
       "mainTag": "角平分线的性质",
@@ -38099,11 +39169,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
+          "name": "解直角三角形应用",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
+      "mainTag": "解直角三角形应用",
       "mainModule": "图形与变换",
       "stars": 3,
       "score": 8
@@ -38131,11 +39201,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 10
@@ -38163,11 +39233,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆的切线",
+          "name": "切线的性质与判定",
           "chapter": "圆"
         }
       ],
-      "mainTag": "圆的切线",
+      "mainTag": "切线的性质与判定",
       "mainModule": "圆",
       "stars": 4,
       "score": 10
@@ -38227,11 +39297,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的根与系数",
+          "name": "一元二次方程根与系数的关系",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的根与系数",
+      "mainTag": "一元二次方程根与系数的关系",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 4
@@ -38735,11 +39805,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的根与系数",
+          "name": "一元二次方程根与系数的关系",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的根与系数",
+      "mainTag": "一元二次方程根与系数的关系",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 4
@@ -38868,11 +39938,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "三角形中位线定理",
-          "chapter": "三角形与全等"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "三角形中位线定理",
-      "mainModule": "三角形与全等",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 4
     },
@@ -38931,11 +40001,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "相似三角形的判定",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "相似三角形的判定",
+      "mainTag": "相似三角形的判定与性质",
       "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
@@ -39059,11 +40129,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "列表法与树状图",
+          "name": "概率与树状图法",
           "chapter": "统计与概率"
         }
       ],
-      "mainTag": "列表法与树状图",
+      "mainTag": "概率与树状图法",
       "mainModule": "统计与概率",
       "stars": 3,
       "score": 8
@@ -39091,11 +40161,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的判别式",
+          "name": "一元二次方程根的判别式",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的判别式",
+      "mainTag": "一元二次方程根的判别式",
       "mainModule": "方程与不等式",
       "stars": 3,
       "score": 10
@@ -39123,11 +40193,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 10
@@ -39155,11 +40225,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆的切线",
+          "name": "切线的性质与判定",
           "chapter": "圆"
         }
       ],
-      "mainTag": "圆的切线",
+      "mainTag": "切线的性质与判定",
       "mainModule": "圆",
       "stars": 3,
       "score": 10
@@ -39227,7 +40297,7 @@ window.MATHBANK_ZK = {
           "chapter": "四边形"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
@@ -39676,15 +40746,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "尺规作图",
-          "chapter": "图形与变换"
+          "chapter": "三角形与全等"
         },
         {
-          "name": "垂直平分线的性质",
-          "chapter": "三角形与全等"
+          "name": "线段垂直平分线的性质",
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "尺规作图",
-      "mainModule": "图形与变换",
+      "mainModule": "三角形与全等",
       "stars": 2,
       "score": 4
     },
@@ -39779,11 +40849,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
+          "name": "解直角三角形应用",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
+      "mainTag": "解直角三角形应用",
       "mainModule": "图形与变换",
       "stars": 2,
       "score": 8
@@ -39843,11 +40913,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 4,
       "score": 10
@@ -39907,7 +40977,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的根与系数",
+          "name": "一元二次方程根与系数的关系",
           "chapter": "方程与不等式"
         },
         {
@@ -39915,7 +40985,7 @@ window.MATHBANK_ZK = {
           "chapter": "三角形与全等"
         }
       ],
-      "mainTag": "一元二次方程的根与系数",
+      "mainTag": "一元二次方程根与系数的关系",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 4
@@ -40536,11 +41606,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "三角形中位线定理",
-          "chapter": "三角形与全等"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "三角形中位线定理",
-      "mainModule": "三角形与全等",
+      "mainModule": "四边形",
       "stars": 2,
       "score": 4
     },
@@ -40767,11 +41837,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的判别式",
+          "name": "一元二次方程根的判别式",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的判别式",
+      "mainTag": "一元二次方程根的判别式",
       "mainModule": "方程与不等式",
       "stars": 3,
       "score": 10
@@ -40799,11 +41869,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 10
@@ -40831,11 +41901,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆的切线",
+          "name": "切线的性质与判定",
           "chapter": "圆"
         }
       ],
-      "mainTag": "圆的切线",
+      "mainTag": "切线的性质与判定",
       "mainModule": "圆",
       "stars": 3,
       "score": 10
@@ -40899,7 +41969,7 @@ window.MATHBANK_ZK = {
           "chapter": "四边形"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
@@ -41223,11 +42293,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
+          "name": "解直角三角形应用",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
+      "mainTag": "解直角三角形应用",
       "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
@@ -41259,7 +42329,7 @@ window.MATHBANK_ZK = {
           "chapter": "四边形"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
@@ -41323,11 +42393,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "数字规律",
+          "name": "规律探索",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "数字规律",
+      "mainTag": "规律探索",
       "mainModule": "数与式",
       "stars": 3,
       "score": 3
@@ -41388,15 +42458,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         },
         {
-          "name": "等腰三角形的性质",
-          "chapter": "三角形与全等"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "三角形与全等",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -41631,7 +42701,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆的切线",
+          "name": "切线的性质与判定",
           "chapter": "圆"
         },
         {
@@ -41639,7 +42709,7 @@ window.MATHBANK_ZK = {
           "chapter": "圆"
         }
       ],
-      "mainTag": "圆的切线",
+      "mainTag": "切线的性质与判定",
       "mainModule": "圆",
       "stars": 4,
       "score": 12
@@ -41743,7 +42813,7 @@ window.MATHBANK_ZK = {
           "chapter": "函数"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
@@ -42039,11 +43109,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
+          "name": "解直角三角形应用",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
+      "mainTag": "解直角三角形应用",
       "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
@@ -42135,16 +43205,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "等腰三角形的性质",
-          "chapter": "三角形与全等"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         },
         {
           "name": "三角形的面积",
           "chapter": "三角形与全等"
         }
       ],
-      "mainTag": "等腰三角形的性质",
-      "mainModule": "三角形与全等",
+      "mainTag": "等腰三角形",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
     },
@@ -42171,15 +43241,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆的切线",
+          "name": "切线的性质与判定",
           "chapter": "圆"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "圆的切线",
+      "mainTag": "切线的性质与判定",
       "mainModule": "圆",
       "stars": 3,
       "score": 3
@@ -42272,15 +43342,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         },
         {
           "name": "等边三角形",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "三角形与全等",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -42383,7 +43453,7 @@ window.MATHBANK_ZK = {
           "chapter": "图形与变换"
         },
         {
-          "name": "图形规律",
+          "name": "规律探索",
           "chapter": "数与式"
         }
       ],
@@ -42519,15 +43589,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         },
         {
-          "name": "一元二次方程的判别式",
+          "name": "一元二次方程根的判别式",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 12
@@ -42555,7 +43625,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆的切线",
+          "name": "切线的性质与判定",
           "chapter": "圆"
         },
         {
@@ -42563,7 +43633,7 @@ window.MATHBANK_ZK = {
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "圆的切线",
+      "mainTag": "切线的性质与判定",
       "mainModule": "圆",
       "stars": 3,
       "score": 12
@@ -42632,7 +43702,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "等腰三角形",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "二次函数的图象与性质",
@@ -42791,11 +43861,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "相似三角形的性质",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "相似三角形的性质",
+      "mainTag": "相似三角形的判定与性质",
       "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
@@ -42823,11 +43893,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数的图象与性质",
+          "name": "一次函数的性质",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数的图象与性质",
+      "mainTag": "一次函数的性质",
       "mainModule": "函数",
       "stars": 2,
       "score": 3
@@ -42891,11 +43961,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一元二次方程的判别式",
+          "name": "一元二次方程根的判别式",
           "chapter": "方程与不等式"
         }
       ],
-      "mainTag": "一元二次方程的判别式",
+      "mainTag": "一元二次方程根的判别式",
       "mainModule": "方程与不等式",
       "stars": 2,
       "score": 3
@@ -43028,15 +44098,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         },
         {
           "name": "等腰三角形",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "三角形与全等",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 4
     },
@@ -43199,11 +44269,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
+          "name": "解直角三角形应用",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
+      "mainTag": "解直角三角形应用",
       "mainModule": "图形与变换",
       "stars": 2,
       "score": 8
@@ -43235,7 +44305,7 @@ window.MATHBANK_ZK = {
           "chapter": "统计与概率"
         },
         {
-          "name": "列表法与树状图",
+          "name": "概率与树状图法",
           "chapter": "统计与概率"
         }
       ],
@@ -43267,7 +44337,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         },
         {
@@ -43275,7 +44345,7 @@ window.MATHBANK_ZK = {
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 10
@@ -43307,7 +44377,7 @@ window.MATHBANK_ZK = {
           "chapter": "三角形与全等"
         },
         {
-          "name": "圆的切线",
+          "name": "切线的性质与判定",
           "chapter": "圆"
         }
       ],
@@ -43411,7 +44481,7 @@ window.MATHBANK_ZK = {
           "chapter": "四边形"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
@@ -43448,7 +44518,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "等腰三角形",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "圆周角定理",
@@ -43547,7 +44617,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         },
         {
@@ -43555,7 +44625,7 @@ window.MATHBANK_ZK = {
           "chapter": "四边形"
         }
       ],
-      "mainTag": "相似三角形",
+      "mainTag": "相似三角形的判定与性质",
       "mainModule": "图形与变换",
       "stars": 5,
       "score": 10
@@ -43748,11 +44818,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "三角形与全等",
+      "mainModule": "图形与变换",
       "stars": 1,
       "score": 3
     },
@@ -44087,7 +45157,7 @@ window.MATHBANK_ZK = {
           "chapter": "数与式"
         },
         {
-          "name": "一元二次方程的判别式",
+          "name": "一元二次方程根的判别式",
           "chapter": "方程与不等式"
         }
       ],
@@ -44151,11 +45221,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
+          "name": "解直角三角形应用",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
+      "mainTag": "解直角三角形应用",
       "mainModule": "图形与变换",
       "stars": 2,
       "score": 8
@@ -44183,7 +45253,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "列表法与树状图",
+          "name": "概率与树状图法",
           "chapter": "统计与概率"
         },
         {
@@ -44191,7 +45261,7 @@ window.MATHBANK_ZK = {
           "chapter": "三角形与全等"
         }
       ],
-      "mainTag": "列表法与树状图",
+      "mainTag": "概率与树状图法",
       "mainModule": "统计与概率",
       "stars": 3,
       "score": 8
@@ -44219,11 +45289,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 10
@@ -44251,7 +45321,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         },
         {
@@ -44259,7 +45329,7 @@ window.MATHBANK_ZK = {
           "chapter": "圆"
         }
       ],
-      "mainTag": "相似三角形",
+      "mainTag": "相似三角形的判定与性质",
       "mainModule": "图形与变换",
       "stars": 4,
       "score": 10
@@ -44727,11 +45797,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
+          "name": "解直角三角形应用",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
+      "mainTag": "解直角三角形应用",
       "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
@@ -44831,16 +45901,16 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "等腰三角形的性质",
-          "chapter": "三角形与全等"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         },
         {
           "name": "锐角三角函数",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "等腰三角形的性质",
-      "mainModule": "三角形与全等",
+      "mainTag": "等腰三角形",
+      "mainModule": "图形与变换",
       "stars": 3,
       "score": 3
     },
@@ -44907,7 +45977,7 @@ window.MATHBANK_ZK = {
           "chapter": "四边形"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
@@ -45004,15 +46074,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         },
         {
-          "name": "等腰三角形的性质",
-          "chapter": "三角形与全等"
+          "name": "等腰三角形",
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "三角形与全等",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
     },
@@ -45107,7 +46177,7 @@ window.MATHBANK_ZK = {
           "chapter": "图形与变换"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
@@ -45139,11 +46209,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "数字规律",
+          "name": "规律探索",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "数字规律",
+      "mainTag": "规律探索",
       "mainModule": "数与式",
       "stars": 3,
       "score": 3
@@ -45243,11 +46313,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 3,
       "score": 11
@@ -45275,7 +46345,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆的切线",
+          "name": "切线的性质与判定",
           "chapter": "圆"
         },
         {
@@ -45283,7 +46353,7 @@ window.MATHBANK_ZK = {
           "chapter": "圆"
         }
       ],
-      "mainTag": "圆的切线",
+      "mainTag": "切线的性质与判定",
       "mainModule": "圆",
       "stars": 4,
       "score": 11
@@ -45484,11 +46554,11 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "三角形与全等",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
     },
@@ -45679,12 +46749,12 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆柱与圆锥表面积",
-          "chapter": "图形与变换"
+          "name": "圆柱、圆锥的表面积",
+          "chapter": "圆"
         }
       ],
-      "mainTag": "圆柱与圆锥表面积",
-      "mainModule": "图形与变换",
+      "mainTag": "圆柱、圆锥的表面积",
+      "mainModule": "圆",
       "stars": 2,
       "score": 3
     },
@@ -45711,11 +46781,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "解直角三角形的应用",
+          "name": "解直角三角形应用",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "解直角三角形的应用",
+      "mainTag": "解直角三角形应用",
       "mainModule": "图形与变换",
       "stars": 3,
       "score": 3
@@ -45779,11 +46849,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "数字规律",
+          "name": "规律探索",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "数字规律",
+      "mainTag": "规律探索",
       "mainModule": "数与式",
       "stars": 3,
       "score": 3
@@ -46119,7 +47189,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         },
         {
@@ -46127,7 +47197,7 @@ window.MATHBANK_ZK = {
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 4,
       "score": 11
@@ -46155,7 +47225,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆的切线",
+          "name": "切线的性质与判定",
           "chapter": "圆"
         },
         {
@@ -46163,7 +47233,7 @@ window.MATHBANK_ZK = {
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "圆的切线",
+      "mainTag": "切线的性质与判定",
       "mainModule": "圆",
       "stars": 4,
       "score": 11
@@ -46231,7 +47301,7 @@ window.MATHBANK_ZK = {
           "chapter": "函数"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
@@ -46631,7 +47701,7 @@ window.MATHBANK_ZK = {
           "chapter": "四边形"
         },
         {
-          "name": "相似三角形",
+          "name": "相似三角形的判定与性质",
           "chapter": "图形与变换"
         }
       ],
@@ -46696,7 +47766,7 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         },
         {
           "name": "角平分线的性质",
@@ -46704,7 +47774,7 @@ window.MATHBANK_ZK = {
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "三角形与全等",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
     },
@@ -46731,11 +47801,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "同类项",
+          "name": "合并同类项",
           "chapter": "数与式"
         }
       ],
-      "mainTag": "同类项",
+      "mainTag": "合并同类项",
       "mainModule": "数与式",
       "stars": 1,
       "score": 3
@@ -46836,7 +47906,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "等腰三角形",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "旋转的性质",
@@ -46975,15 +48045,15 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         },
         {
           "name": "垂线段最短",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 4,
       "score": 11
@@ -47215,11 +48285,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "正方体的展开图",
+          "name": "立体图形的展开图",
           "chapter": "图形与变换"
         }
       ],
-      "mainTag": "正方体的展开图",
+      "mainTag": "立体图形的展开图",
       "mainModule": "图形与变换",
       "stars": 1,
       "score": 3
@@ -47316,7 +48386,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "三角形中位线定理",
-          "chapter": "三角形与全等"
+          "chapter": "四边形"
         }
       ],
       "mainTag": "角平分线的性质",
@@ -47380,15 +48450,15 @@ window.MATHBANK_ZK = {
       "keywords": [
         {
           "name": "平行线的性质",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         },
         {
           "name": "等腰三角形",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "平行线的性质",
-      "mainModule": "三角形与全等",
+      "mainModule": "图形与变换",
       "stars": 2,
       "score": 3
     },
@@ -47652,7 +48722,7 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "垂线段最短",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
       "mainTag": "圆的综合",
@@ -47827,7 +48897,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆的切线",
+          "name": "切线的性质与判定",
           "chapter": "圆"
         },
         {
@@ -47835,7 +48905,7 @@ window.MATHBANK_ZK = {
           "chapter": "圆"
         }
       ],
-      "mainTag": "圆的切线",
+      "mainTag": "切线的性质与判定",
       "mainModule": "圆",
       "stars": 4,
       "score": 12
@@ -47863,11 +48933,11 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "一次函数与反比例函数",
+          "name": "一次函数与反比例函数综合",
           "chapter": "函数"
         }
       ],
-      "mainTag": "一次函数与反比例函数",
+      "mainTag": "一次函数与反比例函数综合",
       "mainModule": "函数",
       "stars": 4,
       "score": 12
@@ -47931,7 +49001,7 @@ window.MATHBANK_ZK = {
       ],
       "keywords": [
         {
-          "name": "圆的切线",
+          "name": "切线的性质与判定",
           "chapter": "圆"
         },
         {
@@ -47940,10 +49010,10 @@ window.MATHBANK_ZK = {
         },
         {
           "name": "等边三角形",
-          "chapter": "三角形与全等"
+          "chapter": "图形与变换"
         }
       ],
-      "mainTag": "圆的切线",
+      "mainTag": "切线的性质与判定",
       "mainModule": "圆",
       "stars": 5,
       "score": 14
