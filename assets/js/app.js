@@ -14,6 +14,8 @@
   const status = byId('accountStatus');
   const submit = byId('accountSubmit');
   const toggle = byId('accountToggle');
+  const wechatBtn = byId('accountWechat');
+  const wechatFields = byId('wechatFields');
   const pass = byId('accountPassword');
   const sessionKey = 'hgs.account.v1';
   let session, renewal, member, ending = false;
@@ -34,9 +36,9 @@
     if (!response.ok || result.error) throw new Error(result.error || 'unavailable');
     return result;
   }
-  function remember(value) {
+  function remember(value, via) {
     if (ending) return;
-    session = {access:value.access_token, refresh:value.refresh_token, until:Date.now()+value.expires_in*1000};
+    session = {access:value.access_token, refresh:value.refresh_token, until:Date.now()+value.expires_in*1000, via:via || 'admin'};
     sessionStorage.setItem(sessionKey,JSON.stringify(session));
   }
   function forget() {
@@ -83,6 +85,25 @@
     return {name, id, guest:true, admin:false};
   }
 
+  /* ---------------------------------------------------- 微信扫码登录（开放平台网站应用） */
+  const WX_STATE_KEY = 'hgs.wx.state';
+  let wxCfg = null;
+  async function wechatConfig() {
+    if (wxCfg) return wxCfg;
+    try {
+      const r = await request({action:'wxconfig'});
+      wxCfg = (r && r.enabled && r.appid) ? {enabled:true, appid:r.appid} : {enabled:false};
+    } catch (e) { wxCfg = {enabled:false}; }
+    return wxCfg;
+  }
+  function wechatStart(cfg) {
+    const state = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+    try { sessionStorage.setItem(WX_STATE_KEY, state); } catch (e) {}
+    const redirect = location.origin + location.pathname;
+    location.href = 'https://open.weixin.qq.com/connect/qrconnect?appid=' + encodeURIComponent(cfg.appid) +
+      '&redirect_uri=' + encodeURIComponent(redirect) +
+      '&response_type=code&scope=snsapi_login&state=' + encodeURIComponent(state) + '#wechat_redirect';
+  }
   function startLogin() {
     const transfer = document.body.classList.contains('pdf-transfer');
     const nameInput = byId('accountName');
@@ -90,6 +111,12 @@
     let prevNick = '';
     try { prevNick = sessionStorage.getItem(PREV_NICK_KEY) || ''; } catch {}
     let adminMode = false;
+    function showWechat() {
+      if (!wechatFields) return;
+      if (adminMode) { wechatFields.hidden = true; return; }
+      wechatFields.hidden = true;
+      wechatConfig().then(cfg => { if (cfg.enabled && !adminMode) wechatFields.hidden = false; });
+    }
     function showForm() {
       byId('accountTitle').textContent = adminMode ? '站长登录' : '进入题库';
       byId('accountLead').textContent = transfer ? '进入后将直接打开试卷下载页面。' :
@@ -101,7 +128,9 @@
       submit.textContent = adminMode ? '登录' : '进入题库';
       toggle.textContent = adminMode ? '返回访客入口' : '站长登录';
       if (backBtn) backBtn.hidden = adminMode || !prevNick;
+      if (wechatFields) wechatFields.hidden = true;
       status.textContent = '';
+      showWechat();
     }
     showForm();
     submit.disabled = toggle.disabled = false;
@@ -151,9 +180,54 @@
         try { sessionStorage.setItem(guestKey,name); sessionStorage.removeItem(PREV_NICK_KEY); } catch {}
         resolve(visitor(name));
       };
+      async function finishWechat() {
+        const query = new URLSearchParams(location.search);
+        const code = query.get('code');
+        if (!code) return null;
+        const gotState = query.get('state') || '';
+        let wantState = '';
+        try { wantState = sessionStorage.getItem(WX_STATE_KEY) || ''; sessionStorage.removeItem(WX_STATE_KEY); } catch (e) {}
+        history.replaceState(null, '', location.pathname);
+        if (!gotState || gotState !== wantState) { status.textContent = '微信登录状态校验失败，请重新登录。'; return null; }
+        submit.disabled = toggle.disabled = true;
+        status.textContent = '正在完成微信登录…';
+        try {
+          remember(await request({action:'wechat', code}), 'wx');
+          const result = await authorized({action:'check'});
+          if (!result.id || !validName(result.name)) throw new Error('expired');
+          return result;
+        } catch (e) {
+          forget();
+          status.textContent = messages[e.message] || messages.unavailable;
+          submit.disabled = toggle.disabled = false;
+          return null;
+        }
+      }
+      async function resumeWechat() {
+        submit.disabled = toggle.disabled = true;
+        try {
+          const result = await authorized({action:'check'});
+          if (!result.id || !validName(result.name)) throw new Error('expired');
+          return result;
+        } catch (e) {
+          forget(); adminMode = false; showForm();
+          status.textContent = messages[e.message] || messages.unavailable;
+          return null;
+        }
+      }
+      if (wechatBtn) wechatBtn.onclick = async () => {
+        const cfg = await wechatConfig();
+        if (!cfg.enabled) { wechatFields.hidden = true; return; }
+        wechatStart(cfg);
+      };
+      if (new URLSearchParams(location.search).has('code')) {
+        finishWechat().then(m => { if (m) resolve(m); });
+        return;
+      }
       try {
         session = JSON.parse(sessionStorage.getItem(sessionKey));
         if (session?.access) {
+          if (session.via === 'wx') { resumeWechat().then(m => { if (m) resolve(m); }); return; }
           adminMode = true;
           showForm();
           return login(true);
@@ -165,7 +239,7 @@
   }
 
   function accountLinks() {
-    const label = member.guest ? '访客' : '站长';
+    const label = member.admin ? '站长' : (member.guest ? '访客' : '微信用户');
     return '<div class="hgs-account"><span>'+label+' · '+esc(member.name)+'</span>'+
       (member.admin?'<button type="button" data-hgs="report">使用统计</button>':'')+
       '<button type="button" data-hgs="logout">'+(member.guest?'更换昵称':'退出登录')+'</button></div>';
@@ -223,7 +297,7 @@
     const KEY = 'hgs.bgm.off';
     let muted = false;
     try { muted = localStorage.getItem(KEY) === '1'; } catch (e) {}
-    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20261225-1805');
+    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20261225-1935');
     audio.loop = true;
     audio.preload = 'auto';
     audio.volume = 0.55;
@@ -2030,7 +2104,7 @@
     if (window[key]) return window[key];
     const src = EXAM_IS_ZK ? 'data/bank_zk.js' : 'data/bank.js';
     const s = document.createElement('script');
-    s.src = src + '?v=20261225-1805';
+    s.src = src + '?v=20261225-1935';
     if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
       await new Promise((resolve, reject) => {
         s.onload = resolve;

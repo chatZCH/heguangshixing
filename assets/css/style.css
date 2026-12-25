@@ -2752,3 +2752,10 @@ body.hgs-locked > #bgmToggle { display:inline-flex!important; }
   color: var(--muted);
   letter-spacing: .01em;
 }
+
+/* 微信登录按钮（登录门） */
+.hgs-or { display:flex; align-items:center; gap:10px; margin:16px 0 12px; color:#8a93a5; font-size:13px; }
+.hgs-or::before, .hgs-or::after { content:""; flex:1; height:1px; background:#e3e7ee; }
+#accountWechat { display:flex; align-items:center; justify-content:center; gap:8px; width:100%;
+  min-height:45px; border:0; background:#07c160; color:#fff; font-size:16px; font-weight:600; }
+#accountWechat:hover { background:#06ad56; }
