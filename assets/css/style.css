@@ -275,10 +275,10 @@ h1, h2, h3, h4, p { margin-top: 0; }
   position: relative; overflow: hidden; color: #f7f1e3;
   background-color: #080e19;
   background-image:
-    linear-gradient(90deg, rgba(5, 10, 20, .84) 0%, rgba(5, 10, 20, .70) 40%, rgba(5, 10, 20, .42) 75%, rgba(5, 10, 20, .34) 100%),
-    url("../home-galaxy-20261221.jpg");
+    linear-gradient(90deg, rgba(5, 10, 20, .86) 0%, rgba(5, 10, 20, .72) 38%, rgba(5, 10, 20, .40) 72%, rgba(5, 10, 20, .30) 100%),
+    url("../home-galaxy-20261226.jpg");
   background-size: cover;
-  background-position: center 54%;
+  background-position: center 62%;
   background-repeat: no-repeat;
   padding: 62px 0 62px;
 }
@@ -455,9 +455,9 @@ body.gate-locked { padding-top: 0; }
   background-repeat: no-repeat;
 }
 body.gate-locked .exam-gate { min-height: 100vh; }
-/* 手机上用渐变画星空，避免两张大背景与题库同时下载。 */
+/* 手机上：首页用竖版星系实拍图；选择页与加载页仍用渐变星空，避免多张背景同时下载。 */
 @media (max-width: 940px), (pointer: coarse) {
-  .hero, .exam-gate, body.gate-locked .bank-start {
+  .exam-gate, body.gate-locked .bank-start {
     background:
       radial-gradient(circle at 11px 17px, #fff9 .8px, transparent 1.4px) 0 0 / 103px 127px,
       radial-gradient(circle at 39px 24px, #c8dfff70 .6px, transparent 1.2px) 0 0 / 71px 89px,
@@ -465,6 +465,15 @@ body.gate-locked .exam-gate { min-height: 100vh; }
       radial-gradient(ellipse at 105% 38%, #23517a99, transparent 47%),
       radial-gradient(ellipse at 20% 85%, #223354aa, transparent 50%),
       linear-gradient(155deg, #090f1d, #101e35 58%, #060b15);
+  }
+  .hero {
+    background-color: #080e19;
+    background-image:
+      linear-gradient(180deg, rgba(5, 10, 20, .72) 0%, rgba(5, 10, 20, .46) 38%, rgba(5, 10, 20, .56) 100%),
+      url("../home-galaxy-20261226-tall.jpg");
+    background-size: cover;
+    background-position: center 46%;
+    background-repeat: no-repeat;
   }
 }
 @media (max-width: 760px) {

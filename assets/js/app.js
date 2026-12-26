@@ -297,7 +297,7 @@
     const KEY = 'hgs.bgm.off';
     let muted = false;
     try { muted = localStorage.getItem(KEY) === '1'; } catch (e) {}
-    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20261225-2359');
+    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20261226-1205');
     audio.loop = true;
     // 不在页面加载时就下载：等第一次交互（输入昵称）或题库就绪后再加载，避免和题库抢带宽
     audio.preload = 'none';
@@ -467,7 +467,7 @@
     if (old && !retry) return old;
     const job = { bytes: 0, subs: new Set(), promise: null };
     bankFetchJobs.set(exam, job);
-    const V = '?v=20261225-2359';
+    const V = '?v=20261226-1205';
     if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
       job.promise = new Promise((resolve, reject) => {
         const sc = document.createElement('script');
@@ -611,7 +611,7 @@
     if (!detailPromise) {
       detailPromise = new Promise(resolve => {
         const sc = document.createElement('script');
-        sc.src = file + '?v=20261225-2359';
+        sc.src = file + '?v=20261226-1205';
         sc.onload = () => {
           if (!window[dk]) { detailPromise = null; resolve(false); return; }
           applyDetail(window[dk]); resolve(true);
@@ -1410,7 +1410,7 @@
     if (!solPromise) {
       solPromise = new Promise(resolve => {
         const sc = document.createElement('script');
-        sc.src = SOL_FILE + '?v=20261225-2359';
+        sc.src = SOL_FILE + '?v=20261226-1205';
         sc.onload = () => {
           if (!window[SOL_KEY]) { solPromise = null; resolve(false); return; }
           applySolutions(window[SOL_KEY]); resolve(true);
