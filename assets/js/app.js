@@ -297,7 +297,7 @@
     const KEY = 'hgs.bgm.off';
     let muted = false;
     try { muted = localStorage.getItem(KEY) === '1'; } catch (e) {}
-    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20270101-0310');
+    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20270101-0345');
     audio.loop = true;
     // 不在页面加载时就下载：等第一次交互（输入昵称）或题库就绪后再加载，避免和题库抢带宽
     audio.preload = 'none';
@@ -467,7 +467,7 @@
     if (old && !retry) return old;
     const job = { bytes: 0, subs: new Set(), promise: null };
     bankFetchJobs.set(exam, job);
-    const V = '?v=20270101-0310';
+    const V = '?v=20270101-0345';
     if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
       job.promise = new Promise((resolve, reject) => {
         const sc = document.createElement('script');
@@ -611,7 +611,7 @@
     if (!detailPromise) {
       detailPromise = new Promise(resolve => {
         const sc = document.createElement('script');
-        sc.src = file + '?v=20270101-0310';
+        sc.src = file + '?v=20270101-0345';
         sc.onload = () => {
           if (!window[dk]) { detailPromise = null; resolve(false); return; }
           applyDetail(window[dk]); resolve(true);
@@ -1410,7 +1410,7 @@
     if (!solPromise) {
       solPromise = new Promise(resolve => {
         const sc = document.createElement('script');
-        sc.src = SOL_FILE + '?v=20270101-0310';
+        sc.src = SOL_FILE + '?v=20270101-0345';
         sc.onload = () => {
           if (!window[SOL_KEY]) { solPromise = null; resolve(false); return; }
           applySolutions(window[SOL_KEY]); resolve(true);
@@ -1636,13 +1636,11 @@
     const tip = on ? '点击移出组卷' : '选入组卷';
     return '<button type="button" class="pick-btn' + (on ? ' is-active' : '') + '" data-action="toggle-pick" data-id="' + q.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + tip + '" title="' + tip + '">' + label + '</button>';
   }
-  function togglePick(id) {
-    const i = picked.indexOf(id);
-    if (i >= 0) picked.splice(i, 1); else picked.push(id);
-    savePicks();
-    const on = picked.includes(id);
-    document.querySelectorAll('.pick-btn[data-id="' + id + '"]').forEach(b => {
-      const i = picked.indexOf(id);
+  /* 组卷编号始终跟着 picked 的顺序走：移除/新增一题后，所有卡片上的「第 N 题」一起重排补位 */
+  function refreshPickButtons() {
+    document.querySelectorAll('.pick-btn').forEach(b => {
+      const i = picked.indexOf(b.dataset.id);
+      const on = i >= 0;
       b.classList.toggle('is-active', on);
       b.textContent = on ? '已选 · 第 ' + (i + 1) + ' 题' : '选中组卷';
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -1650,8 +1648,15 @@
       b.title = tip;
       b.setAttribute('aria-label', tip);
     });
+  }
+  function togglePick(id) {
+    const i = picked.indexOf(id);
+    if (i >= 0) picked.splice(i, 1); else picked.push(id);
+    savePicks();
+    const on = picked.includes(id);
+    refreshPickButtons();
     updatePickBar();
-    showToast(on ? '已选入组卷，是你选中的第 ' + picked.length + ' 题' : '已从组卷移除');
+    showToast(on ? '已选入组卷，是你选中的第 ' + picked.length + ' 题' : '已从组卷移除，题号已自动重排');
   }
   function updatePickBar() {
     const bar = document.getElementById('pickBar');
@@ -1700,7 +1705,7 @@
     setComposeTitle(title);
     return mode;
   }
-  /* 试卷内题目按用户点选顺序编号，不做任何自动重排 */
+  /* 试卷内题目按用户点选顺序编号；移出后题号顺序补位（见 refreshPickButtons） */
   function sheetGroups() {
     return [{ type: null, items: pickedQuestions().map((q, i) => ({ q: q, no: i + 1 })) }];
   }
@@ -2100,7 +2105,7 @@
         '<button type="button" class="cp-remove" data-action="pick-remove" data-id="' + it.q.id + '" aria-label="移出试卷">移除</button></div>';
     }).join('');
     return '<section class="compose-wrap"><div class="view-enter">' +
-      '<header class="cp-head"><h1>组卷</h1><p>试卷题目严格按你点「选入试卷」的先后顺序编号，不自动重排；每道题标注真题出处。可先生成试卷与答案两份 A4 文档，再导出 PDF。</p></header>' +
+      '<header class="cp-head"><h1>组卷</h1><p>试卷题目按你点「选入试卷」的先后顺序编号，移出某题后后面的题号自动补位重排；每道题标注真题出处。可先生成试卷与答案两份 A4 文档，再导出 PDF。</p></header>' +
       '<div class="cp-title-row"><label for="composeTitle">试卷标题</label><input id="composeTitle" type="text" maxlength="40" value="' + esc(composeTitle()) + '" placeholder="数学自组试卷"></div>' +
       '<div class="cp-toolbar"><span class="cp-total">共 <b>' + sheetTotal(groups) + '</b> 题</span>' +
       '<div class="cp-actions"><button type="button" class="btn btn-primary" data-action="open-print" data-mode="paper">生成试卷 PDF</button>' +
