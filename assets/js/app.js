@@ -3240,7 +3240,7 @@
     else if (path === '/calculator') { html = renderCalculator(); init = () => mountTool('calculator', 'supercalcMount', 'SuperCalc'); title = '超级计算器 · 鹤光拾星'; }
     else if (path === '/about') { html = renderAbout(); title = '数据说明 · 鹤光拾星'; }
     else { html = renderNotFound('这条小路没有题目', '页面可能已被移动，或者链接写错了。回到首页重新出发吧。', '#/'); title = '未找到页面 · 鹤光拾星'; }
-    const ad = path === '/exam' ? '' : '<section class="page-ad" aria-label="帮助提示与广告"><div class="page-ad-help">如果你需要帮助的话↓↓↓</div><img src="assets/ad-poster-20261222-1256.jpg" width="456" height="643" alt="广告位招租" loading="lazy" decoding="async"></section>';
+    const ad = path === '/exam' ? '' : '<section class="page-ad" aria-label="帮助提示与广告"><div class="page-ad-help">如果你需要帮助的话↓↓↓</div><img src="assets/ad-poster-20261222-1256.jpg?v=20270101-1935" width="456" height="643" alt="广告位招租" loading="lazy" decoding="async"></section>';
     const previous = event && event.oldURL ? new URL(event.oldURL).hash : '';
     view.innerHTML = pageBackBar(path, previous) + '<div class="view-enter">' + html + ad + '</div>';
     document.title = title;
