@@ -276,7 +276,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
   background-color: #080e19;
   background-image:
     linear-gradient(90deg, rgba(5, 10, 20, .86) 0%, rgba(5, 10, 20, .72) 38%, rgba(5, 10, 20, .40) 72%, rgba(5, 10, 20, .30) 100%),
-    url("../home-galaxy-20261226.jpg");
+    url("../home-galaxy-20261226.jpg?v=20270101-1900");
   background-size: cover;
   background-position: center 62%;
   background-repeat: no-repeat;
@@ -449,7 +449,7 @@ body.gate-locked { padding-top: 0; }
   display: flex; align-items: center; justify-content: center;
   padding: 48px 20px 64px;
   background-color: #080e19;
-  background-image: linear-gradient(180deg, rgba(3, 8, 16, .45), rgba(3, 8, 16, .18) 50%, rgba(3, 8, 16, .27)), url("../exam-earth-20261221.jpg");
+  background-image: linear-gradient(180deg, rgba(3, 8, 16, .45), rgba(3, 8, 16, .18) 50%, rgba(3, 8, 16, .27)), url("../exam-earth-20261221.jpg?v=20270101-1900");
   background-size: cover;
   background-position: center 45%;
   background-repeat: no-repeat;
@@ -470,7 +470,7 @@ body.gate-locked .exam-gate { min-height: 100vh; }
     background-color: #080e19;
     background-image:
       linear-gradient(180deg, rgba(5, 10, 20, .72) 0%, rgba(5, 10, 20, .46) 38%, rgba(5, 10, 20, .56) 100%),
-      url("../home-galaxy-20261226-tall.jpg");
+      url("../home-galaxy-20261226-tall.jpg?v=20270101-1900");
     background-size: cover;
     background-position: center 46%;
     background-repeat: no-repeat;
@@ -2585,7 +2585,7 @@ body.pdf-transfer .pdf-result-panel { box-shadow: 0 8px 32px rgba(4, 10, 22, .12
   display: grid; place-items: center; min-height: 100vh;
   padding: 72px 18px 24px;
   background-color: #060c18;
-  background-image: linear-gradient(180deg, rgba(3, 8, 16, .22), rgba(3, 8, 16, .04) 42%, rgba(3, 8, 16, .16)), url("../wechat-galaxy-20261225.jpg");
+  background-image: linear-gradient(180deg, rgba(3, 8, 16, .22), rgba(3, 8, 16, .04) 42%, rgba(3, 8, 16, .16)), url("../wechat-galaxy-20261225.jpg?v=20270101-1900");
   background-size: cover;
   background-position: center 40%;
   background-repeat: no-repeat;
@@ -2624,7 +2624,7 @@ body.hgs-locked > :not(#accountGate) { display:none!important; }
 body.hgs-locked > #bgmToggle { display:inline-flex!important; }
 .hgs-login { min-height:100vh; min-height:100dvh; display:grid; place-items:center; padding:24px 16px;
   background-color:#060c18;
-  background-image:linear-gradient(180deg,rgba(3,8,16,.5) 0%,rgba(3,8,16,.22) 42%,rgba(3,8,16,.42) 100%),url("../wechat-galaxy-20261225.jpg");
+  background-image:linear-gradient(180deg,rgba(3,8,16,.5) 0%,rgba(3,8,16,.22) 42%,rgba(3,8,16,.42) 100%),url("../wechat-galaxy-20261225.jpg?v=20270101-1900");
   background-size:cover; background-position:center 46%; background-repeat:no-repeat; }
 /* 竖屏手机：放大取景，让星系斜带从登录卡片两侧露出 */
 @media (max-width:760px) and (orientation:portrait) {
