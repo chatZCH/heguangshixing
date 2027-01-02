@@ -297,7 +297,7 @@
     const KEY = 'hgs.bgm.off';
     let muted = false;
     try { muted = localStorage.getItem(KEY) === '1'; } catch (e) {}
-    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20270102-2000');
+    const audio = new Audio('assets/bgm-chuxingqu.m4a?v=20270102-2100');
     audio.loop = true;
     // 不在页面加载时就下载：等第一次交互（输入昵称）或题库就绪后再加载，避免和题库抢带宽
     audio.preload = 'none';
@@ -467,7 +467,7 @@
     if (old && !retry) return old;
     const job = { bytes: 0, subs: new Set(), promise: null };
     bankFetchJobs.set(exam, job);
-    const V = '?v=20270102-2000';
+    const V = '?v=20270102-2100';
     if (location.protocol === 'file:' || !window.fetch || !window.AbortController || !window.TextDecoder) {
       job.promise = new Promise((resolve, reject) => {
         const sc = document.createElement('script');
@@ -611,7 +611,7 @@
     if (!detailPromise) {
       detailPromise = new Promise(resolve => {
         const sc = document.createElement('script');
-        sc.src = file + '?v=20270102-2000';
+        sc.src = file + '?v=20270102-2100';
         sc.onload = () => {
           if (!window[dk]) { detailPromise = null; resolve(false); return; }
           applyDetail(window[dk]); resolve(true);
@@ -1410,7 +1410,7 @@
     if (!solPromise) {
       solPromise = new Promise(resolve => {
         const sc = document.createElement('script');
-        sc.src = SOL_FILE + '?v=20270102-2000';
+        sc.src = SOL_FILE + '?v=20270102-2100';
         sc.onload = () => {
           if (!window[SOL_KEY]) { solPromise = null; resolve(false); return; }
           applySolutions(window[SOL_KEY]); resolve(true);
@@ -3240,7 +3240,7 @@
     else if (path === '/calculator') { html = renderCalculator(); init = () => mountTool('calculator', 'supercalcMount', 'SuperCalc'); title = '超级计算器 · 鹤光拾星'; }
     else if (path === '/about') { html = renderAbout(); title = '数据说明 · 鹤光拾星'; }
     else { html = renderNotFound('这条小路没有题目', '页面可能已被移动，或者链接写错了。回到首页重新出发吧。', '#/'); title = '未找到页面 · 鹤光拾星'; }
-    const ad = path === '/exam' ? '' : '<section class="page-ad" aria-label="帮助提示与广告"><div class="page-ad-help">如果你需要帮助的话↓↓↓</div><img src="assets/ad-poster-20261222-1256.jpg?v=20270102-2000" width="456" height="643" alt="广告位招租" loading="lazy" decoding="async"></section>';
+    const ad = path === '/exam' ? '' : '<section class="page-ad" aria-label="帮助提示与广告"><div class="page-ad-help">如果你需要帮助的话↓↓↓</div><img src="assets/ad-poster-20261222-1256.jpg?v=20270102-2100" width="456" height="643" alt="广告位招租" loading="lazy" decoding="async"></section>';
     const previous = event && event.oldURL ? new URL(event.oldURL).hash : '';
     view.innerHTML = pageBackBar(path, previous) + '<div class="view-enter">' + html + ad + '</div>';
     document.title = title;
